@@ -149,6 +149,15 @@ img{max-width:100%}
 .installbar button{font:700 15px "Public Sans",sans-serif;border-radius:8px;border:2px solid var(--bg);padding:8px 14px;cursor:pointer;min-height:44px}
 #ibGo{background:var(--gold);border-color:var(--gold);color:#1d1416}
 #ibNo{background:transparent;color:var(--bg)}
+.iosguide{position:fixed;inset:0;z-index:60;background:rgba(20,8,10,.55);display:flex;align-items:flex-end;justify-content:center;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px))}
+.igcard{background:var(--bg);color:var(--ink);border-radius:16px;max-width:520px;width:100%;max-height:calc(100% - 16px);overflow:auto;padding:20px 20px 18px}
+.igcard h2{font-size:26px;margin-bottom:10px}
+.igcard .note{margin:4px 0 14px}
+.igwarn{background:var(--tint);border-left:4px solid var(--gold);padding:10px 12px;border-radius:0 8px 8px 0;margin:0 0 10px}
+.igurl{font-size:14px;overflow-wrap:anywhere;margin:0 0 14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.shareico{width:20px;height:20px;vertical-align:-4px;color:var(--brand)}
+#igClose{width:100%;font:700 16px "Public Sans",sans-serif;background:var(--brand);color:#fff;border:0;border-radius:10px;min-height:48px;cursor:pointer}
+.iosbtn{margin-top:6px;align-self:flex-start;font:700 15px "Public Sans",sans-serif;background:var(--gold);color:#1d1416;border:0;border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer}
 .offline-pill{display:inline-block;margin-left:8px;font:700 12.5px "Public Sans",sans-serif;background:var(--gold);color:#1d1416;border-radius:999px;padding:2px 10px;vertical-align:middle}
 </style>
 </head>
@@ -1053,26 +1062,55 @@ groups.forEach(g=>io.observe(g));
 }
 </script>
 
-
 <div class="installbar" id="installbar" hidden>
  <div><b id="ibTitle">Install the handbook as an app</b><span id="ibText">One tap from your home screen, and it works without internet.</span></div>
  <div class="ib"><button type="button" id="ibGo">Install</button><button type="button" id="ibNo">Not now</button></div>
 </div>
+<div class="iosguide" id="iosguide" hidden role="dialog" aria-modal="true" aria-labelledby="igTitle">
+ <div class="igcard">
+  <h2 id="igTitle" tabindex="-1">Add the handbook to your iPhone</h2>
+  <div id="igInapp" hidden>
+   <p class="igwarn"><b>First, open this page in Safari.</b> You’re viewing it inside another app (like Gmail, Outlook, Instagram or LinkedIn), and iPhone only lets you add apps to the Home Screen from Safari.</p>
+   <ol class="steps"><li>Tap the <b>•••</b> or <b>share</b> menu in this app.</li><li>Choose <b>Open in Safari</b> (or “Open in browser”).</li><li>Then follow the steps below.</li></ol>
+   <p class="igurl">Or copy this link into Safari:<br><b id="igLink"></b></p>
+  </div>
+  <ol class="steps">
+   <li>Tap the <b>Share</b> button <svg class="shareico" viewBox="0 0 24 24" aria-label="Share icon"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M6 11H5v10h14V11h-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> at the bottom of Safari (at the top on iPad). If you don’t see it, tap the <b>•••</b> button first.</li>
+   <li>Scroll down and tap <b>Add to Home Screen</b>. If it isn’t listed, tap <b>Edit Actions</b> at the bottom and add it.</li>
+   <li>Make sure <b>Open as Web App</b> is on (if you see it), then tap <b>Add</b>.</li>
+  </ol>
+  <p class="note">The Barry Law icon appears on your Home Screen. Open it once while online, and after that it works without internet. Nothing downloads from the App Store; this is how iPhone installs web apps.</p>
+  <button type="button" id="igClose">Got it</button>
+ </div>
+</div>
 <script>
 {
 if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
-const bar=document.getElementById('installbar'),go=document.getElementById('ibGo'),no=document.getElementById('ibNo');
+const $=id=>document.getElementById(id);
+const bar=$('installbar'),go=$('ibGo'),no=$('ibNo'),guide=$('iosguide');
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const ua=navigator.userAgent;
+const ios=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const inapp=ios&&(/FBAN|FBAV|Instagram|LinkedInApp|GSA\/|Twitter|Snapchat|Line\/|MicroMessenger|Outlook|GmailApp|Gmail|EdgiOS\/[\d.]+ Mobile\/\w+$/i.test(ua)||(!/Safari\//.test(ua)&&!/CriOS|FxiOS|EdgiOS/.test(ua)));
 let dismissed=false;try{dismissed=localStorage.getItem('hb-install-dismissed')==='1'}catch(e){}
 let deferred=null;
+const openGuide=()=>{$('igInapp').hidden=!inapp;$('igLink').textContent=location.href.split('#')[0];guide.hidden=false;guide.querySelector('.igcard').scrollTop=0;$('igTitle').focus({preventScroll:true})};
+$('igClose').addEventListener('click',()=>{guide.hidden=true});
+guide.addEventListener('click',e=>{if(e.target===guide)guide.hidden=true});
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;if(!standalone&&!dismissed)bar.hidden=false});
-const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-if(ios&&!standalone&&!dismissed){document.getElementById('ibText').textContent='In Safari, tap the Share button, then “Add to Home Screen”.';go.hidden=true;bar.hidden=false}
-go.addEventListener('click',async()=>{if(!deferred)return;deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;bar.hidden=true});
+if(ios&&!standalone){
+ $('ibTitle').textContent='Add the handbook to your iPhone';
+ $('ibText').textContent=inapp?'Open this page in Safari first, then add it to your Home Screen.':'Tap Share, then “Add to Home Screen”. It works without internet.';
+ go.textContent='Show me how';
+ if(!dismissed)bar.hidden=false;
+ const hint=document.querySelector('.hero .hint');
+ if(hint){const b=document.createElement('button');b.type='button';b.className='iosbtn';b.textContent='Add to iPhone Home Screen';b.addEventListener('click',openGuide);hint.parentNode.append(b)}
+}
+go.addEventListener('click',async()=>{if(ios){openGuide();return}if(!deferred)return;deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;bar.hidden=true});
 no.addEventListener('click',()=>{bar.hidden=true;try{localStorage.setItem('hb-install-dismissed','1')}catch(e){}});
 addEventListener('appinstalled',()=>{bar.hidden=true});
 const h1=document.querySelector('.hero h1');
-const net=()=>{let p=document.getElementById('offpill');if(!navigator.onLine){if(!p){p=document.createElement('span');p.id='offpill';p.className='offline-pill';p.textContent='Offline';h1.append(p)}}else if(p)p.remove()};
+const net=()=>{let p=$('offpill');if(!navigator.onLine){if(!p){p=document.createElement('span');p.id='offpill';p.className='offline-pill';p.textContent='Offline';h1.append(p)}}else if(p)p.remove()};
 addEventListener('online',net);addEventListener('offline',net);net();
 }
 </script>

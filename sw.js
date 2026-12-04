@@ -1,6 +1,6 @@
 // Barry Law Interactive Student Handbook: offline support.
 // When you change index.html, bump VERSION so students get the update.
-const VERSION = 'handbook-2026-27-v1';
+const VERSION = 'handbook-2026-27-v2';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-64.png'];
 
 self.addEventListener('install', e => {
