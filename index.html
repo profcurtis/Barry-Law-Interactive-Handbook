@@ -1,0 +1,1081 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="A searchable, plain-English guide to the Barry University School of Law Student Handbook 2026–2027, with the official wording beside every summary.">
+<meta name="theme-color" content="#7d1626">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/favicon-64.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Barry Law Handbook">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Barry Law Interactive Student Handbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,650&family=Public+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a reference students actually use, calm and exact
+   IDEA an annotated rulebook: every rule has a plain-English card beside the official text
+   PICTURE the 2026-27 academic year as a live timeline with a "you are here" marker
+   COLOUR white ground, Barry maroon field, rose tint panels, gold marker for today
+   TYPE Newsreader (display) + Public Sans (text)
+   LAYOUT maroon band with title, search and timeline; quick answers + numbers; sticky contents beside the topics; phones stack */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#140c0e);--ink:light-dark(#1d1416,#f2e9ea);--soft:light-dark(#5d4f52,#bfaeb1);--brand:light-dark(#8c1a2c,#e06d80);--field:light-dark(#7d1626,#3a1219);--tint:light-dark(#f8ecee,#22161a);--tint2:light-dark(#fdf6f7,#1b1114);--line:light-dark(#e6d3d6,#3b2a2e);--gold:#f2b705;--ok:light-dark(#1f6b45,#6fd19c);--warn:light-dark(#9a4a00,#ffb466)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;letter-spacing:-.01em;line-height:1.1;margin:0}
+a{color:var(--brand)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.hero{background:var(--field);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(28px,4vw,52px))}
+.hero a{color:#fff}
+.top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.hero h1{font-size:clamp(34px,5vw,52px);font-weight:650}
+.lede{font-size:17px;max-width:40em;margin:12px 0 0;color:#f6dfe3}
+.searchbox{display:flex;flex-direction:column;gap:8px}
+.searchbox label{font-weight:700}
+.sb{display:flex;gap:8px}
+#q{flex:1;font:16px "Public Sans",sans-serif;padding:13px 14px;border-radius:10px;border:2px solid #fff;background:#fff;color:#1d1416}
+#q:focus{outline:3px solid var(--gold);outline-offset:2px}
+.sb button{font:700 15px "Public Sans",sans-serif;border-radius:10px;border:2px solid #fff;background:transparent;color:#fff;padding:0 14px;cursor:pointer;min-height:44px}
+.hint{font-size:14px;color:#f1cdd3;margin:0}
+.hint button{background:none;border:0;color:#fff;text-decoration:underline;font:inherit;cursor:pointer;padding:2px}
+.tl{margin-top:34px;background:light-dark(#fff,#1d1114);color:var(--ink);border-radius:14px;padding:18px 18px 14px}
+.tlhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;align-items:baseline}
+.now{font-family:Newsreader,serif;font-size:clamp(21px,2.6vw,28px);font-weight:650}
+.now small{display:block;font:600 14px "Public Sans",sans-serif;color:var(--soft)}
+.track{position:relative;height:96px;margin-top:14px}
+.seg{position:absolute;top:22px;height:34px;border-radius:5px;font-size:12.5px;font-weight:700;color:#fff;display:flex;align-items:center;padding:0 6px;white-space:nowrap;overflow:hidden}
+.seg.cls{background:var(--brand)}
+.seg.ex{background:light-dark(#2b2023,#f2e9ea);color:light-dark(#fff,#1d1416)}
+.seg.rd{background:light-dark(#d79aa5,#8a4652)}
+.seg.br{background:repeating-linear-gradient(135deg,var(--line) 0 4px,transparent 4px 8px);color:var(--soft)}
+.mo{position:absolute;top:62px;font-size:12.5px;color:var(--soft);border-left:1px solid var(--line);padding-left:4px;height:30px;line-height:2.4}
+.today{position:absolute;top:2px;bottom:34px;width:3px;background:var(--gold);border-radius:2px}
+.today span{position:absolute;top:-2px;left:6px;font-size:12.5px;font-weight:800;white-space:nowrap;background:var(--gold);color:#1d1416;padding:0 6px;border-radius:4px}
+.today.r span{left:auto;right:6px}
+.next{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:8px;margin-top:6px;padding:0;list-style:none}
+.next li{background:var(--tint);border-radius:8px;padding:8px 10px;font-size:14px;line-height:1.35}
+.next b{display:block;font-size:13px;color:var(--brand)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--soft);margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px}
+.intro{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px 48px}
+h2{font-size:clamp(26px,3vw,34px);font-weight:650;margin-bottom:14px}
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.faq a{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--tint2)}
+.faq a:hover{border-color:var(--brand)}
+.faq b{display:block;font-size:15px;line-height:1.35}
+.faq span{display:block;font-size:14px;color:var(--soft);margin-top:4px;line-height:1.4}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.nums div{background:var(--bg);padding:12px 14px}
+.nums b{display:block;font-family:Newsreader,serif;font-size:30px;line-height:1.1;color:var(--brand);white-space:nowrap}
+.nums span{font-size:14px;line-height:1.35;display:block;margin-top:2px}
+.main{display:grid;grid-template-columns:250px minmax(0,1fr);gap:40px;align-items:start}
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px);max-height:calc(100vh - 24px);overflow:auto;font-size:14.5px;padding-right:4px}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc li a{display:flex;justify-content:space-between;gap:8px;padding:6px 10px;border-radius:7px;text-decoration:none;color:var(--ink);line-height:1.3}
+.toc li a:hover{background:var(--tint)}
+.toc li a.on{background:var(--brand);color:#fff}
+.toc .ct{font-size:12.5px;color:var(--soft)}
+.toc a.on .ct{color:#fff}
+.toc li[hidden]{display:none}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.tools button{font:600 14px "Public Sans",sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:8px 12px;cursor:pointer;min-height:40px}
+.tools button:hover{border-color:var(--brand)}
+#count{font-size:14px;color:var(--soft);align-self:center}
+.group{margin-bottom:38px;scroll-margin-top:16px}
+.group>h2{border-bottom:2px solid var(--brand);padding-bottom:8px;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.group>h2 small{font:600 13px "Public Sans",sans-serif;color:var(--soft)}
+.gintro{color:var(--soft);margin:-4px 0 12px;max-width:52em}
+details.topic{border-bottom:1px solid var(--line);scroll-margin-top:16px}
+details.topic>summary{list-style:none;cursor:pointer;padding:14px 40px 14px 0;position:relative}
+details.topic>summary::-webkit-details-marker{display:none}
+details.topic>summary::after{content:"+";position:absolute;right:6px;top:12px;font-size:26px;line-height:1;color:var(--brand);font-weight:400}
+details.topic[open]>summary::after{content:"−"}
+details.topic>summary h3{font-size:21px;font-weight:650}
+details.topic>summary p{margin:4px 0 0;color:var(--soft);font-size:15px;line-height:1.45}
+details.topic>summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.body{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;padding:4px 0 22px}
+.plain h4,.official h4{margin:0 0 6px;font-size:13px;font-weight:800;color:var(--brand)}
+.plain ul{margin:8px 0 0;padding-left:20px}
+.plain li{margin:4px 0}
+.plain p{margin:0 0 8px}
+.official{background:var(--tint);border-radius:10px;padding:14px 16px;max-height:560px;overflow:auto;font-size:14.5px;line-height:1.55}
+.official blockquote{margin:0 0 12px;padding-left:10px;border-left:3px solid var(--line)}
+.official cite{display:block;font-style:normal;font-weight:700;font-size:13px;color:var(--soft);margin-bottom:2px}
+.scroll{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;background:var(--tint2)}
+td.n,th.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.note{font-size:14px;color:var(--soft)}
+.flag{font-size:13px;color:var(--warn);display:block}
+.warnbox{border-left:4px solid var(--gold);background:var(--tint2);padding:10px 12px;border-radius:0 8px 8px 0;margin:10px 0;font-size:15px}
+.ladder{margin:10px 0;display:grid;gap:4px}
+.rung{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:10px;align-items:center;font-size:14.5px}
+.rung b{font-variant-numeric:tabular-nums;text-align:right;font-size:16px}
+.rung span{padding:7px 10px;border-radius:6px;background:var(--tint)}
+.rung.bad span{background:light-dark(#fbe3e3,#3a1a1d)}
+.rung.good span{background:light-dark(#e3f3ea,#15291f)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:8px 0}
+.steps li{counter-increment:s;position:relative;padding:0 0 10px 38px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.tabs button{font:600 13.5px "Public Sans",sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:7px 12px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+.terms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.terms div{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14.5px}
+.terms b{display:block;color:var(--brand);font-size:13.5px}
+.terms em{font-style:normal;font-weight:700}
+mark{background:var(--gold);color:#1d1416;border-radius:2px}
+.empty{padding:30px;border:1px dashed var(--line);border-radius:12px;text-align:center;color:var(--soft)}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+.mtoc{display:none}
+@media(max-width:1000px){.body{grid-template-columns:minmax(0,1fr)}.official{max-height:none}}
+@media(max-width:900px){.top,.intro{grid-template-columns:minmax(0,1fr)}.main{grid-template-columns:minmax(0,1fr)}nav.toc{display:none}.mtoc{display:block;margin-bottom:16px;border:1px solid var(--line);border-radius:10px;padding:10px 14px}.mtoc summary{font-weight:700;cursor:pointer}.mtoc a{display:block;padding:6px 0}}
+@media(max-width:600px){.faq{grid-template-columns:minmax(0,1fr)}.terms{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:6px 5px}.seg{font-size:0;padding:0}.track{height:90px}details.topic>summary h3{font-size:19px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+[hidden]{display:none!important}
+img{max-width:100%}
+.installbar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--ink);color:var(--bg);display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding:12px max(5vw,16px) calc(12px + env(safe-area-inset-bottom,0px));font-size:15px;box-shadow:0 -2px 12px rgba(0,0,0,.2)}
+.installbar b{display:block}
+.installbar .ib{display:flex;gap:8px}
+.installbar button{font:700 15px "Public Sans",sans-serif;border-radius:8px;border:2px solid var(--bg);padding:8px 14px;cursor:pointer;min-height:44px}
+#ibGo{background:var(--gold);border-color:var(--gold);color:#1d1416}
+#ibNo{background:transparent;color:var(--bg)}
+.offline-pill{display:inline-block;margin-left:8px;font:700 12.5px "Public Sans",sans-serif;background:var(--gold);color:#1d1416;border-radius:999px;padding:2px 10px;vertical-align:middle}
+</style>
+</head>
+<body>
+
+
+<header class="band hero">
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <h1>Barry Law Interactive Student Handbook</h1>
+    <p class="lede">Every rule from the 2026–2027 Handbook, with a plain-English version beside the official wording. Search it, skim it, and open only what you need.</p>
+   </div>
+   <div class="searchbox">
+    <label for="q">Search the handbook</label>
+    <div class="sb"><input id="q" type="search" placeholder="Try “absences”, “exam deferral”, “pro bono”" autocomplete="off"><button id="clear" type="button">Clear</button></div>
+    <p class="hint">Popular: <button type="button" data-q="absences">absences</button> <button type="button" data-q="deferral">exam deferral</button> <button type="button" data-q="refund">refunds</button> <button type="button" data-q="probation">probation</button> <button type="button" data-q="pro bono">pro bono</button> <button type="button" data-q="AI">AI</button></p>
+   </div>
+  </div>
+  <div class="tl" aria-label="2026–2027 academic year timeline">
+   <div class="tlhead"><div class="now" id="now">2026–2027 academic year</div><a href="#t-calendar" style="color:var(--brand);font-weight:700;font-size:15px">Full calendar</a></div>
+   <div class="track" id="track"></div>
+   <div class="legend"><span><i style="background:var(--brand)"></i>Classes</span><span><i style="background:light-dark(#d79aa5,#8a4652)"></i>Reading period</span><span><i style="background:light-dark(#2b2023,#f2e9ea)"></i>Exams</span><span><i style="background:repeating-linear-gradient(135deg,var(--line) 0 3px,transparent 3px 6px)"></i>Break</span></div>
+   <ul class="next" id="next"></ul>
+  </div>
+ </div>
+</header>
+
+<section class="band">
+ <div class="wrap intro">
+  <div>
+   <h2>Quick answers</h2>
+   <div class="faq" id="faq"></div>
+  </div>
+  <div>
+   <h2>Numbers to know</h2>
+   <div class="nums">
+    <div><b>2.00</b><span>Cumulative GPA for good standing</span></div>
+    <div><b>2.50</b><span>Below this you’re placed on academic support</span></div>
+    <div><b>2 / 4 / 6</b><span>Absences allowed per course meeting 1, 2 or 3 times a week</span></div>
+    <div><b>30 min</b><span>Arrive this early for every exam</span></div>
+    <div><b>48 hrs</b><span>Examplify installed and exams downloaded</span></div>
+    <div><b>90</b><span>Credits to graduate (60 at Barry Law)</span></div>
+    <div><b>50 hrs</b><span>Community service, 25 of them pro bono</span></div>
+    <div><b>6 hrs</b><span>Professional Enhancement, incl. 1 cultural-competency hour</span></div>
+    <div><b>$250</b><span>Monthly late fee on unpaid tuition</span></div>
+    <div><b>7 days</b><span>Business days to petition after a dismissal notice</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap main">
+  <nav class="toc" aria-label="Contents"><ol id="toc"></ol></nav>
+  <div>
+   <details class="mtoc"><summary>Jump to a section</summary><div id="mtoc"></div></details>
+   <div class="tools"><button type="button" id="openAll">Open all</button><button type="button" id="closeAll">Close all</button><span id="count"></span></div>
+   <div id="topics"></div>
+   <div class="empty" id="empty" hidden>Nothing matches that search. Try a shorter word, like “exam” or “GPA”.</div>
+  </div>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap">
+  <p><b>This page is a study aid, not the Handbook.</b> It summarizes the Barry University Dwayne O. Andreas School of Law Student Handbook 2026–2027 (last revised August 10, 2026). If anything here differs from the official Handbook, the Handbook controls. Policies can change during the year; changes are announced to your Barry Law email.</p>
+  <p>Questions about what a rule means go to the Senior Associate Dean for Academic Affairs, whose written interpretation is authoritative (Part Two, Section I, Rule 4).</p>
+ </div>
+</footer>
+
+<script>
+{
+const G=[
+["start","Start here","How the handbook works, asking for exceptions, and words with special meanings."],
+["dates","Calendar & key dates","Every deadline for Fall 2026, Spring 2027 and Summer 2027."],
+["campus","Campus life & services","Getting help, staying safe, and the everyday stuff."],
+["money","Tuition & financial aid","Paying, refunds, scholarships and keeping your aid."],
+["reg","Registering for courses","Course loads, registration, required courses, add/drop and withdrawals."],
+["attend","Attendance","How many classes you can miss, and what happens if you go over."],
+["exams","Exams","Scheduling, deferrals, exam day and reviewing your exam."],
+["grades","Grades & credit","The grade scale, the curve, incompletes, grade challenges and non-classroom credit."],
+["ai","Generative AI","When you can and can’t use tools like ChatGPT."],
+["standing","Academic standing","Good standing, academic support, probation and dismissal."],
+["leave","Leave, withdrawal & transfer","Taking time off, leaving, or transferring."],
+["grad","Graduating & the bar","Every graduation requirement and deadline, honors, and bar admission."],
+["conduct","Student Conduct Code","Non-academic conduct: what’s prohibited and how discipline works."],
+["honor","Honor Code","Academic honesty: what counts as a violation and how cases are handled."],
+["guides","Course plans & appendices","Course progression guides, experiential courses and honors certificates."]
+];
+const T=[];
+const add=(g,id,t,sum,plain,off)=>T.push({g,id,t,sum,plain,off});
+const q=(c,x)=>`<blockquote><cite>${c}</cite>${x}</blockquote>`;
+
+/* ---------- START ---------- */
+add("start","basics","How the handbook works","It’s the rulebook for the year, you’re expected to know it, and changes arrive by email.",
+`<p>The 2026–2027 Handbook replaces every earlier version. You’re presumed to know what’s in it, including official notices posted on the website or sent to your Barry Law email.</p>
+<ul><li>Rules can change mid-year. A change takes effect when it’s emailed to students and posted on the website, so <b>check your Barry Law email regularly</b>.</li>
+<li>If you reasonably relied on an old version of an academic rule and a change would unfairly hurt you, you can file a Petition for Variance asking to keep the old rule.</li>
+<li>Confused about what a rule means? Ask the <b>Senior Associate Dean for Academic Affairs</b>. Their written interpretation is the official answer.</li>
+<li>The Handbook is not a contract, and bar admission is decided by each state’s bar, not the law school.</li></ul>
+<p class="note">Who can change what: the faculty votes on the academic program, academic standards and the Honor Code. The Dean can change Part One, the Conduct Code, procedures and the appendices. University-level policies (mission, non-discrimination, Title IX, disability, financial aid and refunds) change only through the University.</p>`,
+q("Page 2","This Handbook supersedes all prior Handbooks and any other documents or provisions on the subjects it covers. Every student is responsible for knowing and following the rules in this Handbook.")+
+q("Disclaimer","All policies are subject to change at any time. A change takes effect when it is announced via email to Barry University student email accounts and the School of Law website. This Handbook is not a contract.")+
+q("Part Two, §I, Rule 2","Students are presumed to know the Academic Rules, including official notices published on the School of Law website and/or sent to Barry Law student email accounts.")+
+q("Part Two, §I, Rule 3(B)","A student who reasonably relied on a prior version of a Rule, and who would be materially and unfairly prejudiced by the application of an amendment, may file a Petition for Variance under Section I, Rule 6 requesting that the prior rule be applied. Relief under this paragraph is within the sole discretion of the Dean or their designee.")+
+q("Part Two, §I, Rule 4","Questions about the meaning or application of the Academic Rules should be directed to the Senior Associate Dean for Academic Affairs, whose written interpretation is authoritative."));
+
+add("start","petition","Asking for an exception: the Petition for Variance","One form covers almost every request for an exception, extension, waiver or reinstatement.",
+`<p>Need an exception to a rule, like extra absences, an exam deferral, or permission to graduate after missing a deadline? You file a <b>Petition for Variance</b> with the Registrar’s Office.</p>
+<ol class="steps"><li>Get the form from the Registrar’s webpage.</li><li>Name the rule, say what you’re asking for, explain the facts, and attach <b>all</b> your documentation. Incomplete petitions can be sent back, which delays things.</li><li>The Senior Associate Dean decides (unless a rule names someone else). There’s no right to appear in person.</li><li>You’ll ordinarily get a written answer within <b>10 business days</b>. Decisions are final unless a specific rule allows review.</li></ol>`,
+q("Part Two, §I, Rule 6","A. A student who seeks individual relief under these Rules, including an exception, deferral, extension, waiver, exemption, or reinstatement, must submit a Petition for Variance to the Registrar’s Office using the form available on the Registrar’s webpage. The petition must be in writing and must identify the Rule involved, state the relief requested, set out the supporting facts, and attach all supporting documentation. An incomplete petition may be returned, which will delay the decision.<br>B. The Senior Associate Dean for Academic Affairs decides petitions unless a specific Rule assigns the decision to another officer or body. The Senior Associate Dean may, in their discretion, refer a petition that presents a significant question of policy to the Academic Standards Committee. The petitioning student has no right of personal appearance before any officer or body.<br>C. The student will ordinarily receive written notice of the decision within ten (10) business days after the complete petition is filed.<br>D. Decisions on petitions are final unless a specific Rule provides for further review."));
+
+add("start","words","Words with special meanings","“Days” means business days, and “extraordinary circumstances” has a narrow definition.",
+`<ul><li><b>Days</b>: if a deadline just says “days,” it means <b>business days</b> (days the administrative offices are open). “Calendar days” means every day.</li>
+<li><b>Extraordinary circumstances</b>: serious illness or injury (yours, or a serious illness, injury or death in your immediate family), military obligations, a required court appearance, religious observance, or something similarly compelling and beyond your control, <b>with documentation</b>. Travel and personal plans never count.</li>
+<li><b>GPA thresholds</b> are applied to two decimal places with <b>no rounding</b>. A 1.999 is a 1.99, not a 2.00.</li>
+<li><b>Good standing</b>: cumulative GPA of 2.00 or higher, and not dismissed, suspended, expelled or withdrawn.</li>
+<li><b>Successfully complete</b>: a D or higher, or a P in a pass/fail course.</li>
+<li><b>Semester</b>: 13 weeks of classes plus exams. <b>Summer</b>: 7 weeks plus exams.</li>
+<li><b>Credit hour</b>: about one hour of class and two hours of outside work per week for 15 weeks.</li></ul>`,
+q("Part Two, §I, Rule 5(D)","“Business day” means a day on which the School of Law’s administrative offices are open, and “calendar day” means every day. A deadline stated in days without further specification means business days.")+
+q("Part Two, §I, Rule 5(F)","“Extraordinary circumstances” means serious illness or injury of the student; serious illness, injury, or death of a member of the student’s immediate family; military service obligations; a court appearance that the student is legally required to attend; religious observance; or other similarly compelling circumstances beyond the student’s control, supported by documentation. Travel and other personal plans are not extraordinary circumstances.")+
+q("Part Two, §I, Rule 5(G)","Every GPA threshold in these Rules will be applied to two decimal places, without rounding.")+
+q("Part Two, §I, Rule 5(H)","“Good standing” means that a student has a cumulative grade point average of 2.00 or higher and has not been academically dismissed, suspended, expelled, or withdrawn.")+
+q("Part Two, §I, Rule 5(K)","“Successfully complete” means to earn a grade of “D” or higher in a graded course or a grade of “P” in a pass/fail course."));
+
+add("start","mission","Mission and learning outcomes","Who the school is and the five skill areas every graduate should leave with.",
+`<p>Barry University Dwayne O. Andreas School of Law was founded in 1995 and joined Barry University in 1999. It is the only Dominican law school in the United States, sponsored through Barry by the Adrian Dominican Sisters. Its mission centres on quality legal education in a caring environment, ethics and competence, and a commitment to social justice and the Earth community.</p>
+<p>By graduation you should be able to:</p>
+<ul><li>Know and apply substantive and procedural law, including as tested on the bar exam.</li>
+<li>Analyze, research, and write and argue persuasively, from court memos and appellate briefs to oral argument.</li>
+<li>Apply the rules of professional conduct and develop your professional identity.</li>
+<li>Work with people of diverse backgrounds and promote social and ecological justice through pro bono or community service.</li>
+<li>Understand cross-cultural competency and the lawyer’s duty to eliminate bias, discrimination and racism in the law.</li></ul>`,
+q("School of Law Mission Statement (excerpt)","Barry University Dwayne O. Andreas School of Law is the only Dominican Law School in the United States and the first American Law School to be part of a university founded by religious women. The School of Law endeavors to offer a quality legal education in a caring environment with a religious dimension so that study and reflection lead to informed action and commitment to social justice leads to collaborative service.")+
+q("Institutional Learning Outcomes","The outcomes track ABA Standards 302(a)–(d) and 303(c): knowledge of substantive and procedural law; legal analysis, research, problem solving and communication; professional and ethical responsibilities; other professional skills including working with diverse others and pro bono service; and education on bias, cross-cultural competency and racism. Adopted August 13, 2015; updated May 6, 2022."));
+
+add("start","nondiscrimination","Non-discrimination and harassment","Discrimination and harassment are prohibited; here’s where to report it.",
+`<p>Barry does not discriminate on the basis of race, creed, color, ethnicity, national origin, ancestry, religion, gender, sexual orientation, gender identity or expression, genetic information, familial or marital status, pregnancy, age, disability or military status. Retaliation for reporting is prohibited.</p>
+<ul><li>Student complaints of harassment or discrimination go to the <b>Associate Dean for Student Affairs</b> (or to the Dean if the complaint is about that Associate Dean). You can always go straight to the Dean.</li>
+<li>All such matters are referred to the University Title IX Coordinator. Sex-based discrimination, harassment or violence can be reported directly to <b>titleix@barry.edu</b>.</li>
+<li>For anonymous reports, use the University hotline (see <a href="#t-safety">Safety & emergencies</a>).</li></ul>`,
+q("Non-Discrimination Policy","For student complaints, the Dean’s Designee is the Associate Dean for Student Affairs; if the complaint is against the Dean’s Designee, then the complaint should be made to the Dean. Nothing in this section shall preclude a complaint being filed directly with the Dean. … In all instances the Associate Dean for Student Affairs of the School of Law will refer these matters to the University Title IX Coordinator.")+
+q("Non-Discrimination Policy","Complaints regarding sex-based discrimination or retaliation, including, without limitation, sexual harassment, sexual violence, and unequal opportunities, may be submitted directly to the University’s Title IX Coordinator at titleix@barry.edu."));
+
+/* ---------- DATES ---------- */
+add("dates","calendar","Academic calendar 2026–2027","Add/drop, first and last days, holidays, exams and grade dates for all three terms.",
+`<div id="calTables"></div>
+<p class="note">The calendar is subject to change. A <b>Legislative Day</b> (for example “Legislative Monday”) is a weekday that follows a different day’s class schedule, used to make up for holidays so every class meets the ABA-required minutes.</p>
+<p class="note"><b>Possible make-up Saturdays</b> if classes are cancelled. Fall 2026: Sep. 12, Sep. 26, Oct. 10, Oct. 24, Nov. 14. Spring 2027: Jan. 30, Feb. 20, Mar. 20, Apr. 3, Apr. 17. Summer 2027: Jun. 12, Jun. 26, Jul. 10.</p>
+<div class="warnbox">Don’t make travel plans during any exam period. The exam schedule can change, and travel is never a reason to defer an exam.</div>`,
+q("Academic Calendar","The Academic Calendar is subject to change.")+
+q("Calendar footnote *","Students considering dropping courses should consult the institutional refund policy in student handbook for full tuition refund schedule.")+
+q("Calendar footnote **","A Legislative Day (for example, \"Legislative Tuesday”) is a specific weekday that follows a different day's class schedule or is taught after the thirteenth week of the semester. It is used as a make-up class day to balance out holidays and ensure that every class meets the number of instructional minutes required by the American Bar Association for the award of credit.")+
+q("Part Two, §III, Rule 2","Under ABA requirements, every cancelled class or examination must be made up at a scheduled time, which may include evenings and weekends, and attendance at the make-up session is mandatory. The academic calendar includes built-in make-up days and students are expected to be available to attend class on published make-up days."));
+
+add("dates","holidays","Holidays and make-up days","Which holidays have a make-up day and whose schedule that day follows.",
+`<div class="scroll"><table><thead><tr><th>Holiday</th><th>Date</th><th>Made up on</th><th>Follows</th></tr></thead><tbody>
+<tr><td colspan="4"><b>Fall 2026</b></td></tr>
+<tr><td>Labor Day</td><td class="n">Mon, Sep. 7</td><td class="n">Mon, Nov. 23</td><td>Monday schedule</td></tr>
+<tr><td>Columbus Day / Indigenous People’s Day</td><td class="n">Mon, Oct. 12</td><td>None needed</td><td>—</td></tr>
+<tr><td>Veterans Day</td><td class="n">Wed, Nov. 11</td><td class="n">Tue, Nov. 24</td><td>Wednesday schedule</td></tr>
+<tr><td colspan="4"><b>Spring 2027</b></td></tr>
+<tr><td>MLK Day</td><td class="n">Mon, Jan. 18</td><td class="n">Fri, Apr. 16</td><td>Monday schedule</td></tr>
+<tr><td>Presidents Day</td><td class="n">Mon, Feb. 15</td><td>None needed</td><td>—</td></tr>
+<tr><td>Easter Break</td><td class="n">Thu, Mar. 25</td><td class="n">Mon, Apr. 19</td><td>Thursday schedule</td></tr>
+<tr><td colspan="4"><b>Summer 2027</b></td></tr>
+<tr><td>Juneteenth</td><td class="n">Fri, Jun. 18</td><td class="n">Tue, Jul. 13</td><td>Friday schedule</td></tr>
+<tr><td>Independence Day</td><td class="n">Mon, Jul. 5</td><td class="n">Mon, Jul. 12<span class="flag">Printed as “Jul. 1219” in the PDF; the calendar lists Jul. 12.</span></td><td>Monday schedule</td></tr>
+</tbody></table></div>`,
+q("Holidays Observed and Legislative Days","Note that observance does not, in all cases, require a legislative day where regularly scheduled instructional time is sufficient to meet the ABA standard for contact time."));
+
+/* ---------- CAMPUS ---------- */
+add("campus","safety","Safety and emergencies","24-hour security, escorts, emergency alerts and the anonymous hotline.",
+`<div class="scroll"><table><tbody>
+<tr><th>Emergency</th><td><b>911</b></td></tr>
+<tr><th>Campus security (24 hours)</th><td class="n">321-206-5744 or 407-733-9618</td></tr>
+<tr><th>Anonymous hotline</th><td class="n">English 1-800-398-1496<br>Spanish 1-800-216-1288</td></tr></tbody></table></div>
+<ul><li>Security will walk you between buildings or to your car any time. Just call the officer on duty.</li>
+<li>Theft, fire, property damage, illegal substance use, assault or injury must be reported to security with an incident report.</li>
+<li>Emergency announcements come by email and the University’s emergency messaging system. Keep your emergency contact current in the Student Portal (communication section).</li>
+<li>During an emergency you must follow directions from school officials and emergency personnel.</li>
+<li>The hotline doesn’t use caller ID, recording or tracking. If you stay anonymous, you get a secret ID number or password to check on your report.</li></ul>`,
+q("Security on Campus","The law school staffs 24-hour security personnel on campus. For all security concerns or if assistance is needed at any time students should contact the “on duty” security staff member at 321-206-5744 or 407-733-9618. Students should dial 911 in the event of a situation that requires emergency response by police or fire departments.")+
+q("Security on Campus","All incidents, regardless of the time of occurrence, involving theft, fire, destruction of property, illegal substance use, assault, or personal injury require an incident report filed with the security staff member on duty.")+
+q("Emergencies","In an emergency, students must comply with the directions of School of Law officials and emergency personnel. Official emergency announcements are sent through email and the University’s emergency messaging system."));
+
+add("campus","wellbeing","Counseling and mental health","Free, confidential counseling is available 24/7 through Uwill.",
+`<p>Every enrolled student gets <b>free, confidential</b> access to therapists and on-demand crisis counseling through <b>Uwill</b>, on the website or mobile app, 24/7/365. Register with your Barry Law email.</p>
+<ul><li>In an emergency, call <b>911</b>.</li><li>988 Suicide & Crisis Lifeline: call or text <b>988</b> (988lifeline.org).</li><li>Crisis Text Line: text <b>741741</b> (crisistextline.org).</li></ul>`,
+q("Student Counseling Services","Barry University School of Law offers its students free and confidential access to therapists and on-demand crisis counseling by the Uwill website and/or mobile app. To access these services, students will need to use their Barry law email to register. Services are available 24/7/365 by logging onto the website or mobile app."));
+
+add("campus","disability","Disability accommodations and service animals","Accommodations go through the Office of Accessibility Services, and you have to start the request.",
+`<ul><li>Contact the <b>Office of Accessibility Services (OAS)</b>: Voice/TDD (305) 899-3488, accessibility.services@barry.edu.</li>
+<li>You must provide documentation of the disability and how it substantially limits a major life activity. Once OAS has it, the Associate Dean for Student Affairs is notified and the accommodations are put in place.</li>
+<li>Accommodations are individual, so two people with similar conditions may get different plans.</li>
+<li><b>It’s on you to ask, and to ask in time.</b> No accommodation is given if you don’t start the request or don’t provide documents on time.</li>
+<li>Temporary medical conditions aren’t covered by the ADA, but you can still request help through OAS with documentation and a physician’s verification.</li>
+<li><b>Service animals</b> are welcome wherever you can go; register them with OAS (no proof of training needed). <b>Emotional support animals are not permitted on campus.</b></li></ul>`,
+q("Students with Disabilities","It is the sole responsibility of the student to seek the necessary accommodation. No accommodation will be given if the student fails to initiate the request or provide the necessary documentation in a timely manner.")+
+q("Service Animals on Campus","No documentation of the animal's training is required, but students must register their service animals with the Office of Accessibility Services (OAS). … Emotional Support Animals (ESAs), on the other hand, are not considered service animals under the ADA. … ESAs are not permitted on campus."));
+
+add("campus","help","IT help, ID cards and the library","Where to go for laptops, exam software, IDs, research help and study rooms.",
+`<div class="scroll"><table><tbody>
+<tr><th>IT Helpdesk</th><td>321-206-5799, lawhelp@barry.edu. Law Library, 1st floor. Mon–Thu 8:00 a.m.–6:30 p.m., Fri 8:00 a.m.–4:00 p.m. Evening support Mon–Thu 5:00–9:00 p.m.</td></tr>
+<tr><th>ID cards</th><td>Issued at orientation. Carry it on campus and show it when asked. Only you may use it. Replacements are charged to your account; contact IT.</td></tr>
+<tr><th>Reference librarians</th><td>Email is fastest. You can also book a Personal Research Consultation online.</td></tr>
+<tr><th>Reserves</th><td>Study aids and course reserves at the Circulation Desk, usually 4-hour checkout. Digital reserves are in Canvas. The library doesn’t stock casebooks.</td></tr>
+<tr><th>Study rooms</th><td>Reserve in advance on the library website.</td></tr>
+<tr><th>Technical Services</th><td>Database access problems and <b>notarization</b>. (Separate from IT.)</td></tr></tbody></table></div>`,
+q("Information Technology","The IT department is the primary contact for issues relating to email, classroom technology, computer laptop issues, and exam software.")+
+q("Identification Cards","Identification cards are required while on campus and students are required to provide their ID card upon request to authorized personnel. This card must be used only by the student whose name and picture appear on the card."));
+
+add("campus","everyday","Everyday campus services","Café hours, lockers, mail folders, copiers, lost and found, room bookings and the bookstore.",
+`<div class="scroll"><table><tbody>
+<tr><th>Sidebar Café</th><td>Moot Court Building. Mon–Fri 7:30 a.m.–3:00 p.m.; Starbucks coffee until 6:30 p.m. (fall and spring). Vending 24/7. Hours change during breaks.</td></tr>
+<tr><th>Bookstore</th><td>Online only at mybarrystore.com. Always choose <b>Ship to Home</b>, never in-store pickup. Paying with a book voucher? Use your student ID number. Help: CampusStore.Barry@BibliU.com.</td></tr>
+<tr><th>Lockers</th><td>Limited, Law Library 1st floor, for students without a car. Bring your own lock and empty it every day. Three ADA lockers; keys from the Facilities Manager via the Maintenance mailbox.</td></tr>
+<tr><th>Mail folders</th><td>Law Library 1st floor, to the right. Check regularly. Campus use only, not for U.S. mail.</td></tr>
+<tr><th>Copiers</th><td>Six on campus. 5¢ black-and-white, 30¢ color. Scanning to email is free. Journals, Moot Court, Trial Team and Dean’s Study Fellows get print codes from IT.</td></tr>
+<tr><th>Lost and found</th><td>Library Circulation Desk or the Registrar’s reception window in the LAC. Items are kept about 30 days.</td></tr>
+<tr><th>Booking a room</th><td>Rules at weblaw.barry.edu/room-reservations; see open rooms at barrylawschool.skedda.com/booking; send requests to lawrooms@barry.edu. Don’t move furniture without permission.</td></tr>
+<tr><th>Repairs</th><td>Tell a faculty or staff member, or email facilities.</td></tr>
+<tr><th>Your address</th><td>Keep permanent, local and emergency contacts current in the Student Portal, or you may be blocked from registering or getting transcripts.</td></tr></tbody></table></div>`,
+q("Barry Online Bookstore","All Barry Law Students must choose Ship to HOME Address to receive any/all orders. DO NOT choose Pick Up in Store.")+
+q("Student Lockers","Students must provide their own lock and empty the locker when they leave campus each day.")+
+q("Change of Address","Failure to keep information up to date may prevent students from registering for courses or receiving transcripts."));
+
+add("campus","rules","Campus rules: parking, smoking, alcohol, weapons, guests","The short list of campus rules people most often break.",
+`<ul><li><b>Parking</b>: lined spaces only, never in reserved (administration, faculty, staff, visitor) spaces, medians or sidewalks. Register every vehicle on the Student Vehicle Registration form.</li>
+<li><b>Driving</b>: campus traffic is one-way. Don’t drive against it.</li>
+<li><b>Smoke-free</b>: no smoking or vaping of any kind anywhere on campus.</li>
+<li><b>Alcohol and drugs</b>: not allowed on School of Law property, except at a school event the Dean approved in advance.</li>
+<li><b>Firearms and weapons</b>: banned on all Barry campuses and at events, including in your car.</li>
+<li><b>Children</b>: minors aren’t allowed on campus or in classrooms (including the library), except at family events, admissions visits, or clinic meetings.</li>
+<li><b>Food</b>: allowed in most classrooms. Drinks in spill-proof containers.</li>
+<li><b>Recording</b>: you may not record any class, lecture or meeting without the instructor’s permission or an approved accommodation.</li>
+<li><b>Logo</b>: using the school’s name, logo or seal needs written approval from the Associate Dean of Communications, Digital Marketing and Enrollment Management.</li></ul>`,
+q("Firearms on Campus","The possession of firearms and weapons is prohibited on all Barry University campuses, facilities, and events. This includes carrying or storing firearms in vehicles or offices.")+
+q("Smoke-Free Campus","Smoking, vaping, or any other smoking products, by any method, including but not limited to cigarettes, cigars, pipes, and e-cigarettes, is not permitted on campus.")+
+q("Conduct Code §VI(F)(2)","Children and minors are not permitted on campus or in classrooms, including the library. This policy does not apply to School of Law events designated for families, to prospective applicants and their families, or to minors meeting with representatives of the Clinical Programs.")+
+q("Conduct Code §VI(F)(5)","Students may not record any class, lecture, seminar, meeting, or workshop, except as an approved disability accommodation or with the instructor’s permission."));
+
+add("campus","orgs","Career Services, Student Life and organizations","Your mandatory 1L career meeting, and the GPA you need to hold office.",
+`<ul><li><b>Career Services (CSO)</b>: every first-semester student must attend the 1L CSO meeting (in person or virtual) before <b>February 15</b> (fall entrants) or <b>June 15</b> (spring entrants). CSO uses 12Twenty Connect to track requirements and post jobs, and it signs off on your pro bono, PEP and cultural-competency hours.</li>
+<li><b>Student organizations</b>: to be an officer or an SBA Senator you need a cumulative GPA of at least <b>2.300</b> (some groups require more). Fall below it and you must resign immediately.</li>
+<li><b>Co-curricular organizations</b> (law journals, Trial Team, Moot Court Board): get your printing allotment from IT; budgets go through Virginia Traver, Director of Finance & Administrative Services; competition travel follows the Barry University Travel Policy.</li>
+<li><b>Course evaluations</b> are anonymous (through Anthology). Faculty only see results after all grades are posted.</li>
+<li>The <b>Center for Earth Jurisprudence</b>, in the Clinic building, works on law and policy that protect nature.</li></ul>`,
+q("Student Organizations","A student must have a cumulative grade point average of at least 2.300 to serve as an officer of a student organization or as a Senator in the Student Bar Association, and some organizations set higher requirements. A student who falls below the applicable minimum is disqualified and must resign immediately; if the student does not resign, the Dean or the Associate Dean of Student Affairs will remove the student from office.")+
+q("Part Two, §IX, Rule 1(A)","Every first-semester student must attend a 1L CSO meeting, in person or virtually, before February 15 (fall entrants) or June 15 (spring entrants)."));
+
+add("campus","complaints","Complaints, suggestions and your records","How formal complaints work, and your privacy rights under FERPA.",
+`<p><b>Formal complaints</b> about compliance with ABA Standards:</p>
+<ol class="steps"><li>Fill out the Student Complaint Form on the Registrar’s webpage and send it to the Associate Dean for Student Affairs (or the Senior Associate Dean if it’s about the Associate Dean). Anonymous complaints aren’t considered.</li><li>You’ll get an acknowledgment within <b>5 business days</b>.</li><li>Within <b>2 weeks</b> after that, they’ll meet with you or respond in writing.</li><li>You can appeal to the Dean within <b>10 days</b> of hearing what the school will do. The Dean’s decision is final.</li></ol>
+<p>For anything else, there’s an anonymous electronic <b>Suggestion Box</b> on weblaw.</p>
+<p><b>Your records (FERPA)</b>: you can inspect your education records and limit who sees them. “Directory information” is your name, University email and major field of study; you can block its release by written notice each fall and spring. Don’t share classmates’ emails or contact info outside the school without permission.</p>`,
+q("Student Complaints","The Associate Dean for Student Affairs shall acknowledge the complaint within five (5) business days of receipt of the written complaint. … Within two (2) weeks of acknowledgment of the complaint, the Associate Dean for Student Affairs shall either meet with the complaining student or respond to the substance of the complaint in writing. … Within ten (10) days of being advised of any action the School of Law will take to address the matter, the student may appeal the decision to the Dean of the School of Law. Any decision made by the Dean shall be final.")+
+q("FERPA","Students are prohibited from disseminating other students’ email addresses or contact information to any outside person or entity without the express authorization of the administration."));
+
+add("campus","directory","Who’s where: offices and administration","Office locations and the deans you’re most likely to need.",
+`<div class="scroll"><table><thead><tr><th>Office</th><th>Location</th></tr></thead><tbody>
+<tr><td>Office of the Dean</td><td>Law Advocacy Center (LAC), 3rd floor, Suite 309</td></tr>
+<tr><td>Registrar’s Office</td><td>LAC, 1st floor, Rooms 109E, 109L, 109M</td></tr>
+<tr><td>Student Financial Services</td><td>LAC, 1st floor, Rooms 109B, 109C, 109D, 109H</td></tr>
+<tr><td>Finance Department</td><td>LAC, 3rd floor, Rooms 310F, 310G</td></tr>
+<tr><td>Admissions</td><td>ALC, 1st floor, Room 108</td></tr>
+<tr><td>Career Services</td><td>ALC, 1st floor, Rooms 106, 107</td></tr>
+<tr><td>Student Life</td><td>ALC, 1st floor, Room 105</td></tr>
+<tr><td>CLASP (academic success & bar prep)</td><td>Law Library, 2nd floor, Room 226</td></tr>
+<tr><td>Information Technology</td><td>Law Library, 1st floor, Technical Services</td></tr>
+<tr><td>Clinical Programs</td><td>Clinical Building, Suite 101A</td></tr>
+<tr><td>Center for Earth Jurisprudence</td><td>Clinical Building, Suite 200A</td></tr>
+<tr><td>Faculty Administrative Assistants</td><td>Faculty Building, 100A</td></tr>
+<tr><td>Facilities</td><td>Modular Building C</td></tr>
+<tr><td>Human Resources</td><td>LAC, 3rd floor, Room 310D</td></tr>
+<tr><td>Institutional Advancement</td><td>LAC, 3rd floor, Room 310C</td></tr>
+<tr><td>Law Library</td><td>Euliano Law Library</td></tr></tbody></table></div>
+<p><b>Administration</b>: Charles Rose III, Dean · Kelly K. Curtis, Senior Associate Dean for Academic Affairs · Davey Jay, Associate Dean for Student Affairs · Angelo Milone, Associate Dean of Communications, Digital Marketing and Enrollment Management · Mary Ruggeri, Director of Dean’s Office Operations · Assistant Dean of Administration and Faculty Development: to be announced.</p>
+<p class="note">Rule of thumb: academic rules, petitions and exams go to the <b>Senior Associate Dean for Academic Affairs</b> (through the Registrar). Complaints, conduct, accommodations and transfers go to the <b>Associate Dean for Student Affairs</b>.</p>`,
+q("Administration and Law School Departments","Office of the Dean – Law Advocacy Center, 3rd Floor, Suite 309. School of Law Departments are listed with building and room numbers as shown."));
+
+/* ---------- MONEY ---------- */
+add("money","tuition","Paying tuition","Tuition is due on the first day of classes, and late fees add up fast.",
+`<div class="warnbox"><b>Due date: the first day of classes</b> each term. If you don’t pay or set up a payment arrangement, your registration is cancelled.</div>
+<ul><li>Late fee: <b>$250</b>, posted the first Friday after classes start, then another $250 on the first of each month until paid.</li>
+<li>You can’t register for the next term with a delinquent balance of <b>$1,000 or more</b>.</li>
+<li>Your course selection isn’t confirmed until you’ve paid or arranged payment.</li></ul>
+<div class="scroll"><table><thead><tr><th>How you pay</th><th>Deadline and notes</th></tr></thead><tbody>
+<tr><td>Cash or check</td><td>In person by close of business on the first day of classes, or mailed and postmarked by then to: Barry University School of Law, Attn: Finance/CFO Department, 6441 E. Colonial Dr., Orlando, FL 32807</td></tr>
+<tr><td>Credit/debit card (Visa, Mastercard, Amex)</td><td>By close of business on the first day. Flywire adds a <b>2.85%</b> fee (shows as a separate charge on your card statement).</td></tr>
+<tr><td>ACH bank transfer</td><td><b>Free</b>.</td></tr>
+<tr><td>Monthly payment plan</td><td>Set up in the Student Self-Service portal.</td></tr>
+<tr><td>Student loans</td><td>Meet every published financial aid deadline.</td></tr></tbody></table></div>`,
+q("Payment of Tuition","All tuition and fees must be paid in full by the published deadline, which is the first day of classes for each semester. Class registration will be cancelled for non-payment of tuition and fees. Failure to meet tuition payment arrangement deadlines will result in a monthly late payment fee of $250 being assessed. The $250 fee will be assessed and posted to the delinquent student account on the first Friday following the start of classes. An additional $250 fee will be assessed on the first day of each succeeding month until the account is paid in full.")+
+q("Payment of Tuition","Students are prohibited from registering for a subsequent term if they have a delinquent account balance of $1,000 or more."));
+
+add("money","aid","Financial aid basics and refund checks","You need at least 6 credits for aid, and leftover money usually arrives by week 2.",
+`<ul><li>You must take at least <b>6 credits</b> to be eligible for financial aid, federal loans, and institutional scholarships and grants.</li>
+<li>Federal aid can’t pay for classes that don’t count toward your degree. (Example: with 3 credits left, you can’t add extra credits to qualify.) Part-time students can add credits as long as they stay within the 12-credit part-time block.</li>
+<li><b>Excess funds</b> (aid beyond tuition, fees and books) are usually paid out by the <b>end of the second week of classes</b>. They can be delayed for 1Ls whose grades aren’t final, students on probation at risk of dismissal, students not attending at least half-time, or anyone at risk of becoming ineligible.</li>
+<li>To use federal aid for bookstore and other charges, complete the <b>Federal Student Aid Authorization Form</b> in the Student Self-Service Portal.</li></ul>`,
+q("Student Financial Services","Students must take a minimum of six (6) semester hours to be eligible for financial aid, Federal Student Loans, Institutional Scholarship and Grant awards.")+
+q("Disbursement of Excess Funds","The excess funds beyond tuition, fees, and book charges (if the student charged books to the anticipated financial aid) will typically be disbursed by the end of the second week of classes."));
+
+add("money","refunds","Refunds when you drop or withdraw","How much tuition you get back depends on the week you drop.",
+`<div class="scroll"><table><thead><tr><th>When you drop or withdraw</th><th class="n">Fall / Spring</th><th class="n">Summer</th></tr></thead><tbody>
+<tr><td>Before classes begin and through the first week</td><td class="n">100%</td><td class="n">100%</td></tr>
+<tr><td>Second week of classes</td><td class="n">80%</td><td class="n" rowspan="2">50%<br><span class="note">through week 3</span></td></tr>
+<tr><td>Third week of classes</td><td class="n">60%</td></tr>
+<tr><td>After the third week</td><td class="n">0%</td><td class="n">0%</td></tr></tbody></table></div>
+<p><b>PRI sessions</b>: 100% before the first class meeting, 0% after.</p>
+<p>For 2026–27 the last day for a full refund is <b>Mon, Aug. 31</b> (fall), <b>Tue, Jan. 19</b> (spring) and <b>Fri, Jun. 4</b> (summer).</p>
+<p><b>Federal aid (Title IV)</b>: if you withdraw from everything or stop attending before finishing <b>60%</b> of the term, you must pay back the unearned part of your federal aid. This also applies to administrative withdrawal, a leave of absence, and academic dismissal. You’ll have <b>45 days</b> to repay; if you don’t, you’re reported to the Department of Education and lose federal aid eligibility everywhere. You can’t re-enroll until it’s paid.</p>`,
+q("Institutional Refund Policy","During the Fall or Spring Semester: Before classes begin and through the first week of classes 100%; During the second week of classes 80%; During the third week of classes 60%; After the third week of classes 0%. During the Summer Semester: Before classes begin and through the first week of classes 100%; Through the third week of classes 50%; After the third week of classes 0%. During the Practice Ready Institute (PRI) Session: Before the first scheduled class meeting 100%; After the first scheduled class meeting 0%.")+
+q("Return of Title IV Funds (A)","A student who withdraws from all courses, or who stops attending, before completing 60% of the enrollment period must repay a portion of the federal aid received. Aid is earned in proportion to the part of the term completed, measured to the last day of attendance.")+
+q("Return of Title IV Funds (C)","The student then has forty-five (45) days to repay the unearned aid to the University. Re-enrollment is barred until the balance is paid in full."));
+
+add("money","scholarships","Keeping your scholarship","Keep the GPA in your award letter; you get one appeal if you slip.",
+`<ul><li>Scholarships renew if you meet the academic criteria in your award letter. For fall starters, renewal is checked automatically after spring grades post.</li>
+<li>You <b>lose</b> the scholarship if your cumulative GPA falls below the award’s requirement, or if you withdraw or are suspended.</li>
+<li>An approved <b>leave of absence doesn’t cost you the scholarship</b>. It pauses and resumes if you return on schedule and meet the GPA condition.</li>
+<li>Lost it for GPA? You may appeal <b>once</b>, in writing to the Dean, within <b>10 business days</b> of the notice, based on documented extraordinary circumstances. Otherwise the loss is permanent.</li>
+<li>An Honor Code violation can also cost you 25% to 100% of your scholarship (see <a href="#t-honor-basics">Honor Code</a>).</li></ul>`,
+q("Scholarships","A scholarship is forfeited if the student’s cumulative grade point average falls below the award’s requirement or if the student withdraws or is suspended. An approved leave of absence does not forfeit a scholarship; the award is suspended during the leave and resumes if the student returns as scheduled and meets the award’s grade point average condition. A student whose scholarship is forfeited for a grade point average shortfall may appeal once, in writing to the Dean, within ten (10) business days of the forfeiture notice, based on documented extraordinary circumstances, and the Dean’s written decision is final. Forfeiture is otherwise permanent."));
+
+add("money","sap","Satisfactory Academic Progress (keeping federal aid)","Federal aid requires a 2.0 GPA and passing at least 75% of what you attempt.",
+`<ul><li>To keep federal aid you need a cumulative <b>GPA of 2.0</b> and to successfully complete at least <b>75%</b> of the credits you attempt.</li>
+<li>Aid is available for up to <b>33% more</b> credits than your degree requires. Every credit you attempt counts, including summer.</li>
+<li>Fs, incompletes, Ws and repeated courses count as attempted but not completed. Audits don’t count.</li>
+<li>Progress is reviewed after spring grades. If you fall short, you’re on financial aid suspension; you’ll get an “Official Notification” email within 14 business days.</li></ul>
+<p><b>Getting aid back:</b> pay out of pocket for summer (or the next term) to fix the GPA and credit gap, or appeal:</p>
+<ol class="steps"><li>Submit the Barry Law SAP Appeal Form to Student Financial Services (SAP Committee) with documentation and a written explanation.</li><li>Include an academic plan approved by the Director of Academic Success.</li><li>You’ll hear by email and certified mail within 10 business days. The decision is final.</li></ol>`,
+q("Satisfactory Academic Progress","To maintain satisfactory academic progress toward a degree, students must achieve and maintain cumulative Grade Point Average (GPA) of 2.0 and achieve satisfactory completion of at least 75% of courses attempted.")+
+q("SAP (1)","Law Students are eligible to receive financial aid up to 33% over and above the maximum credit hours required to obtain their law degree. Credits attempted during all periods of enrollment (including summer) will be counted toward the maximum time frame."));
+
+/* ---------- REGISTRATION ---------- */
+add("reg","loads","How many credits you can take","Full-time is 13 to 16 credits, part-time is 6 to 12, and summer tops out at 9.",
+`<div class="scroll"><table><thead><tr><th>Student</th><th class="n">Minimum</th><th class="n">Maximum</th></tr></thead><tbody>
+<tr><td>Full-time, fall or spring</td><td class="n">13</td><td class="n">16 (17 by petition, never more)</td></tr>
+<tr><td>Part-time, fall or spring</td><td class="n">6</td><td class="n">12</td></tr>
+<tr><td>Summer, good standing</td><td class="n">none</td><td class="n">9</td></tr>
+<tr><td>Summer, on probation</td><td class="n">none</td><td class="n">6</td></tr></tbody></table></div>
+<ul><li>The minimum doesn’t apply in your final semester if you need fewer credits to graduate.</li>
+<li>Over the limit? Fix your schedule at least <b>14 calendar days before classes</b>. After that the Registrar drops courses for you.</li>
+<li>New students must have their undergraduate degree verified by official transcript by <b>October 15</b> (fall entrants) or <b>February 15</b> (spring entrants), or they’re administratively withdrawn.</li></ul>`,
+q("Part Two, §II, Rule 2(A)","A full-time load may range from thirteen (13) to sixteen (16) credit hours per semester. … A full-time student may petition to enroll in seventeen (17) credit hours in any Fall or Spring semester, but no student may enroll in more than seventeen (17) credit hours in any single semester.")+
+q("Part Two, §II, Rule 2(B)–(C)","A part-time load may range from six (6) to twelve (12) credit hours per semester. … The maximum course load for the summer term is nine (9) credit hours for students in good standing and six (6) credit hours for students on academic probation.")+
+q("Part Two, §II, Rule 1","The degree must be verified by an official transcript from a regionally accredited institution by October 15 (fall entrants) or February 15 (spring entrants)."));
+
+add("reg","registering","How registration works","After 1L you register yourself, with your advisor’s approval, in the Student Portal.",
+`<ul><li>After your first year, you register yourself (and join waitlists) in the <b>Student Portal</b>, following the Registration Packet emailed by the Registrar.</li>
+<li>Your <b>faculty advisor must approve</b> your schedule before you register.</li>
+<li>Priority goes by how close you are to graduating: final-semester students first. Day students register in day sections and evening students in evening sections; crossing over needs Registrar permission and open seats. J.D. students get priority over LL.M. students for bar-tested courses.</li>
+<li>Offered a waitlist seat? Respond by the deadline or it goes to the next person.</li>
+<li>Fall 2027 registration runs Wed, Apr. 7 – Mon, Aug. 30, 2027; Spring 2027 enrollment runs Wed, Nov. 4 – Tue, Jan. 19.</li></ul>
+<p><b>Building your plan in the Portal</b> (Appendix E):</p>
+<ol class="steps"><li>Log in to the Student Portal and open the <b>Course Catalog</b>.</li><li>Click <b>Advanced Search</b> if it isn’t already showing.</li><li>Set filters: <b>Section Listing</b> (not Catalog Listing), the <b>Term</b>, and Subject <b>Law</b>. Click Search.</li><li>Click a <b>course section</b> to add it to your registration plan. Make sure it has a section code at the end (for example LAW-0010-XX); if not, you’re in the wrong place.</li><li>Repeat for each course.</li></ol>`,
+q("Part Two, §II, Rule 3(A)–(B)","After the first year, students must personally register through the Student Portal, following the instructions sent to their Barry Law student email. After the first year, a student’s schedule must be approved by the student’s faculty advisor before registration.")+
+q("Part Two, §II, Rule 3(F)","Seats are allocated by proximity to graduation, so that students in their final semester register first, followed by each earlier class in turn. … A student who is offered a waitlisted seat must respond by the stated deadline, or the seat passes to the next student on the list."));
+
+add("reg","required","Required courses and prerequisites","Take required courses in order, pass prerequisites with a C, and retake a failed required course within a year.",
+`<ul><li>Take required courses in the semester your <a href="#t-progression">Course Progression Guide</a> says. Changing that needs the Senior Associate Dean’s prior approval for extraordinary circumstances.</li>
+<li>You need a <b>C or higher in a prerequisite</b> before taking the course that depends on it.</li>
+<li>Fail a required course? Retake and pass it (or an approved equivalent) within <b>12 months</b>.</li>
+<li>One course can’t satisfy two graduation requirements.</li></ul>
+<p><b>Entered Fall 2025 or later</b>: Contracts; Property; Torts; Legal Research & Writing 1 and 2; Introduction to AI; Civil Procedure; Constitutional Law; Criminal Law; Criminal Procedure; Evidence; Professional Responsibility; Business Organizations; Bar Survey; Bar Essay or Bar Essay (Non-Florida); <b>plus 12 credits</b> from the bar-related menu.</p>
+<p><b>Entered Fall 2024 through Spring 2025</b>: Civil Procedure; Constitutional Law; Contracts; Criminal Law; Criminal Procedure; Tools for Success; Legal Research & Writing 1 and 2; Property; Torts; Evidence; Professional Responsibility; Business Organizations; Commercial Law; Florida Civil Practice; Bar Essay Writing; Bar Survey; Florida Constitutional Law.</p>`,
+q("Part Two, §II, Rule 4","A student must complete every prerequisite with a grade of “C” or higher before registering for the advanced course that depends on it. The Senior Associate Dean may waive a prerequisite or permit concurrent enrollment.")+
+q("Part Two, §II, Rule 5(A)–(B)","A designation in the Course Progression Guide indicating that a course is “required” in a particular semester is binding unless the student receives prior approval from the Senior Associate Dean upon a showing of extraordinary circumstances. Any student who fails a required course must retake and successfully complete the course, or its approved equivalent, within twelve (12) months."));
+
+add("reg","adddrop","Adding, dropping and withdrawing","Drops during add/drop leave no trace; after that it’s a “W”, and some courses need approval.",
+`<div class="scroll"><table><thead><tr><th>What</th><th>During add/drop</th><th>After add/drop</th></tr></thead><tbody>
+<tr><td>Add a course</td><td>Yes, no approval</td><td>Not allowed</td></tr>
+<tr><td>Elective</td><td>Drop freely (not on transcript)</td><td>Withdraw (“W”) without approval before week 4 (fall/spring) or week 2 (summer); later only by petition for extraordinary circumstances</td></tr>
+<tr><td>Required course</td><td>Senior Associate Dean’s prior approval, extraordinary circumstances</td><td>Same</td></tr>
+<tr><td>Clinic</td><td colspan="2">Approval of the clinic’s Director and the Senior Associate Dean</td></tr>
+<tr><td>Externship</td><td colspan="2">Approval of the Externship Director and the Senior Associate Dean</td></tr>
+<tr><td>“No Drop” course</td><td colspan="2">Senior Associate Dean’s approval for extraordinary circumstances, from the moment you register</td></tr></tbody></table></div>
+<ul><li>No one can withdraw after a course’s last class meeting. The calendar’s last day to withdraw is Tue, Nov. 24 (fall), Mon, Apr. 19 (spring) and Tue, Jul. 13 (summer).</li>
+<li>You can’t drop below the minimum course load without a variance.</li>
+<li>Dropping or withdrawing can cost money. Check the <a href="#t-refunds">refund schedule</a> and talk to Student Financial Services first.</li></ul>`,
+q("Part Two, §II, Rule 8(B)","Students may add courses during the add/drop period without approval. No course may be added after the add/drop period ends. Students may drop elective courses during the add/drop period without approval. A required course may be dropped during the add/drop period only with the prior approval of the Senior Associate Dean, upon a showing of extraordinary circumstances. Dropped courses will not appear on a student’s transcript.")+
+q("Part Two, §II, Rule 8(C)(1)–(2)","In all circumstances, a “W” is entered on the transcript if a student withdraws from a course after the add/drop period. A student may withdraw from an elective course without approval before the fourth week of classes begins in the fall or spring, or before the second week begins in the summer term. After these deadlines, withdrawal from an elective requires a Petition for Variance demonstrating extraordinary circumstances. No student may withdraw from a course after the last day the course meets."));
+
+add("reg","special","Clinics, externships, PRIs, audits, visiting and study abroad","Eligibility rules for everything outside a regular class.",
+`<div class="scroll"><table><thead><tr><th>Option</th><th>Key rules</th></tr></thead><tbody>
+<tr><td>Clinics and externships</td><td>Apply through Clinical Programs by the posted deadline, the semester before. Minimum cumulative GPA 2.00; judicial externships need more. Students who haven’t done one yet get preference.</td></tr>
+<tr><td>Practice Ready Institute (PRI)</td><td>Complete 18 credits first. One PRI per term, four total. No absences allowed.</td></tr>
+<tr><td>Auditing</td><td>Electives only, after add/drop, with the professor’s permission and space available. No credit and can’t be retaken for credit later. Attendance rules apply; you get “AU” or “W”.</td></tr>
+<tr><td>Visiting another school</td><td>One semester at an ABA-approved school, by petition. Good standing with GPA 2.50+. Courses approved in advance; no required courses; not your final semester. Must show a specialty interest not offered here or substantial hardship (being near home or cheaper tuition doesn’t count). Credits transfer only at C or higher and don’t count in your GPA.</td></tr>
+<tr><td>Study abroad (Barry summer program)</td><td>Good standing with GPA 2.30+, apply by the deadline, submit the Visiting or Study Abroad Request Form, pay on time, and have travel documents. No absences allowed.</td></tr>
+<tr><td>TA, RA, Dean’s Fellow, Directed Research, co-curriculars</td><td>Need permission to register. See <a href="#t-nonclass">non-classroom credit</a>.</td></tr></tbody></table></div>`,
+q("Part Two, §II, Rule 6(B)","Every clinic and externship placement requires a minimum cumulative GPA of 2.00. Judicial externships require higher minimum GPAs, which are published for each court level by the Clinical Programs Office.")+
+q("Part Two, §II, Rule 7(C)","A student must complete eighteen (18) credit hours before taking a Practice Ready Institute (PRI). A student may take only one (1) PRI per term and no more than four (4) PRI total.")+
+q("Part Two, §II, Rule 10(A)(4)","demonstrate either a special interest in a concentration of courses in an area of legal specialization not offered at the School of Law, or that substantial hardship will result if the visit is not granted. Proximity to home and lower tuition do not constitute substantial hardship."));
+
+/* ---------- ATTENDANCE ---------- */
+add("attend","absences","Attendance and absences","You can miss a set number of classes for any reason; go over and you’re withdrawn.",
+`<div class="scroll"><table><thead><tr><th>Class meets</th><th class="n">Fall / Spring</th><th class="n">Summer</th></tr></thead><tbody>
+<tr><td>Once a week</td><td class="n">2 absences</td><td class="n">1 absence</td></tr>
+<tr><td>Twice a week</td><td class="n">4 absences</td><td class="n">2 absences</td></tr>
+<tr><td>Three times a week</td><td class="n">6 absences</td><td class="n">3 absences</td></tr>
+<tr><td>PRI or Barry Study Abroad</td><td class="n" colspan="2">0 absences</td></tr></tbody></table></div>
+<ul><li>These absences are for <b>any reason</b>, no explanation needed. Save them for when you’re sick.</li>
+<li><b>Sign the roster yourself every class.</b> The Student Portal is the only official record (Canvas doesn’t count).</li>
+<li>Forgot to sign? Send your professor <b>one email within 24 hours</b> asking them to verify you were there.</li>
+<li>Arriving late, leaving early or being unprepared can count as an absence.</li>
+<li>Need more? Petition the Senior Associate Dean for documented extraordinary circumstances (for example medically necessary pregnancy-related absences, disability accommodations, or religious observance). Never for travel. Conditions such as make-up work may apply.</li></ul>
+<div class="warnbox"><b>Over the limit:</b> you get written notice and <b>5 business days</b> to show the record is wrong or the absences should be allowed. Otherwise you’re withdrawn with a “W”, <b>can’t take the final</b>, and still owe the tuition.</div>
+<p class="note">Signing in for someone else, or signing in and then leaving, is an <a href="#t-honor-basics">Honor Code</a> violation.</p>`,
+q("Part Two, §III, Rule 1(B)","Each student must personally sign the attendance roster for every class session. The Student Portal is the official attendance record, and attendance tracked anywhere else, including Canvas, is not official. A student who attended class but failed to sign the roster may ask the professor to verify attendance by a single email sent no more than twenty-four (24) hours after the class. A student who is unprepared, arrives late, or leaves early may be counted absent for that day.")+
+q("Part Two, §III, Rule 1(C)","No absences are permitted in PRIs or Barry Law Study Abroad Programs. In all other courses, a student may be absent, for any reason and without explanation, up to the following limits: 1. during the fall and spring semesters: two (2) absences in a course that meets once a week, four (4) absences in a course that meets twice a week, and six (6) absences in a course that meets three times a week; 2. during the summer term: one (1) absence in a course that meets once a week, two (2) in a course that meets twice a week, and three (3) in a course that meets three times a week.")+
+q("Part Two, §III, Rule 1(E)","A student whose absences exceed the applicable limit will receive written notice of pending administrative withdrawal from the course and will have five (5) business days to demonstrate that the attendance record is erroneous or that the absences should be allowed under paragraph (D). If the student makes no such showing, the Senior Associate Dean will withdraw the student from the course with a grade of “W,” and the student will not be permitted to sit for the final examination. The student remains responsible for the tuition and fees associated with the course."));
+
+/* ---------- EXAMS ---------- */
+add("exams","exam-schedule","Missing an exam and deferrals","A missed exam is an F unless it was deferred in advance for a documented emergency.",
+`<ul><li>Take every exam as scheduled, including take-homes. <b>Missing one without a deferral is an F.</b></li>
+<li>Deferrals are only for documented <a href="#t-words">extraordinary circumstances</a>. <b>Travel and personal plans never qualify.</b></li>
+<li>File a Petition for Variance with the Registrar at least <b>24 hours before</b> the exam.</li>
+<li>Emergency inside 24 hours? Call or email the Registrar’s Office <b>before the exam starts</b>. Once it starts, a deferral needs extremely compelling circumstances.</li>
+<li>Take the deferred exam on the date the Senior Associate Dean sets, or it’s an F. Deferrals are no more than <b>10 calendar days</b> and never earlier than the original.</li>
+<li>Two exams on the same calendar day? You can ask to move one to the next regular exam day.</li></ul>
+<div class="warnbox"><b>Don’t contact your professor about an exam</b>, even to ask for a deferral, from the start of the exam period until grades are released. Concerns during an exam go to the proctor. Violations go to the Honor Code.</div>`,
+q("Part Two, §IV, Rule 2(A)","A student who misses an examination that has not been deferred under this Rule will receive an “F” for that examination.")+
+q("Part Two, §IV, Rule 2(B)","Travel and personal plans are never good cause, and students should not make travel plans during any examination period because the exam schedule is subject to change. A student requesting deferral for good cause must file a Petition for Variance with the Registrar’s Office at least twenty-four (24) hours before the scheduled examination.")+
+q("Part Two, §IV, Rule 2(C)","If a medical emergency, or other good cause, arises within 24 hours of the examination, the student must make all reasonable efforts to contact the Registrar’s Office by telephone or email before the examination begins to seek an emergency deferral.")+
+q("Part Two, §IV, Rule 1(C)","To preserve anonymity, students may not communicate with a professor about an examination, including to request a deferral, from the beginning of the examination period until final grades for the course are released."));
+
+add("exams","exam-day","Exam day checklist","Arrive 30 minutes early with photo ID and your exam already downloaded.",
+`<p><b>Before the exam period</b></p>
+<ul><li>Install and register <b>Examplify</b> and download every exam file at least <b>48 hours</b> before your first exam. Files download only once.</li>
+<li>Check your laptop meets ExamSoft’s minimum requirements, take the built-in practice exam and the semester’s mock exam.</li>
+<li>Problems? Contact IT (lawhelp@barry.edu, 321-206-5799) at least 48 hours before your first exam.</li>
+<li>Use your own familiar laptop, with a battery that holds at least 20 minutes.</li></ul>
+<p><b>Bring</b>: power cord, extension cord, your anonymous exam number from ExamSoft, and <b>physical photo ID</b> (Barry ID or government ID; no photocopies or phone pictures). No ID, no exam.</p>
+<p><b>In the room</b></p>
+<ul><li>Arrive <b>30 minutes early</b>. Late arrivals get no extra time.</li>
+<li>Phones, devices and unauthorized materials go at the front of the room for the whole exam.</li>
+<li>Don’t start until told. Stay seated after the 10-minute warning. Don’t leave the building without proctor permission.</li>
+<li>Laptop dies? Switch to bluebooks immediately.</li>
+<li>Careful with highlight-and-delete: Examplify can only undo your most recent action.</li>
+<li>Turn in all questions, notes and scrap paper. Sign the cover sheet disclosing any dishonesty you know about.</li></ul>
+<div class="warnbox"><b>Upload before you leave campus.</b> Wait for both confirmations (on screen, then email within 5–10 minutes). No confirmation in 10 minutes? See IT right away. Leaving campus without uploading means an <b>F</b> and an Honor Code referral.</div>
+<p class="note">Required courses use closed-book exams with no materials. Take-home exams (not allowed in required courses) are submitted in ExamSoft; late means a zero. Don’t discuss an exam with anyone until grades are released.</p>`,
+q("Part Two, §IV, Rule 3(A)–(B)","Students must report to the assigned examination room at least thirty (30) minutes before the examination begins. A student who arrives late may take the examination but receives no additional time. Students must bring physical photo identification, either their Barry ID or a government-issued ID, to every examination. Photocopies and images on a phone are not accepted. A student without photo identification may not sit for the examination.")+
+q("Part Two, §IV, Rule 3(C)(1)","At least forty-eight (48) hours before the first examination, the student must install and register Examplify and must download each examination file onto the laptop that will be used. A student who enters the examination room without the examination downloaded must download in the exam room and will be given no additional time to complete the exam.")+
+q("Part Two, §IV, Rule 3(E)","Students must upload their answers before leaving the examination room and may not leave campus until they receive confirmation of a successful upload. … Leaving campus without uploading results in an “F” for the examination and referral for investigation under the Honor Code.")+
+q("Part Two, §IV, Rule 3(H)","Discussing an examination with anyone before final grades are released may constitute a violation of the Honor Code."));
+
+add("exams","exam-review","Reviewing your graded exam","Review windows open in September and January and last 14 days.",
+`<div class="scroll"><table><thead><tr><th>Exam taken in</th><th>Review window opens</th><th>Available until</th></tr></thead><tbody>
+<tr><td>Fall</td><td>Third Wednesday in January, for 14 calendar days</td><td>End of the following spring semester</td></tr>
+<tr><td>Spring or Summer</td><td>Second Wednesday in September, for 14 calendar days</td><td>End of the following fall semester</td></tr></tbody></table></div>
+<p class="note">By our count, that’s Wed, Jan. 20, 2027 for Fall 2026 exams and Wed, Sep. 8, 2027 for Spring and Summer 2027 exams.</p>
+<ul><li>Book at least <b>48 hours ahead</b> through the Faculty Administrative Assistants, with your name, exam ID number, professor, course and section.</li>
+<li>Bar Essay Writing, APEX, Florida MCQ and Bar Survey reviews are booked with <b>CLASP</b>.</li>
+<li>Be on time; leave your phone and belongings outside.</li>
+<li>No reviews in the 3 weeks before an exam period or during one. Former students can’t review.</li></ul>`,
+q("Part Two, §IV, Rule 4(A)","Student review of exams administered in the Spring and Summer semesters will begin on the second Wednesday in September and will run for fourteen (14) calendar days. Student review of exams administered in the Fall semester will begin on the third Wednesday in January and will run for fourteen (14) calendar days. No reviews are held during the three (3) weeks before an examination period or during an examination period.")+
+q("Part Two, §IV, Rule 4(B)","Reviews must be scheduled through the Faculty Administrative Assistants at least 48 hours in advance … Reviews of the Bar Essay Writing, APEX, Florida MCQ, and Bar Survey examinations must be scheduled directly with the CLASP Department."));
+
+/* ---------- GRADES ---------- */
+add("grades","scale","Grade scale, GPA and class rank","How letter grades convert to points and how your GPA is figured.",
+`<div class="scroll"><table><thead><tr><th>Grade</th><th class="n">A</th><th class="n">A-</th><th class="n">B+</th><th class="n">B</th><th class="n">B-</th><th class="n">C+</th><th class="n">C</th><th class="n">C-</th><th class="n">D+</th><th class="n">D</th><th class="n">F</th></tr></thead><tbody><tr><th>Points</th><td class="n">4.0</td><td class="n">3.7</td><td class="n">3.3</td><td class="n">3.0</td><td class="n">2.7</td><td class="n">2.3</td><td class="n">2.0</td><td class="n">1.7</td><td class="n">1.3</td><td class="n">1.0</td><td class="n">0.0</td></tr></tbody></table></div>
+<ul><li><b>GPA</b> = (grade points × credits, added up) ÷ credits attempted, cut off at two decimals without rounding.</li>
+<li>A “P” has no grade points. An “F” counts as 0.0 in your GPA.</li>
+<li>Transfer and visiting credits don’t count in your Barry GPA.</li>
+<li><b>Class rank</b> is calculated after fall and after spring grades. First-year students get a percentile band, not an exact rank.</li>
+<li>LL.M. students need a 2.00 overall to finish and are left out of the J.D. curve.</li></ul>`,
+q("Part Two, §V, Rule 1(B)","A student’s GPA is calculated by multiplying the numeric equivalent of each grade by the course’s credit hours, adding the results, and dividing by the number of attempted credits. GPAs are calculated to two decimal places, without rounding, after grades are submitted for each semester and summer term.")+
+q("Part Two, §V, Rule 8","Class ranks are calculated twice each academic year, once after fall grades and once after spring grades. First-year students receive a percentile band rather than an individual rank."));
+
+add("grades","curve","The grading curve","Required courses follow a set grade distribution; big electives are encouraged to.",
+`<p><b>First-year required courses</b></p>
+<div class="scroll"><table><thead><tr><th>Grades</th><th>Share of the class</th></tr></thead><tbody>
+<tr><td>A, A-, B+</td><td>10%–15%</td></tr><tr><td>B, B-</td><td>35%–40% (all A and B grades together no more than 50%)</td></tr><tr><td>C+, C</td><td>35%–45%</td></tr><tr><td>C- and below</td><td>5%–15%</td></tr></tbody></table></div>
+<p><b>Upper-division</b></p>
+<div class="scroll"><table><thead><tr><th>Grades</th><th>Required courses</th><th>Electives (recommended)</th></tr></thead><tbody>
+<tr><td>A, A-, B+</td><td>No more than 20%</td><td>No more than 20%</td></tr><tr><td>B, B-</td><td>The rest</td><td>The rest</td></tr><tr><td>C+ and below</td><td>No more than 40%</td><td>No more than 20%</td></tr></tbody></table></div>
+<p class="note">The curve doesn’t apply to Legal Research and Writing, upper-division courses with fewer than 20 students, or pass/fail courses. A professor who wants to depart from it in a required course needs the Senior Associate Dean’s approval before grades post.</p>`,
+q("Part Two, §V, Rule 2(A)","The following grade distributions, adopted by the faculty, apply to all required courses other than Legal Research and Writing, upper-division courses with fewer than twenty (20) students, and courses approved for pass/fail grading.")+
+q("Part Two, §V, Rule 2(B)","The following grade distribution, adopted by the faculty, is recommended for all upper-division elective courses except those with fewer than twenty (20) students or courses approved for pass/fail grading."));
+
+add("grades","grade-rules","Participation bumps, repeats and incompletes","Class participation can move a grade one step; incompletes turn into Fs if not finished.",
+`<ul><li><b>Participation adjustment</b>: if the syllabus says so, a professor can raise or lower your grade by one step (B to B+, or B- to C+) for classroom performance, but never across the D/F line.</li>
+<li><b>Repeating a course</b>: both attempts stay on your transcript, but only the higher grade counts in your GPA and rank. No extra credit.</li>
+<li><b>Incomplete (“I”)</b>: needs the instructor’s and Senior Associate Dean’s approval for extraordinary circumstances. Finish before the end of the grading period for the next regular semester, or it becomes an <b>F</b>. You can’t graduate with an incomplete.</li></ul>`,
+q("Part Two, §V, Rule 3","A professor who announces the policy in the syllabus may raise or lower a course grade by one increment, such as from B to B+ or from a B- to a C+, for a student’s classroom performance. No adjustment based on classroom performance may lower a grade from “D” to “F” or raise a grade from “F” to “D.”")+
+q("Part Two, §V, Rule 4","Both the original and the repeated course, with both grades, remain on the transcript, but only the highest grade earned is computed in the student’s GPA and class rank. A repeated course earns no additional credit.")+
+q("Part Two, §V, Rule 5(B)","Course work must be completed and the grade “incomplete” replaced by a final grade before the end of the grading period for the next regular semester or such “incomplete” shall be converted to an F."));
+
+add("grades","grade-challenge","Challenging a grade","Grades are final; you can only challenge for a math error or a serious procedural problem.",
+`<p>Disagreeing with how your professor judged your work <b>isn’t a reason</b> for review. You can challenge a posted grade only for:</p>
+<ul><li>a mathematical or clerical error, or</li><li>a material procedural irregularity, such as a breach of anonymous grading, a gross departure from the grading method in the syllabus, or grading on something other than performance.</li></ul>
+<ol class="steps"><li>Talk to the professor first.</li><li>Still unresolved? File a Petition for Variance with the Registrar within <b>10 business days</b> after the grade posts, with your grounds and supporting materials.</li><li>The Senior Associate Dean dismisses petitions that don’t make a prima facie case, or recommends a decision to the Dean.</li><li>The Dean’s decision is final.</li></ol>`,
+q("Part Two, §V, Rule 6(A)","A grade received by the Registrar is final. Faculty may not conduct a new review of an examination or grade, and disagreement with a professor’s academic judgment is not a ground for review by anyone.")+
+q("Part Two, §V, Rule 6(C)–(D)","A student may challenge a posted grade only on the following grounds: 1. a mathematical or clerical error that was not corrected under paragraph (B); or 2. a material procedural irregularity, including a breach of grading anonymity by the faculty member, a gross deviation from the grading method announced in the syllabus, or the consideration of factors other than academic performance and any announced classroom-performance policy. After grades are released, any student who wishes to challenge a grade must first confer with the professor. If the concern is not resolved, the student may file a Petition for Variance with the Registrar within ten (10) business days after the grade posts."));
+
+add("grades","nonclass","Credit for journals, Moot Court, Trial Team and assistantships","Up to 12 credits, at 45 logged hours per credit.",
+`<ul><li>No more than <b>12 non-classroom credits</b> count toward graduation. (In-house clinics are classroom credit and don’t count against this.)</li>
+<li>Each credit takes at least <b>45 hours</b>. Register before you start, keep a time log (date, hours, short description), and submit it to your supervising faculty member <b>every two weeks</b>.</li>
+<li>No faculty certification to the Registrar, no credit. Most of it is graded pass/fail.</li></ul>
+<div class="scroll"><table><thead><tr><th>Activity</th><th class="n">Min. GPA</th><th>Credit</th></tr></thead><tbody>
+<tr><td>Law Review and journals</td><td class="n">—</td><td>Finish 1L program first; credits set by each publication’s policy</td></tr>
+<tr><td>Moot Court</td><td class="n">2.50</td><td>Up to 1 per approved competition</td></tr>
+<tr><td>Trial Team</td><td class="n">2.30</td><td>Up to 1 per approved competition</td></tr>
+<tr><td>LRW Teaching Assistant</td><td class="n">2.30</td><td>1 per semester, 120+ hours</td></tr>
+<tr><td>Research Assistant</td><td class="n">2.40</td><td>1 letter-graded per semester, 120–140 hours (short? carry hours forward, or be paid for up to 80)</td></tr>
+<tr><td>Dean’s Fellow</td><td class="n">—</td><td>1 per semester with approval, 45+ hours, max 10 hours a week</td></tr>
+<tr><td>VITA Coordinator</td><td class="n">—</td><td>1 per academic year, 120+ hours</td></tr></tbody></table></div>`,
+q("Part Two, §V, Rule 7(B)–(C)","No student may count more than twelve (12) credits of non-classroom activities toward graduation. … One credit requires a minimum of forty-five (45) hours of qualifying academic work and each additional credit requires a minimum of forty-five (45) additional hours of qualifying academic work. … The student must submit the completed time record to the supervising faculty member every two weeks."));
+
+/* ---------- AI ---------- */
+add("ai","ai","Using generative AI","No AI in exams, no AI-written words in your papers, and your syllabus can change the rules.",
+`<p><b>Generative AI</b> means tools like ChatGPT that write new text. Research tools like Westlaw, Lexis or Google that find existing information aren’t covered by this rule.</p>
+<div class="scroll"><table><thead><tr><th></th><th>Allowed?</th></tr></thead><tbody>
+<tr><td>Using AI during an exam</td><td><b>No</b>, unless the professor expressly allows it</td></tr>
+<tr><td>Using AI to study (summarize cases, build outlines)</td><td>Yes, unless your professor says otherwise</td></tr>
+<tr><td>Having AI draft any part of a paper or assignment</td><td><b>No</b></td></tr>
+<tr><td>Rewriting or summarizing AI text and presenting it as yours</td><td><b>No</b></td></tr>
+<tr><td>Citing the AI so its text is “allowed”</td><td><b>No</b>, citing doesn’t make it permissible</td></tr></tbody></table></div>
+<p>Each professor can set a different policy, in writing in the syllabus and on Canvas. Read every syllabus, and ask before using AI if you’re unsure. Violations go to the Honor Code.</p>`,
+q("Part Two, §VI, Rule 1(B)","Generative AI may not be used during any examination unless the professor expressly permits it. A student may not prompt, consult, or engage with generative AI in any form during an examination, and every word of an examination answer must be the student’s own work, written during the examination period. … Students may use generative AI to prepare for examinations, for example by summarizing case law or building outlines, unless a professor’s policy provides otherwise.")+
+q("Part Two, §VI, Rule 1(C)","AI-generated content may not be submitted as the student’s own work, whether verbatim, paraphrased, or cited. A student may not have AI draft any portion of submitted work, may not rewrite or summarize AI-generated text to present it as the student’s own, and may not make AI-generated text permissible by citing the AI as its source.")+
+q("Part Two, §VI, Rule 1(D)","A professor may adopt a different AI policy for a course. Any deviation from this Rule must be stated in writing in the syllabus and posted on Canvas. Students must review each syllabus for its AI policy and, when in doubt, should ask the professor before using generative AI."));
+
+/* ---------- STANDING ---------- */
+add("standing","standing","GPA thresholds: support, probation and dismissal","What happens at each GPA level, and the strict deadlines if you fall below 2.00.",
+`<div class="ladder">
+<div class="rung good"><b>3.75+</b><span>Summa cum laude at graduation</span></div>
+<div class="rung good"><b>3.50</b><span>Magna cum laude</span></div>
+<div class="rung good"><b>3.25</b><span>Cum laude</span></div>
+<div class="rung"><b>2.50</b><span>Below this: <b>academic support</b> (meetings, Dean’s Study Fellow labs, CLASP workshops)</span></div>
+<div class="rung"><b>2.00</b><span>Good standing. Below this at the end of any term: <b>pending academic dismissal</b></span></div>
+</div>
+<p><b>Academic support</b> (in good standing, under 2.50): contact the Director of Academic Success within <b>10 calendar days</b> of the notice, meet for counseling and do the assigned directives.</p>
+<p><b>Below 2.00</b>: you get written notice of pending dismissal (by Barry Law email and first-class mail). You can petition <b>once</b> for one semester of probation:</p>
+<ol class="steps"><li>File with the Registrar within <b>7 business days</b> of the notice. If you don’t, you’re barred from classes and activities immediately.</li><li>Attach a current transcript from the Student Portal.</li><li>Explain in full detail the extraordinary circumstances behind the drop, why they’re over, and (if it’s not your first semester) why your GPA was close enough to 2.00 to fall below it.</li><li>Explain specifically how you’ll get back above 2.00 by the end of probation, stay there, and pass the bar on the first try. Attach supporting evidence.</li><li>A subcommittee of the Academic Standards Committee decides within <b>5 business days</b>, without a hearing.</li></ol>
+<ul><li><b>On probation</b>: contact the Director of Academic Success within 10 calendar days and complete every directive, or probation can be ended.</li>
+<li>Probation from spring grades lasts through fall, whatever your summer grades.</li>
+<li><div class="warnbox" style="margin:4px 0">Below 2.00 at the end of probation, or any time after, means <b>final dismissal</b> with no petition or appeal. There’s no second probation.</div></li>
+<li><b>Readmission</b>: apply as a new applicant no sooner than <b>12 months</b> after dismissal, showing what caused the problem and how it’s been fixed. Prior credits carry over only for courses with a B or higher, and only by petition.</li></ul>`,
+q("Part Two, §VII, Rule 2(A)–(C)","A student whose cumulative GPA is below 2.00 at the end of any semester, summer term, or study abroad session will receive written notice of pending academic dismissal. A student who files a timely petition under paragraph (C) may continue to attend classes and participate in activities while the petition is pending. A student who does not file a timely petition is barred from classes and all activities upon notice of pending academic dismissal. A student may petition once, based on extraordinary circumstances, for one (1) semester of academic probation. The petition must: 1. be submitted to the Registrar’s Office within seven (7) business days of the notice of pending dismissal …")+
+q("Part Two, §VII, Rule 2(E)","A student who has been granted probation and whose cumulative GPA is below 2.00 at the end of the probationary semester, or at any time thereafter, shall be academically dismissed, and that dismissal is final and not subject to petition or appeal. No student may receive a second semester of academic probation.")+
+q("Part Two, §VII, Rule 5","A student in good standing whose cumulative GPA is below 2.50 will be placed on academic support. The student must contact the Director of Academic Success within ten (10) calendar days of the notice, meet for counseling, and complete all assigned directives.")+
+q("Part Two, §VII, Rule 4(A)","An academically dismissed student may apply for admission as a new applicant through the standard admissions process, no earlier than twelve (12) months after the dismissal took effect."));
+
+/* ---------- LEAVE ---------- */
+add("leave","loa","Taking a leave of absence","Up to two semesters off for good cause, ideally requested before the term starts.",
+`<ul><li>Up to <b>two consecutive semesters</b> for good cause, such as your own illness, a family member’s illness or death, a job change, or active-duty military service.</li>
+<li>Submit the <b>Student Withdrawal Form</b> to the Registrar with documentation, ordinarily <b>before</b> the semester. If something unforeseen happens, get it in within <b>4 weeks</b>.</li>
+<li>While on leave you can’t register or join activities, but you can finish deferred exams and outstanding papers.</li>
+<li>A leave can affect loan repayment and grace periods, scholarships, and veterans’ benefits. Talk to Student Financial Services first. Your scholarship pauses rather than ends.</li></ul>`,
+q("Part Two, §VIII, Rule 3(A)–(B)","A student may apply for a leave of absence of up to two (2) consecutive semesters for good cause, which may include the student’s own illness, the death or illness of a family member, a job change, or an active-duty military assignment. … The request must ordinarily be submitted before the semester for which leave is sought. If unforeseen circumstances prevent a timely request, the School of Law may still grant the leave if the written request and documentation are received within four (4) weeks of the unforeseen circumstances."));
+
+add("leave","withdraw","Withdrawing or transferring","How to leave properly, and the things that get you withdrawn automatically.",
+`<p><b>You can be withdrawn automatically</b> if you:</p>
+<ul><li>miss the undergraduate degree verification deadline;</li><li>don’t register within 5 days after classes start (with no approved leave);</li><li>register but don’t attend the first week without approval; or</li><li>use up your permitted absences.</li></ul>
+<p>You’ll get written notice and <b>5 business days</b> to fix it or show it’s wrong. A withdrawn student can petition for reinstatement; if denied, you reapply as a new applicant.</p>
+<p><b>Leaving on your own or transferring</b></p>
+<ol class="steps"><li>Meet with the Associate Dean for Student Affairs (required before the Registrar will issue a Letter of Good Standing).</li><li>Submit the Student Withdrawal Form. Your withdrawal is effective the day it’s received; until then you owe tuition.</li><li>Complete Financial Aid Exit Counseling if you had federal loans.</li></ol>
+<p class="note">Official transcripts are ordered through Parchment.</p>`,
+q("Part Two, §VIII, Rule 1(B)–(C)","The Registrar will only issue a Letter of Good Standing after the student has met with the Associate Dean for Student Affairs. … A student’s withdrawal is effective on the date the completed Student Withdrawal Form is received. Until that date, the student remains enrolled and responsible for tuition and fees.")+
+q("Part Two, §VIII, Rule 4(B)","The School of Law will administratively withdraw a student who: 1. fails to timely submit the degree verification required by Section II, Rule 1; 2. fails to register within five (5) days after the first day of classes and has no approved leave of absence; 3. registers but fails to attend classes during the first week of the semester or term without approval; or 4. exhausts the permitted absences as described in Section III, Rule 1."));
+
+/* ---------- GRAD ---------- */
+add("grad","checklist","Graduation checklist","Everything you need to graduate, and the deadlines that can hold you back a term.",
+`<div class="scroll"><table><thead><tr><th>Requirement</th><th>Details</th></tr></thead><tbody>
+<tr><td>Intent to Graduate form</td><td>Student Portal by <b>Oct. 15</b> (spring or summer grads) or <b>Mar. 15</b> (fall grads)</td></tr>
+<tr><td>Credits</td><td>90 total, at least 60 at Barry Law</td></tr>
+<tr><td>Required courses</td><td>All completed at Barry Law (except transfer credit accepted at admission)</td></tr>
+<tr><td>GPA</td><td>Cumulative 2.00 or higher</td></tr>
+<tr><td>Experiential courses</td><td>9 credits if you entered Fall 2025 or later; 6 if earlier (<a href="#t-experiential">list</a>)</td></tr>
+<tr><td>Upper-Level Writing Requirement</td><td>See <a href="#t-ulwr">ULWR</a></td></tr>
+<tr><td>Community service</td><td>50 hours, 25 of them pro bono legal work (<a href="#t-service">details</a>)</td></tr>
+<tr><td>Professional Enhancement (PEP)</td><td>6 hours, including 1 cultural-competency hour</td></tr>
+<tr><td>Financial Aid Exit Counseling</td><td>If you received federal loans</td></tr>
+<tr><td>CSO</td><td>1L meeting; exit interview in your final semester with the graduate survey done</td></tr>
+<tr><td>CLASP</td><td>See below</td></tr></tbody></table></div>
+<p><b>CLASP requirements</b></p>
+<ul><li>Entrance interview with a CLASP counselor in your first semester.</li>
+<li>Four first-year workshops in your first semester, then at least two upper-level workshops every academic year.</li>
+<li>Attend Orientation II.</li>
+<li>Diagnostic Exam in the first August after finishing Contracts, Property, Torts, Civil Procedure and Criminal Law (waived with a combined 3.25+ in those courses).</li>
+<li>One mock MPRE after Professional Responsibility (waived with B+ or better in PR, or 80+ on the real MPRE).</li>
+<li>Simulated Bar Exam on the Friday before classes start in the semester you take Bar Survey.</li>
+<li>Exit interview with a CLASP counselor in your final semester.</li></ul>
+<p class="note">Ignoring a CSO or CLASP requirement after notice and a chance to fix it is a Conduct Code violation.</p>`,
+q("Part Two, §X, Rule 1","To graduate, a student must submit the Intent to Graduate Form through the Student Portal by October 15 (spring or summer graduation) or March 15 (fall graduation) and be approved by the faculty. … A. Successfully complete ninety (90) credit hours, including at least sixty (60) credits at Barry Law. B. Successfully complete all required courses at Barry Law, except those accepted for transfer credit at admission. C. Attain a cumulative grade point average of 2.00 or higher. D. Satisfy the experiential learning requirement. … E. Satisfy the Upper-Level Writing Requirement. F. Satisfy the Community Service Requirement. G. Complete six (6) hours of Professional Enhancement, including at least one (1) cultural competency hour. H. Complete Financial Aid Exit Counseling, if the student received federal student loans.")+
+q("Part Two, §IX, Rule 2","Every student must complete the following requirements through the Comprehensive Legal Academic Success Program (CLASP): A. Attend an entrance interview with a CLASP counselor in their first semester. B. Attend four (4) first-year workshops in the first semester and at least two (2) upper-level CLASP workshops in each academic year thereafter. …"));
+
+add("grad","ulwr","Upper-Level Writing Requirement (ULWR)","A 7,500-word original research paper, with at least one draft and feedback meeting.",
+`<ul><li><b>Length and format</b>: 7,500 words including footnotes (appendices don’t count). Double-spaced, 1-inch margins, page numbers bottom-center, Bluebook footnotes, Times New Roman 12 pt. For a sole-authored brief, only the Statement of Jurisdiction, Argument and Conclusion count.</li>
+<li><b>Process</b>: submit at least one outline or draft and get written feedback, meet with your supervisor at least once, and revise as directed.</li>
+<li><b>Substance</b>: your own original work, thoroughly researched, describing the current law and scholarship, defending a thesis, and mainly analytical rather than descriptive.</li>
+<li><b>What qualifies</b>: a seminar paper approved by its full-time professor; an adjunct’s seminar paper certified by a full-time professor the Senior Associate Dean assigns; a supervised Note or Comment approved by the end of your fifth semester (or part-time equivalent); a Directed Research paper (good standing, max 2 credits a semester); or an approved sole-authored brief.</li></ul>
+<div class="warnbox">Your professor must certify the paper to the Registrar by <b>Mar. 15</b> (spring grads), <b>Jun. 15</b> (summer grads) or <b>Oct. 15</b> (fall grads). Your own deadline to hand it in is set by the professor and comes earlier. <b>Miss it and you may not graduate with your class.</b></div>`,
+q("Part Two, §X, Rule 2(B)","The supervising professor must certify the completed paper and submit it to the Registrar by March 15 for spring graduates, June 15 for summer graduates, and October 15 for fall graduates. … It is the responsibility of the student to submit the paper to the professor according to the deadline set by the professor. A student who misses the deadline set by their professor, thereby causing a delay in the professor’s certification, may not graduate with their class.")+
+q("Part Two, §X, Rule 2(D)","The paper must be 7,500 words, counting footnotes and excluding appendices; for a sole-authored brief, only the Statement of Jurisdiction, Argument, and Conclusion are counted. The paper must be double-spaced with one-inch margins, bottom-center page numbers, footnotes in standard Bluebook form, and Times New Roman 12-point font."));
+
+add("grad","service","Community service, pro bono and PEP hours","50 service hours (25 pro bono) and 6 PEP hours, all due a semester before you graduate.",
+`<div class="warnbox"><b>Deadline for both</b>: logged and reported by <b>October 15 of the semester before</b> you graduate (spring and summer grads) or <b>March 15</b> (fall grads). Miss it and you can’t graduate with your class.</div>
+<p><b>Community service: 50 hours, at least 25 pro bono</b></p>
+<ul><li>Community service: volunteering for a non-profit, serving disadvantaged people or the earth community through a public agency or organization, or public service with a law school group.</li>
+<li>Pro bono must be law-related, unpaid and not for credit, supervised by a licensed attorney or law faculty member, and serve underrepresented people or groups. Work at a private firm counts only if the attorney took the matter pro bono, for no fee.</li>
+<li>Use a CSO-approved, registered provider, log hours in Barry Connect, and have your supervisor verify them. The Director of Career Services certifies; you take the signed form to the Registrar. More than 50 hours may earn extra recognition.</li>
+<li>Finishing through <b>VITA</b> (spring only)? Petition by Oct. 15 of the prior semester for an extension to Mar. 15. You need VITA advisor approval and at least 35 hours already done.</li>
+<li>Service done as a disciplinary sanction never counts.</li></ul>
+<p><b>Professional Enhancement Program (PEP): 6 hours</b>, including at least 1 cultural-competency hour (CCH). Only pre-approved Barry Law programs count. Log each event, then have the CSO Director sign your certification form and take it to the Registrar.</p>`,
+q("Part Two, §X, Rule 3(A)","Every student must perform at least fifty (50) hours of community service before graduation, and at least twenty-five (25) of those hours must be pro bono legal service.")+
+q("Part Two, §X, Rule 3(C)","Pro bono service must be law-related, performed without compensation or academic credit, supervised by a licensed attorney or a School of Law faculty member, and address the legal needs of underrepresented individuals or groups. Legal work at a private law firm qualifies only if the attorney has taken the matter on a pro bono basis, for no fee.")+
+q("Part Two, §X, Rule 3(D)","All hours must be completed, logged, and reported … by October 15 of the semester before expected graduation for spring and summer graduates, or by March 15 for fall graduates. A student who misses the deadline may not graduate with their class.")+
+q("Part Two, §X, Rule 4","Every student must complete at least six (6) hours of Professional Enhancement programming. At least one (1) of the PEP hours must be an approved cultural-competency hour (CCH) … Credit for PEP and CCH is granted only for pre-approved Barry Law programs."));
+
+add("grad","honors","Graduation honors and certificates","Latin honors by final GPA, plus three honors certificates you can earn.",
+`<div class="scroll"><table><thead><tr><th>Honor</th><th class="n">Final cumulative GPA</th></tr></thead><tbody>
+<tr><td>Summa cum laude</td><td class="n">3.75 or higher</td></tr><tr><td>Magna cum laude</td><td class="n">3.50 to under 3.75</td></tr><tr><td>Cum laude</td><td class="n">3.25 to under 3.50</td></tr></tbody></table></div>
+<p>Honors appear in the commencement program and come with a gold honor cord.</p>
+<div class="scroll"><table><thead><tr><th>Honors certificate</th><th>GPA in certificate courses</th></tr></thead><tbody>
+<tr><td>Children and Family Law</td><td>2.50</td></tr>
+<tr><td>Litigation and Advocacy</td><td>2.80, with at least 7 graded credits (3.75 earns High Honors)</td></tr>
+<tr><td>Environmental and Earth Law</td><td>2.50, with at least 12 credits of core and electives</td></tr></tbody></table></div>
+<p>Register through the Registrar’s Office, ideally before submitting any paper for certificate review. Course lists are in <a href="#t-certificates">certificate curricula</a>.</p>`,
+q("Part Two, §X, Rule 5","A student graduates Summa Cum Laude with a GPA of 3.75 or higher, Magna Cum Laude with a GPA of at least 3.50 but less than 3.75, and Cum Laude with a GPA of at least 3.25 but less than 3.50.")+
+q("Part Two, §X, Rule 6(C)","The minimum is 2.50 for Children and Family Law; 2.80 for Litigation and Advocacy, with at least seven graded certificate credits (a 3.75 earns the Certificate with High Honors); and 2.50 for Environmental and Earth Law, with at least twelve credit hours of core and elective courses."));
+
+add("grad","bar","Getting ready for the bar","File your Florida Bar student application in your first semester, and keep your law school application accurate.",
+`<ul><li>Each jurisdiction’s bar sets its own admission rules. A J.D. doesn’t guarantee admission; check the requirements for every state you’re aiming for at ncbex.org.</li>
+<li>Everyone is encouraged to file a <b>Student Application with the Florida Board of Bar Examiners</b> in their first semester, whatever state you plan to practice in. Deadlines: <b>January 15</b> for fall starts, <b>June 15</b> for spring starts.</li>
+<li>Why file early: Florida requires most clinic students to have applied and cleared the background check; the check surfaces character-and-fitness issues early; and first-semester filers pay a lower fee. Bar Fellows in CLASP can help.</li>
+<li>If you picked the Florida Bar on your Intent to Graduate form, the Registrar sends your certification automatically (mid-July for the July exam, mid-February for the February exam). For other states you must submit the forms yourself, in time for each deadline.</li>
+<li><b>Keep your law school application accurate.</b> The school sends it to the bar. File an Amendment to Application (Registrar’s webpage) for anything new or previously left out, and report any outside legal or disciplinary charge within <b>30 calendar days</b>.</li></ul>`,
+q("Bar Admission Information","All students are encouraged to file a Student Application with the Florida Board of Bar Examiners in their first semester of law school, regardless of the jurisdiction in which they intend to practice. Students who choose to file should submit before the FBBE deadline (January 15 for fall starts and June 15 for spring starts).")+
+q("Bar Admission Information","Certifications for jurisdictions other than Florida will not be sent automatically based on the Intent to Graduate Form. Students are responsible for submitting the necessary forms and releases to the Registrar’s Office in time to meet each jurisdiction’s deadline.")+
+q("Conduct Code §VI(F)(1)","Every student signed a certification of accuracy on the application for admission, and the School of Law is required to provide a copy of that application to the board of bar examiners of every state to which the student applies. Students have an ongoing responsibility to keep their applications accurate."));
+
+/* ---------- CONDUCT ---------- */
+add("conduct","conduct-scope","What the Conduct Code covers","Non-academic behavior, on campus, at school events, and anywhere it affects the school community.",
+`<ul><li>The Conduct Code covers <b>non-academic</b> conduct. Academic honesty is under the <a href="#t-honor-basics">Honor Code</a>. You can’t be disciplined under both for the same act.</li>
+<li>It applies on school property, at school events (on or off campus, including the hours around them), and to conduct anywhere that directly affects faculty, staff or students.</li>
+<li>It applies from admission until your degree is conferred, except during an approved leave. It keeps applying if you withdraw while a case is pending.</li>
+<li>Not knowing the Code is no defense.</li>
+<li>Breaking the law in a way that affects the school community also violates the Code, and school proceedings don’t wait for court outcomes.</li>
+<li><b>You must report any outside legal or disciplinary charge</b> to the Associate Dean for Student Affairs in writing within <b>30 calendar days</b>, using the Amendment to Application form.</li></ul>`,
+q("Conduct Code §IV","The Code applies to all conduct that occurs on school premises or at school-sanctioned events, and to conduct anywhere that directly impacts members of the faculty, staff, or student body. … Students are responsible for knowing the contents of the Code, and ignorance of the Code is not a defense.")+
+q("Conduct Code §V","Every student has an ongoing obligation to disclose in writing to the Associate Dean for Student Affairs, within thirty (30) calendar days, any legal or disciplinary charge brought against them outside the School of Law, using the Amendment to Application form available from the Registrar’s Office."));
+
+add("conduct","conduct-prohibited","What’s prohibited","The behaviors that can lead to discipline, grouped by type.",
+`<ul><li><b>Disrupting the school</b>: disrupting classes or events; ignoring reasonable directions from officials or security; failing to report outside charges; dishonesty not covered by the Honor Code; breaking a sanction; ignoring CSO/CLASP requirements after notice.</li>
+<li><b>Harming people</b>: abuse, threats, stalking, intimidation, harassment (including based on race, color, religion, gender, national origin, age, sexual orientation or disability), <b>hazing</b> (consent is no defense), and unprofessional or threatening communications toward anyone at the school, security included.</li>
+<li><b>Property</b>: theft or damage; using University systems to send threatening or abusive messages.</li>
+<li><b>Disorderly conduct</b> that disrupts the school.</li>
+<li><b>Interfering with discipline</b>: not showing up, lying, discouraging or retaliating against participants.</li>
+<li><b>School policies</b>: application accuracy, minors on campus, classroom etiquette, computer use, social media and recording, sharing contact info, alcohol and drugs, firearms, ID cards, parking, smoking, and logo use.</li>
+<li><b>Fitness to practice</b>: other conduct a reasonable law student would understand reflects badly on honesty, trustworthiness or fitness to practice law (ABA Model Rule 8.4).</li></ul>
+<p class="note">You’re responsible for your guests’ behavior at school and at student organization events. Student organizations can’t serve alcohol at on-campus or off-campus events, except the annual Barristers Ball under administrative supervision.</p>`,
+q("Conduct Code §VI(B)(3)","Any act of, or participation in, hazing. Hazing includes any mental or physical requirement, request, or obligation placed upon a person that could cause injury, pain, fright, disgrace, or personal degradation, and a person’s consent to hazing is not a defense.")+
+q("Conduct Code §VI(F)(5)","Students who participate in online communities are expected to exercise discretion and to uphold standards of professionalism, including courtesy, integrity, and civility. This obligation extends to every form of electronic communication, including Facebook, X, Instagram, Snapchat, YouTube, TikTok, texting, email, photography, and video.")+
+q("Conduct Code §VI(G)(2)","A student may also be sanctioned for conduct not otherwise enumerated in this Section that reflects adversely on the student’s honesty, trustworthiness, or fitness to practice law, judged by the standards of the legal profession, as reflected in ABA Model Rule of Professional Conduct 8.4."));
+
+add("conduct","conduct-process","How a conduct case works","From complaint to appeal, with the deadlines at each step.",
+`<ol class="steps"><li><b>Complaint</b>: a signed Conduct Code Investigation Form goes to the Associate Dean for Student Affairs within 10 days of the incident (or of discovering it). Anonymous reports can’t start a case.</li>
+<li><b>Notice</b>: the student is told in writing within 5 days.</li>
+<li><b>Initial review</b> (15 days): dismissed, or turned into a formal complaint.</li>
+<li><b>Investigation</b> by a faculty Investigator, or a proposed <b>disposition agreement</b> (a settlement). Turning one down isn’t held against you, but the final sanction could be lower, the same or higher.</li>
+<li><b>Disciplinary Meeting</b> with the Associate Dean (informal; decision within 7 days), <b>or</b> a formal hearing before the five-member Discipline Committee (three faculty, two student Honor Court members). Standard: more likely than not. You don’t have to speak, and silence isn’t used against you.</li>
+<li><b>Appeal</b> to the Dean within <b>5 days</b>, only for new evidence, a prejudicial procedural error, or a disproportionate sanction. The Dean decides within 30 days; that’s final.</li></ol>
+<p>You may bring an advisor: a current student, or an attorney at your own expense. Sanctions range from a verbal warning to probation, loss of privileges, extra PEP, community service, restitution, suspension, expulsion or even revocation of a degree. Sanctions wait until appeals are done, except interim safety measures; the Dean can impose an immediate interim suspension for safety. <b>Disciplinary records are disclosed to bar examiners.</b></p>`,
+q("Conduct Code §VIII(A)(1)","A member of the school community who believes that this Code has been violated must file a Conduct Code Investigation Form within ten (10) days of the alleged incident or, if the incident is discovered later, within ten (10) days of the complainant’s discovery of it. … An anonymous report is not sufficient to initiate an investigation.")+
+q("Conduct Code §VIII(H)(9)","The standard for determining whether a violation occurred is a preponderance of the evidence, that is, whether it is more likely than not that the respondent violated the Code.")+
+q("Conduct Code §X(A)","Either party may appeal the final decision and the sanctions imposed, including an interim suspension under Section III, by submitting a written appeal to the Dean within five (5) days of receiving the decision. An appeal must be based on one or more of the following grounds: 1. new evidence pertaining to the incident that was not reasonably available earlier; 2. a procedural error that prejudiced the appealing party or substantially prevented a fair hearing; or 3. a sanction disproportionate to the violation.")+
+q("Conduct Code §XII","Written determinations from formal and informal proceedings are placed in the student’s disciplinary file and are released in response to an inquiry from any bar or certifying agency.")+
+q("Conduct Code §VII","A voluntary and timely admission may mitigate the sanction imposed."));
+
+/* ---------- HONOR ---------- */
+add("honor","honor-basics","What violates the Honor Code","Any intentional unfair advantage or misrepresentation in academic matters, plus some specific rules.",
+`<p>When you register, you pledge to follow the Honor Code in all law school activity. Not knowing a rule is no defense. In general it’s a violation to intentionally gain an unfair advantage, unfairly disadvantage another student, misrepresent a material fact, or violate the Florida Rules of Professional Conduct in any academic matter. Examples:</p>
+<ul><li><b>Coursework</b>: unauthorized materials or help, using a teacher’s manual, <b>plagiarism</b>, taking or destroying others’ work, hiding or damaging library materials, unprofessional conduct in a clinic.</li>
+<li><b>Exams</b>: giving or using unauthorized sources; working outside the allowed time or room; copying; talking about an exam before every sitting (including make-ups) is over; putting your name on an anonymous exam; leaving campus before your upload is confirmed; answering out of order to get at your computer; having a phone or device anywhere other than the front of the room; leaving the building without permission; refusing inspection of devices; not turning in all materials.</li>
+<li><b>Attendance</b>: signing in for someone else, or signing in and leaving.</li>
+<li><b>Employment</b>: misstating your record or résumé; skipping a school-arranged interview without 24 hours’ notice.</li>
+<li><b>Graduation requirements</b>: false pro bono or PEP hours or certifications.</li>
+<li><b>The process itself</b>: not cooperating, retaliating, discussing a pending case, or filing a false complaint.</li></ul>
+<div class="warnbox"><b>You must report what you see.</b> If you personally observe enough to reasonably believe a violation happened, you must submit an Honor Code Complaint Form to the Senior Associate Dean’s office within <b>5 days</b>. Not reporting is itself a violation.</div>
+<p><b>Automatic expulsion</b> (unless the Dean recommends less for extraordinary cause and the faculty agrees by secret vote) for being found guilty at a hearing of: plagiarism; giving another student unauthorized sources during an exam; using unauthorized sources or copying answers; identifying yourself on an anonymous exam; or having unauthorized sources or devices in the exam building without storing them at the front of the room.</p>
+<p>Other sanctions range from admonition to grade changes, loss of credit, probation, suspension or expulsion. A violation can also cost <b>25% to 100% of your scholarship</b> until graduation, and outcomes are announced (without names) in The Docket.</p>`,
+q("Honor Code, Pledge","In registering as a student at Barry University School of Law, I agree to abide by and support the Honor Code in all areas of Law School activity, including my academic work, any statement made to fellow students, members of the Faculty or Administration, and any dealings with the property of Barry University or that of my fellow students.")+
+q("Honor Code §II(B)(5)","engaging in plagiarism, defined as the unauthorized appropriation or insufficient acknowledgment of or citation to the ideas, sources or work of another in any submitted draft or final work that is both material to the assigned task and intended to convince a faculty member that the student is the true author.")+
+q("Honor Code §II(F)(1)","any failure to submit a completed “Honor Code Complaint Form” to the office of the Senior Associate Dean within five days following the date on which a student, based on personal observation, obtained information sufficient to form a reasonable likelihood in the mind of the student that an Honor Code violation has occurred.")+
+q("Honor Code §III(C)","For any student found guilty after a Hearing before the Honor Court of any provision of Section II (B)(5), or Section II (C) (1), (3), (5) or (7), the sanction imposed shall be expulsion from the School of Law, subject only to a lesser punishment being recommended by the Dean for extraordinary cause shown.")+
+q("Honor Code §III(G)","Any student who in any semester or summer session pleads guilty to an Honor Code violation or is found guilty after a Hearing before the Honor Court, may lose between 25% and 100% of all scholarship monies otherwise due or to be available to him/her from the School of Law from the date of pleading or the date of the Hearing, and until the student graduates."));
+
+add("honor","honor-process","How an Honor Code case works","Report, review, investigation, a possible plea, then a hearing before the Honor Court.",
+`<ol class="steps"><li><b>Report</b>: anyone (students, faculty, staff, proctors) files an Honor Code Investigation Form with the Registrar or the Senior Associate Dean. Exam violations must be reported within 180 days; others within one year.</li>
+<li><b>Initial review</b> (10 days) by the Senior Associate Dean. For minor matters, they can propose a final informal outcome; you have <b>5 days</b> to accept in writing or it goes to investigation.</li>
+<li><b>Investigation</b> (15 days) by a faculty Investigator, who must first tell you in writing what’s being investigated and that you can stay silent and have a student advisor or attorney.</li>
+<li><b>Prosecutor</b> may offer a meeting to plead guilty; the Dean then decides the sanction (it can be more than recommended).</li>
+<li><b>Hearing</b> 20–30 calendar days after notice, before the Honor Court: three students who’ve finished 1L and two full-time faculty, chaired by the Senior Associate Dean (non-voting). Standard: <b>clear and convincing evidence</b>. Hearings are closed unless you ask for a public one. Refusing to testify fully lets the panel presume the answers would have hurt you.</li>
+<li><b>Dean’s review</b>: hand-deliver written objections within <b>15 calendar days</b> of the hearing. The Dean decides within 20 days. That’s final.</li></ol>
+<ul><li>You can consult your assigned faculty mentor in confidence (unless they’re a complainant or witness).</li>
+<li>Withdrawing from school while a case is pending only counts if the signed form reaches the Prosecutor at least 7 calendar days before the hearing.</li>
+<li>You pay your own costs, including any attorney. Files are kept at least four years and can be shared with bar examiners.</li></ul>`,
+q("Honor Code §IV(B)","The Senior Associate Dean shall not initiate proceedings on an alleged exam violation that occurred more than 180 days prior to the report of the alleged violation or on any other type of violation that occurred more than one year prior to the report of the alleged violation. These deadlines are jurisdictional.")+
+q("Honor Code §IV(I)(4)","The Prosecutor has the burden of proving that the accused has violated the Code by a clear and convincing standard.")+
+q("Honor Code §IV(J)(1)","Unless the accused has failed to personally appear and attend throughout the Hearing, the accused may contest the findings of fact, conclusions of law, and/or the recommended sanctions, only by hand-delivering his written objections to the Dean’s office within fifteen (15) calendar days of the Hearing. This deadline is jurisdictional.")+
+q("Honor Code §IV(K)(1)","At the preference of the accused, a Hearing may be held in public or in closed session. If the accused fails to express a preference, the Hearing shall be held in closed session."));
+
+/* ---------- GUIDES ---------- */
+add("guides","progression","Course progression guides","Your semester-by-semester plan depends on when you started and whether you’re full- or part-time.",
+`<p>Pick your entering term and division. Courses in <em>bold</em> are required in the semester or year shown.</p>
+<div class="tabs" id="pgTabs"></div><div id="pgView"></div>
+<p><b>Bar-related menu</b> (Fall 2025 and later entrants pick at least 12 credits): Florida Constitutional Law (2)★, Commercial Law (3), Florida Civil Practice (3)★, Remedies (3), Family Law (3)★, Conflict of Laws (3), Florida Contracts (3)★, Secured Transactions (3), Wills, Trusts, and Estates (3)★.</p>
+<p class="note">★ Strongly recommended if you plan to take the Florida Bar.</p>`,
+q("Appendix A","Course progressions vary based on matriculation term (Fall or Spring) and division (full-time or part-time). Make sure to consult the correct guide for your matriculation term and division.")+
+q("Part Two, §II, Rule 5(A)","A designation in the Course Progression Guide indicating that a course is “required” in a particular semester is binding unless the student receives prior approval from the Senior Associate Dean upon a showing of extraordinary circumstances."));
+
+add("guides","experiential","Approved experiential courses","Courses that count toward the 9-credit (or 6-credit) experiential requirement.",
+`<p>Entered Fall 2025 or later: <b>9 credits</b>. Entered earlier: <b>6 credits</b>.</p>
+<div class="scroll"><table><thead><tr><th>Course</th><th class="n">Credits</th></tr></thead><tbody id="expRows"></tbody></table></div>`,
+q("Appendix B","Students who matriculated Fall 2025 and after must complete a minimum of nine (9) credits in approved experiential courses. Students who matriculated prior to Fall 2025 are required to complete a minimum of six (6) credits in approved experiential courses."));
+
+add("guides","certificates","Honors certificate curricula","The courses for Children and Family Law, Litigation and Advocacy, and Environmental and Earth Law.",
+`<p><b>Children and Family Law</b> (2.5 GPA in certificate courses)</p>
+<ul><li>All three core courses: Family Law (3); Protections: Children & the Law (3); Rights: Children & the Law (3).</li>
+<li>Two electives: Adoption Law (3); Education Law (3); Interviewing, Counseling and Problem Solving (2); PRI: Collaborative Family Law (the Collaborative Family Law Clinic training class can substitute).</li>
+<li>One seminar, or your ULWR paper on a children or family law topic.</li>
+<li>One clinical course: Juvenile Defense Clinic (6); Collaborative Family Law Clinic (3); Children & Family Externship (6); Externship in Juvenile Court (2).</li>
+<li>Helpful but not required: Wills, Trusts & Estates; Disabilities Law; Psychology and the Law; Administrative Law; Federal Income Tax; Mediation; Mediation Externship; Motions and Depositions; Opinion and Scientific Evidence.</li></ul>
+<p><b>Litigation and Advocacy</b> (2.80 GPA, at least 7 graded credits; 3.75 for High Honors)</p>
+<ul><li>Motions and Depositions (3).</li>
+<li>A Trial Advocacy course (3), or credit as an advocate in a Trial Team or Moot Court extramural competition (1).</li>
+<li>One litigation clinic or externship: Juvenile Defense Clinic (6), Civil Poverty Externship (5), Criminal Defense Externship (6), Environmental and Earth Law Clinic (6), Immigration Clinic (6), or Prosecution Externship (6).</li>
+<li>Two more from: those same clinics and externships, Florida Evidence (3), Florida Criminal Procedure (3), Judicial Externship (2), or Mediation (3).</li></ul>
+<p><b>Environmental and Earth Law</b> (2.5 GPA, at least 12 credits of core and electives)</p>
+<ul><li>Core: Introduction to Environmental Law, Jurisprudence, and Justice (1, pass/fail); Environmental Law (3); a skills/experiential component (2+).</li>
+<li>Three electives from: Administrative Law; Admiralty Seminar*; Advanced Environmental and Earth Law Clinic; Advanced Ethics*; Animal Law*; Climate Change Law and Policy*+; environmental Directed Research*; Earth Jurisprudence Seminar*; Earth Jurisprudence Survey*; Energy Law*; Environmental Dispute Resolution; Environmental Ethics*+; Florida Administrative Law and Environmental Regulation+; Florida Constitutional Law; Hazardous Waste Law*; International Law of the Sea*; Land Use Planning; Ocean and Coastal Law and Policy+; Oil and Gas Law; Toxic Torts, Superfund, Redevelopment*; Water Pollution Law.</li>
+<li>Writing: an elective paper, an environmental article accepted by the Barry Law Review or the Environmental and Earth Law Journal, an environmental Directed Research paper, or an environmental ULWR paper. Submit it for certificate review to Professor Ahmad or Professor Stewart after it’s graded (or at the same time, if you graduate that semester).</li></ul>
+<p class="note">* writing course · + provisionally approved. Environmental Dispute Resolution can count as the skills component or an elective.</p>`,
+q("Appendix C","See Student Handbook, Part Two, Section X, Rule 6 for certificate requirements, registration, and minimum grade point averages. … A student must apply for the program by contacting the Registrar’s Office."));
+
+/* ---------- FAQ ---------- */
+const FAQ=[
+["Can I miss class?","Yes: 2, 4 or 6 times a semester, depending on how often it meets. Go over and you’re withdrawn.","absences"],
+["Can I reschedule an exam for a trip?","No. Travel is never a reason to defer an exam.","exam-schedule"],
+["What do I bring to an exam?","Physical photo ID, laptop with the exam downloaded, power cord and extension cord.","exam-day"],
+["Can I use ChatGPT?","To study, usually yes. In exams or to write any part of a paper, no.","ai"],
+["What if my GPA drops below 2.00?","You have 7 business days to petition for one semester of probation.","standing"],
+["When is tuition due?","The first day of classes. After that, $250 a month in late fees.","tuition"],
+["What do I need to graduate?","90 credits, 2.00 GPA, ULWR, 50 service hours, 6 PEP hours and more.","checklist"],
+["I saw someone cheating. Do I have to report it?","Yes, within 5 days. Not reporting is a violation itself.","honor-basics"]
+];
+document.getElementById('faq').innerHTML=FAQ.map(f=>`<a href="#t-${f[2]}"><b>${f[0]}</b><span>${f[1]}</span></a>`).join('');
+
+/* ---------- RENDER TOPICS ---------- */
+const host=document.getElementById('topics');
+host.innerHTML=G.map(g=>{
+ const ts=T.filter(t=>t.g===g[0]);
+ return `<section class="group" id="g-${g[0]}" data-g="${g[0]}"><h2>${g[1]}<small>${ts.length} topic${ts.length>1?'s':''}</small></h2><p class="gintro">${g[2]}</p>${ts.map(t=>`<details class="topic" id="t-${t.id}"><summary><h3>${t.t}</h3><p>${t.sum}</p></summary><div class="body"><div class="plain"><h4>The short version</h4>${t.plain}</div><details class="official"><summary><h4 style="display:inline">From the handbook</h4></summary>${t.off}</details></div></details>`).join('')}</section>`;
+}).join('');
+const tocH=G.map(g=>`<li data-g="${g[0]}"><a href="#g-${g[0]}">${g[1]}<span class="ct"></span></a></li>`).join('');
+document.getElementById('toc').innerHTML=tocH;
+document.getElementById('mtoc').innerHTML=G.map(g=>`<a href="#g-${g[0]}">${g[1]}</a>`).join('');
+
+/* official panels open by default on wide screens */
+const wide=matchMedia('(min-width:1001px)');
+const setOff=()=>document.querySelectorAll('details.official').forEach(d=>d.open=wide.matches);
+setOff();
+try{wide.addEventListener('change',setOff)}catch(e){}
+
+/* ---------- CALENDAR ---------- */
+const CAL=[
+["Fall Semester 2026",[
+["Add/Drop Period","2026-08-17","2026-08-31","Mon, Aug. 17 – Mon, Aug. 31"],
+["PRI","2026-08-18","2026-08-20","Tue, Aug. 18 – Thu, Aug. 20"],
+["Orientation","2026-08-18","2026-08-20","Tue, Aug. 18 – Thu, Aug. 20"],
+["First Day of Classes","2026-08-24",0,"Mon, Aug. 24"],
+["Last day for full tuition refund on dropped classes","2026-08-31",0,"Mon, Aug. 31"],
+["Labor Day (closed, no classes)","2026-09-07",0,"Mon, Sep. 7"],
+["Columbus Day / Indigenous People’s Day (closed, no classes)","2026-10-12",0,"Mon, Oct. 12"],
+["Spring 2027 Enrollment Period","2026-11-04","2027-01-19","Wed, Nov. 4 – Tue, Jan. 19, 2027"],
+["Veterans Day (closed, no classes)","2026-11-11",0,"Wed, Nov. 11"],
+["Legislative Monday","2026-11-23",0,"Mon, Nov. 23"],
+["Legislative Wednesday","2026-11-24",0,"Tue, Nov. 24"],
+["Last Day of Classes","2026-11-24",0,"Tue, Nov. 24"],
+["Last Day to Withdraw (“W”)","2026-11-24",0,"Tue, Nov. 24"],
+["Fall Holiday","2026-11-25",0,"Wed, Nov. 25"],
+["Thanksgiving Break","2026-11-26","2026-11-27","Thu, Nov. 26 – Fri, Nov. 27"],
+["Reading Period","2026-11-30","2026-12-06","Mon, Nov. 30 – Sun, Dec. 6"],
+["Exam Period","2026-12-07","2026-12-18","Mon, Dec. 7 – Fri, Dec. 18"],
+["Christmas Break (law school closed)","2026-12-24","2027-01-04","Thu, Dec. 24 – Mon, Jan. 4, 2027"],
+["Fall grades due from faculty","2027-01-04",0,"Mon, Jan. 4, 2027"]]],
+["Spring Semester 2027",[
+["Add/Drop Period","2027-01-04","2027-01-19","Mon, Jan. 4 – Tue, Jan. 19"],
+["PRI","2027-01-05","2027-01-07","Tue, Jan. 5 – Thu, Jan. 7"],
+["Orientation","2027-01-05","2027-01-07","Tue, Jan. 5 – Thu, Jan. 7"],
+["First Day of Classes","2027-01-11",0,"Mon, Jan. 11"],
+["Martin Luther King Holiday (closed, no classes)","2027-01-18",0,"Mon, Jan. 18"],
+["Last day for full tuition refund on dropped classes","2027-01-19",0,"Tue, Jan. 19"],
+["Presidents Day (closed, no classes)","2027-02-15",0,"Mon, Feb. 15"],
+["Spring Break","2027-03-08","2027-03-12","Mon, Mar. 8 – Fri, Mar. 12"],
+["Easter Break","2027-03-25","2027-03-28","Thu, Mar. 25 – Sun, Mar. 28"],
+["Summer 2027 Registration Period","2027-03-31","2027-06-04","Wed, Mar. 31 – Jun. 4<span class=\"flag\">The PDF says “Monday, Jun. 4”; June 4, 2027 is a Friday.</span>"],
+["Fall 2027 Registration Period","2027-04-07","2027-08-30","Wed, Apr. 7 – Mon, Aug. 30"],
+["Legislative Monday","2027-04-16",0,"Fri, Apr. 16"],
+["Legislative Thursday","2027-04-19",0,"Mon, Apr. 19"],
+["Last Day of Classes","2027-04-19",0,"Mon, Apr. 19"],
+["Last Day to Withdraw (“W”)","2027-04-19",0,"Mon, Apr. 19"],
+["Reading Period","2027-04-20","2027-04-25","Tue, Apr. 20 – Sun, Apr. 25"],
+["Exam Period","2027-04-26","2027-05-07","Mon, Apr. 26 – Fri, May 7"],
+["Graduation Ceremony","2027-05-14",0,"Fri, May 14"],
+["Spring grades due from faculty","2027-05-24",0,"Mon, May 24"]]],
+["Summer Term 2027",[
+["Add/Drop Period","2027-05-25","2027-06-04","Tue, May 25 – Fri, Jun. 4"],
+["PRI","2027-05-25","2027-05-27","Tue, May 25 – Thu, May 27"],
+["First Day of Classes","2027-06-01",0,"Tue, Jun. 1"],
+["Last day for full tuition refund on dropped classes","2027-06-04",0,"Fri, Jun. 4"],
+["Juneteenth (closed, no classes)","2027-06-18",0,"Fri, Jun. 18"],
+["Fourth of July observance (closed, no classes)","2027-07-05",0,"Mon, Jul. 5"],
+["Legislative Monday","2027-07-12",0,"Mon, Jul. 12"],
+["Legislative Friday","2027-07-13",0,"Tue, Jul. 13"],
+["Last Day of Classes","2027-07-13",0,"Tue, Jul. 13"],
+["Last Day to Withdraw (“W”)","2027-07-13",0,"Tue, Jul. 13"],
+["Reading Period","2027-07-14","2027-07-18","Wed, Jul. 14 – Sun, Jul. 18"],
+["Final Exam Period","2027-07-19","2027-07-23","Mon, Jul. 19 – Fri, Jul. 23"],
+["Final grades due from faculty","2027-08-09",0,"Mon, Aug. 9"]]]
+];
+const D=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const now=new Date();const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+document.getElementById('calTables').innerHTML=CAL.map(t=>`<h4 style="margin:14px 0 4px;font-size:16px">${t[0]}</h4><div class="scroll"><table><tbody>${t[1].map(r=>{const end=D(r[2]||r[1]);const past=end<today;return `<tr${past?' style="color:var(--soft)"':''}><td>${r[0]}</td><td class="n">${r[3]}</td></tr>`}).join('')}</tbody></table></div>`).join('');
+
+/* timeline */
+const S=D('2026-08-17'),E=D('2027-08-09'),span=(E-S);
+const pct=d=>Math.max(0,Math.min(100,(d-S)/span*100));
+const SEG=[["cls","Fall classes","2026-08-24","2026-11-24"],["rd","Read","2026-11-30","2026-12-06"],["ex","Exams","2026-12-07","2026-12-18"],["br","Break","2026-12-24","2027-01-04"],["cls","Spring classes","2027-01-11","2027-04-19"],["br","","2027-03-08","2027-03-12"],["rd","Read","2027-04-20","2027-04-25"],["ex","Exams","2027-04-26","2027-05-07"],["cls","Summer","2027-06-01","2027-07-13"],["rd","","2027-07-14","2027-07-18"],["ex","","2027-07-19","2027-07-23"]];
+let h=SEG.map(s=>{const a=pct(D(s[2])),b=pct(new Date(D(s[3]).getTime()+864e5));return `<div class="seg ${s[0]}" style="left:${a}%;width:${b-a}%" title="${s[1]}">${s[1]}</div>`}).join('');
+const MO=["Sep","Oct","Nov","Dec","Jan","Feb","Mar","Apr","May","Jun","Jul","Aug"];
+MO.forEach((m,i)=>{const d=new Date(2026,8+i,1);if(pct(d)>94)return;h+=`<div class="mo" style="left:${pct(d)}%">${m}</div>`});
+const tp=pct(today);
+if(today>=S&&today<=E){h+=`<div class="today${tp>80?' r':''}" style="left:${tp}%"><span>Today</span></div>`}
+document.getElementById('track').innerHTML=h;
+const all=CAL.flatMap(t=>t[1].map(r=>({n:r[0],s:D(r[1]),e:D(r[2]||r[1]),txt:r[3].replace(/<span.*<\/span>/,'')})));
+const cur=SEG.find(s=>today>=D(s[2])&&today<=D(s[3])&&s[1]);
+const names={cls:"Classes in session",rd:"Reading period",ex:"Exam period",br:"Break"};
+const nowEl=document.getElementById('now');
+const fmt=d=>d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+if(today<S)nowEl.innerHTML=`2026–2027 academic year<small>Starts with add/drop on Mon, Aug. 17, 2026</small>`;
+else if(today>E)nowEl.innerHTML=`The 2026–2027 year has ended<small>Check the new Handbook for 2027–2028 dates</small>`;
+else{const upcoming=all.filter(x=>x.s>today).sort((a,b)=>a.s-b.s);const n=upcoming[0];const days=n?Math.round((n.s-today)/864e5):0;nowEl.innerHTML=`${cur?names[cur[0]]:'Between terms'}${n?`<small>Next: ${n.n}, ${fmt(n.s)} (${days===1?'tomorrow':'in '+days+' days'})</small>`:''}`}
+const up=all.filter(x=>x.e>=today).sort((a,b)=>a.s-b.s).filter((x,i,arr)=>arr.findIndex(y=>y.n===x.n&&+y.s===+x.s)===i).slice(0,4);
+document.getElementById('next').innerHTML=up.map(x=>`<li><b>${x.s<=today?'Now, through '+fmt(x.e):x.txt}</b>${x.n}</li>`).join('');
+
+/* progression guides */
+const PG={
+"FT · Fall 2025+":[["1st year fall","Contracts (4) · Property (4) · Torts (4) · Legal Research & Writing 1 (3)",1],["1st year spring","Civil Procedure (4) · Constitutional Law (4) · Criminal Law (3) · Legal Research & Writing 2 (3) · Introduction to AI (1)",1],["2nd year (required)","Criminal Procedure (3) · Evidence (4) · Professional Responsibility (3) · Business Organizations (3)",1],["3rd year (required)","Bar Survey (3) · Bar Essay (2) or Bar Essay – Non-Florida (2)",1],["Also complete","12 credits of bar-related courses · 9 experiential credits · 6 PEP hours · ULWR · community service",0]],
+"FT · Spring 2026+":[["1st year spring","Contracts (4) · Property (4) · Torts (4) · Legal Research & Writing 1 (3)",1],["1st year fall","Civil Procedure (4) · Constitutional Law (4) · Criminal Law (3) · Legal Research & Writing 2 (3) · Introduction to AI (1)",1],["2nd year (required)","Criminal Procedure (3) · Evidence (4) · Professional Responsibility (3) · Business Organizations (3)",1],["3rd year (required)","Bar Survey (3) · Bar Essay (2) or Bar Essay – Non-Florida (2)",1],["Also complete","12 credits of bar-related courses · 9 experiential credits · 6 PEP hours · ULWR · community service",0]],
+"PT · Fall 2025+":[["1st year fall","Contracts (4) · Property (4) · Legal Research & Writing 1 (3)",1],["1st year spring","Torts (4) · Constitutional Law (4) · Legal Research & Writing 2 (3) · Introduction to AI (1)",1],["2nd year fall","Civil Procedure (4) · Criminal Law (3) · Business Organizations (3)",1],["2nd year spring","Evidence (4) · Criminal Procedure (3) · Professional Responsibility (3)",1],["3rd year fall","Bar-related courses · experiential courses · PEP · ULWR",0],["3rd year spring","Bar-related courses · experiential courses · PEP · ULWR",0],["4th year fall","<em>Bar Essay or Bar Essay – Non-Florida (2) · Bar Survey (3)</em> · bar-related · experiential · PEP",0],["4th year spring","Bar-related courses · experiential courses · PEP",0],["Also complete","12 credits of bar-related courses · 9 experiential credits · 6 PEP hours · ULWR · community service",0]],
+"FT · Fall 2024 & earlier":[["1st year fall","Civil Procedure (4) · Contracts (4) · Criminal Law (3) · Tools for Success (1) · Legal Research & Writing 1 (3)",1],["1st year spring","Criminal Procedure (3) · Legal Research & Writing 2 (3) · Property (4) · Torts (4)",1],["2nd year fall","<em>Constitutional Law (4) · Evidence (4) · Professional Responsibility (3)</em> · experiential courses",0],["2nd year spring","<em>Business Organizations (3) · Commercial Law (3) · FL Civil Practice (3)</em> · bar-related · experiential · ULWR",0],["3rd year fall","Bar-related courses · experiential courses · ULWR",0],["3rd year spring","Bar Essay Writing (2) · Bar Survey (3) · Florida Constitutional Law (2)",1]],
+"FT · Spring 2025 & earlier":[["1st year spring","Civil Procedure (4) · Contracts (4) · Criminal Law (3) · Tools for Success (1) · Legal Research & Writing 1 (3)",1],["1st year summer","Criminal Procedure (3) · Torts (4)",1],["1st year fall","Business Organizations (3) · Constitutional Law (4) · Legal Research & Writing 2 (3) · Property (4)",1],["2nd year spring","<em>Commercial Law (3) · Evidence (4) · Professional Responsibility (3)</em> · experiential · ULWR",0],["2nd year fall","<em>FL Civil Practice (3)</em> · bar-related · experiential · ULWR",0],["3rd year spring","Bar-related courses · experiential courses · ULWR",0],["3rd year fall","Bar Essay Writing (2) · Bar Survey (3) · FL Constitutional Law (2)",1]],
+"PT · Fall 2024 & earlier":[["1st year fall","Contracts (4) · Criminal Law (3) · Tools for Success (1) · Legal Research & Writing 1 (3)",1],["1st year spring","Civil Procedure (4) · Criminal Procedure (3) · Legal Research & Writing 2 (3)",1],["2nd year fall","Business Organizations (3) · Property (4) · Torts (4)",1],["2nd year spring","<em>Evidence (4) · Professional Responsibility (3)</em> · experiential courses",0],["3rd year fall","<em>Constitutional Law (4) · Commercial Law (3)</em> · experiential · ULWR",0],["3rd year spring","<em>FL Civil Practice (3)</em> · bar-related · experiential · ULWR",0],["4th year fall","Bar-related courses · experiential courses · ULWR",0],["4th year spring","Bar Essay Writing (2) · Bar Survey (3) · Florida Constitutional Law (2)",1]]
+};
+const keys=Object.keys(PG);
+const pgT=document.getElementById('pgTabs'),pgV=document.getElementById('pgView');
+pgT.innerHTML=keys.map((k,i)=>`<button type="button" aria-pressed="${i===0}" data-k="${k}">${k}</button>`).join('');
+const showPG=k=>{pgV.innerHTML=`<div class="terms">${PG[k].map(r=>`<div><b>${r[0]}</b>${r[2]?`<em>${r[1]}</em>`:r[1]}</div>`).join('')}</div>`;pgT.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k))};
+pgT.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showPG(b.dataset.k)});
+showPG(keys[0]);
+const EXP=[["Adv. Civil Government Externship Field","2–4"],["Adv. Civil Poverty Externship Field","2–4"],["Adv. Criminal Defense Externship Field","2–4"],["Adv. Criminal Prosecution Externship Field","2–4"],["Adv. Judicial Externship Field","2–4"],["Adv. Child & Family Externship","2–4"],["Adv. Environmental & Earth Law","2–4"],["Adv. Immigration Clinic","2–4"],["Adv. Juvenile Clinic","2–4"],["Adv. Legal Research","3"],["Adv. Legal Writing","3"],["Children & Families Externship (classroom + fieldwork)","6"],["Civil Government Externship (classroom + fieldwork)","5"],["Civil Poverty Externship (classroom + fieldwork)","5"],["Collaborative Family Law Clinic","3"],["Commercial Law Trial Advocacy","3"],["Contracts Drafting","2"],["Criminal Defense Externship (classroom + fieldwork)","6"],["Drafting Wills and Trusts","2"],["Environmental and Earth Law Clinic","6"],["Environmental Dispute Resolution","2"],["Florida Evidence Practice","3"],["Immigration Law Clinic","6"],["Interviewing, Counseling, & Problem Solving","2"],["Judicial Externship (classroom + fieldwork)","4 or 6"],["Juvenile Defense Clinic","6"],["Law Office Practice","3"],["Law Practice Technology","3"],["Mediation","3"],["Mediation Externship (classroom + fieldwork)","4"],["Motions and Depositions","3"],["Non-Profit Corporate Externship (classroom + fieldwork)","5"],["PRI: Environmental Dispute Resolution","1"],["Prosecution Externship (classroom + fieldwork)","6"],["Tax and Estate Planning","3"],["Trial Advocacy","3"]];
+document.getElementById('expRows').innerHTML=EXP.map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td></tr>`).join('');
+
+/* ---------- SEARCH ---------- */
+const topics=[...document.querySelectorAll('details.topic')];
+const groups=[...document.querySelectorAll('section.group')];
+topics.forEach(d=>{d._txt=d.textContent.toLowerCase()});
+const qEl=document.getElementById('q'),count=document.getElementById('count'),empty=document.getElementById('empty');
+const unmark=()=>document.querySelectorAll('mark').forEach(m=>m.replaceWith(document.createTextNode(m.textContent)));
+const markIn=(el,term)=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const hits=[];let n;while(n=w.nextNode()){if(n.nodeValue.toLowerCase().includes(term))hits.push(n)}hits.forEach(n=>{const s=n.nodeValue,low=s.toLowerCase(),f=document.createDocumentFragment();let i=0,j;while((j=low.indexOf(term,i))>-1){f.append(s.slice(i,j));const m=document.createElement('mark');m.textContent=s.slice(j,j+term.length);f.append(m);i=j+term.length}f.append(s.slice(i));n.replaceWith(f)})};
+const run=()=>{
+ const v=qEl.value.trim().toLowerCase();unmark();
+ let shown=0;
+ topics.forEach(d=>{const words=v.split(/\s+/).filter(Boolean);const hit=!v||words.every(w=>d._txt.includes(w));d.hidden=!hit;if(hit)shown++;if(v&&hit){d.open=true;d.querySelector('details.official').open=true;words.forEach(w=>{if(w.length>1)markIn(d,w)})}});
+ groups.forEach(g=>{const n=g.querySelectorAll('details.topic:not([hidden])').length;g.hidden=n===0;const li=document.querySelector(`.toc li[data-g="${g.dataset.g}"]`);li.hidden=n===0;li.querySelector('.ct').textContent=v?n:''});
+ empty.hidden=shown>0;
+ count.textContent=v?`${shown} topic${shown===1?'':'s'} match “${qEl.value.trim()}”`:'';
+ if(!v){topics.forEach(d=>d.open=false);setOff()}
+};
+let tmr;qEl.addEventListener('input',()=>{clearTimeout(tmr);tmr=setTimeout(run,160)});
+document.getElementById('clear').addEventListener('click',()=>{qEl.value='';run();qEl.focus()});
+document.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',()=>{qEl.value=b.dataset.q;run();document.getElementById('topics').scrollIntoView()}));
+document.getElementById('openAll').addEventListener('click',()=>topics.forEach(d=>{if(!d.hidden)d.open=true}));
+document.getElementById('closeAll').addEventListener('click',()=>topics.forEach(d=>d.open=false));
+
+/* hash routing: open a linked topic */
+const go=()=>{const h=location.hash.slice(1);if(!/^[a-z0-9-]+$/i.test(h))return;const el=document.getElementById(h);if(el&&el.matches('details.topic')){if(el.hidden){qEl.value='';run()}el.open=true;setTimeout(()=>el.scrollIntoView({block:'start'}),30)}};
+addEventListener('hashchange',go);go();
+
+/* highlight current group in contents */
+const links=[...document.querySelectorAll('.toc a')];
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-20% 0px -70% 0px'});
+groups.forEach(g=>io.observe(g));
+}
+</script>
+
+
+<div class="installbar" id="installbar" hidden>
+ <div><b id="ibTitle">Install the handbook as an app</b><span id="ibText">One tap from your home screen, and it works without internet.</span></div>
+ <div class="ib"><button type="button" id="ibGo">Install</button><button type="button" id="ibNo">Not now</button></div>
+</div>
+<script>
+{
+if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
+const bar=document.getElementById('installbar'),go=document.getElementById('ibGo'),no=document.getElementById('ibNo');
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+let dismissed=false;try{dismissed=localStorage.getItem('hb-install-dismissed')==='1'}catch(e){}
+let deferred=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;if(!standalone&&!dismissed)bar.hidden=false});
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+if(ios&&!standalone&&!dismissed){document.getElementById('ibText').textContent='In Safari, tap the Share button, then “Add to Home Screen”.';go.hidden=true;bar.hidden=false}
+go.addEventListener('click',async()=>{if(!deferred)return;deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;bar.hidden=true});
+no.addEventListener('click',()=>{bar.hidden=true;try{localStorage.setItem('hb-install-dismissed','1')}catch(e){}});
+addEventListener('appinstalled',()=>{bar.hidden=true});
+const h1=document.querySelector('.hero h1');
+const net=()=>{let p=document.getElementById('offpill');if(!navigator.onLine){if(!p){p=document.createElement('span');p.id='offpill';p.className='offline-pill';p.textContent='Offline';h1.append(p)}}else if(p)p.remove()};
+addEventListener('online',net);addEventListener('offline',net);net();
+}
+</script>
+
+</body>
+</html>
