@@ -203,6 +203,88 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 .card ul{padding-left:20px;margin:6px 0}
 .card p{margin:6px 0}
 @media(max-width:700px){.moregrid{grid-template-columns:minmax(0,1fr)}.appbar{grid-template-columns:minmax(64px,auto) minmax(0,1fr) minmax(64px,auto)}.tt{font-size:30px}}
+.enter{animation:vin .22s ease-out}
+@keyframes vin{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){.enter{animation:none}}
+.mine{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20em),1fr));gap:12px}
+.mcard{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:var(--bg);display:flex;flex-direction:column;gap:8px}
+.mcard h3{font-size:21px}
+.mcard .k{font-size:13px;font-weight:800;color:var(--brand)}
+.mcard.hot{background:var(--field);color:#fff;border-color:var(--field)}
+.mcard.hot .k{color:var(--gold)}
+.mcard.hot a{color:#fff}
+.mcard.setup{background:var(--tint)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:700 15px "Public Sans",sans-serif;border-radius:10px;padding:10px 16px;min-height:44px;border:1px solid var(--brand);background:var(--brand);color:#fff;cursor:pointer;text-decoration:none}
+.btn.ghost{background:var(--bg);color:var(--brand);border-color:var(--line)}
+.btn.sm{min-height:36px;padding:6px 12px;font-size:14px}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#1d1416}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.ringrow{display:flex;align-items:center;gap:14px}
+.ring{flex:none;width:72px;height:72px}
+.ring circle{fill:none;stroke-width:8}
+.ring .bgc{stroke:var(--line)}
+.ring .fgc{stroke:var(--brand);stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dasharray .4s}
+.mcard.hot .ring .bgc{stroke:rgba(255,255,255,.25)}
+.mcard.hot .ring .fgc{stroke:var(--gold)}
+.ring text{font:800 17px "Public Sans",sans-serif;fill:currentColor}
+.dl{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.dl li{display:grid;grid-template-columns:4.4em minmax(0,1fr);gap:10px;align-items:center}
+.dl .dd{text-align:center;border-radius:10px;background:var(--tint);padding:4px 0;line-height:1.1}
+.dl .dd b{display:block;font:650 20px Newsreader,Georgia,serif;color:var(--brand)}
+.dl .dd small{font-size:11.5px;font-weight:700;color:var(--soft)}
+.mcard.hot .dl .dd{background:rgba(255,255,255,.14)}
+.mcard.hot .dl .dd b{color:#fff}.mcard.hot .dl .dd small{color:#f1cdd3}
+.dl .dn{font-size:15px;line-height:1.3}
+.dl.dlx{gap:0}.dl.dlx li{align-items:start;padding:12px 0;border-bottom:1px solid var(--line)}.dl.dlx li:last-child{border-bottom:0}.dl.dlx .dn a{display:inline-block;margin-top:6px}
+.dl .dn small{display:block;color:var(--soft);font-size:13px}
+.mcard.hot .dl .dn small{color:#f1cdd3}
+.tag{display:inline-block;font-size:11.5px;font-weight:800;background:var(--gold);color:#1d1416;border-radius:999px;padding:1px 7px;margin-left:4px;vertical-align:1px}
+.form{display:grid;gap:14px;max-width:560px}
+.form label{display:grid;gap:5px;font-weight:700;font-size:15px}
+.form select,.form input,.tool input,.tool select{font:16px "Public Sans",sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px;width:100%}
+.form small{font-weight:400;color:var(--soft);font-size:13.5px}
+.seg2{display:flex;flex-wrap:wrap;gap:6px}
+.seg2 button{font:600 14.5px "Public Sans",sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
+.seg2 button[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+.trk{display:grid;gap:8px;margin:10px 0 22px}
+.ti{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg)}
+.ti input[type=checkbox]{width:24px;height:24px;accent-color:var(--brand);margin:0}
+.ti .tl2{font-size:15.5px;line-height:1.3}
+.ti .tl2 a{font-size:13px;font-weight:700;display:inline-block;margin-top:2px}
+.ti .bar{height:6px;border-radius:3px;background:var(--line);margin-top:6px;overflow:hidden}
+.ti .bar i{display:block;height:100%;background:var(--brand);border-radius:3px}
+.ti .numin{display:flex;align-items:center;gap:4px;white-space:nowrap;font-size:14px;color:var(--soft)}
+.ti .numin input{width:4.2em;font:16px "Public Sans",sans-serif;padding:6px 6px;border:1px solid var(--line);border-radius:8px;text-align:right;background:var(--bg);color:var(--ink)}
+.ti.done{background:var(--tint2)}
+.ti.done .tl2{color:var(--soft)}
+.ti .ico{width:24px;height:24px;color:var(--ok)}
+.tool{display:grid;gap:12px}
+.course{border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:8px;background:var(--bg)}
+.course .top2{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.course b{font-size:17px}
+.dots{display:flex;gap:5px;flex-wrap:wrap}
+.dots i{width:22px;height:22px;border-radius:50%;border:2px solid var(--line)}
+.dots i.u{background:var(--brand);border-color:var(--brand)}
+.dots i.x{background:#c0392b;border-color:#c0392b}
+.left{font-weight:800}
+.left.ok{color:var(--ok)}.left.warn{color:var(--warn)}.left.bad{color:#c0392b}
+.gtable{display:grid;gap:6px}
+.grow{display:grid;grid-template-columns:minmax(0,1fr) 5.2em 5.6em 40px;gap:6px;align-items:center}
+.grow input,.grow select{min-height:42px}
+.xbtn{background:none;border:1px solid var(--line);border-radius:8px;min-height:42px;cursor:pointer;color:var(--soft);font-size:18px}
+.big{font:650 clamp(40px,8vw,56px)/1 Newsreader,Georgia,serif;color:var(--brand)}
+.resultbox{border-radius:14px;background:var(--tint);padding:14px 16px;display:grid;gap:6px}
+.st{font-weight:700}
+.savebtn{display:inline-flex;align-items:center;gap:6px;font:700 14px "Public Sans",sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--brand);border-radius:999px;padding:6px 12px;min-height:36px;cursor:pointer;margin:0 0 12px}
+.savebtn svg{width:18px;height:18px}
+.savebtn[aria-pressed=true]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.savebtn[aria-pressed=true] path{fill:currentColor}
+.minirows{display:grid;gap:6px}
+.minirows a{display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px}
+.minirows a svg{width:18px;height:18px;flex:none;color:var(--brand)}
+.confirm{border:1px solid #c0392b;border-radius:12px;padding:12px;display:grid;gap:8px}
+.swipehint{text-align:center;font-size:13px;color:var(--soft);margin-top:10px}
+@media(min-width:900px){.swipehint{display:none}}
 
 [hidden]{display:none!important}
 img{max-width:100%}
@@ -250,13 +332,14 @@ img{max-width:100%}
     </div>
    </div>
    <div class="tl" aria-label="2026–2027 academic year timeline">
-    <div class="tlhead"><div class="now" id="now">2026–2027 academic year</div><a href="#t-calendar" style="color:var(--brand);font-weight:700;font-size:15px">Full calendar</a></div>
+    <div class="tlhead"><div class="now" id="now">2026–2027 academic year</div><a href="#x-dates" style="color:var(--brand);font-weight:700;font-size:15px">My deadlines</a></div>
     <div class="track" id="track"></div>
     <div class="legend"><span><i style="background:var(--brand)"></i>Classes</span><span><i style="background:light-dark(#d79aa5,#8a4652)"></i>Reading period</span><span><i style="background:light-dark(#2b2023,#f2e9ea)"></i>Exams</span><span><i style="background:repeating-linear-gradient(135deg,var(--line) 0 3px,transparent 3px 6px)"></i>Break</span></div>
     <ul class="next" id="next"></ul>
    </div>
   </div>
  </div>
+ <div class="band" style="padding-bottom:0"><div class="wrap" id="homeMine"></div></div>
  <div class="band">
   <div class="wrap">
    <div class="sec-h"><h2>Browse by topic</h2><a href="#browse">See all</a></div>
@@ -307,9 +390,10 @@ img{max-width:100%}
  </div>
 </section>
 
-<section class="view" id="v-more" hidden>
+<section class="view" id="v-me" hidden>
  <div class="band"><div class="wrap">
-  <h1 class="tt">More</h1>
+  <div id="meTop"></div>
+  <h2 style="margin-top:30px">Help and info</h2>
   <div class="moregrid">
    <div class="card"><h2>Help right now</h2>
     <div class="scroll"><table><tbody>
@@ -340,14 +424,25 @@ img{max-width:100%}
  </div></div>
 </section>
 
+<section class="view" id="v-tools" hidden>
+ <div class="band"><div class="wrap"><h1 class="tt">Tools</h1><p class="tsum">Track your progress and work out the rules for your own situation. Everything you enter stays on this device.</p><div class="tiles" id="toolTiles"></div></div></div>
+</section>
+<section class="view" id="v-setup" hidden><div class="band"><div class="wrap narrow" id="setupBody"></div></div></section>
+<section class="view" id="v-x-track" hidden><div class="band"><div class="wrap narrow" id="trackBody"></div></div></section>
+<section class="view" id="v-x-absence" hidden><div class="band"><div class="wrap narrow" id="absBody"></div></div></section>
+<section class="view" id="v-x-gpa" hidden><div class="band"><div class="wrap narrow" id="gpaBody"></div></div></section>
+<section class="view" id="v-x-refund" hidden><div class="band"><div class="wrap narrow" id="refBody"></div></div></section>
+<section class="view" id="v-x-dates" hidden><div class="band"><div class="wrap narrow" id="datesBody"></div></div></section>
+<section class="view" id="v-x-plan" hidden><div class="band"><div class="wrap narrow" id="planBody"></div></div></section>
+<section class="view" id="v-x-exam" hidden><div class="band"><div class="wrap narrow" id="examBody"></div></div></section>
 </main>
 
 <nav class="tabbar" aria-label="Main menu">
  <a href="#home" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7M6 9.5V20h4.5v-6h3v6H18V9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Home</span></a>
  <a href="#browse" data-tab="browse"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Browse</span></a>
  <a href="#search" data-tab="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Search</span></a>
- <a href="#t-calendar" data-tab="dates"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Dates</span></a>
- <a href="#more" data-tab="more"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="18.5" cy="12" r="1.8" fill="currentColor"/></svg><span>More</span></a>
+ <a href="#tools" data-tab="tools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V13M12 19V5M19 19v-9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="5" cy="10" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="19" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Tools</span></a>
+ <a href="#me" data-tab="me"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 20.5c1.2-4 4-6 7.5-6s6.3 2 7.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Me</span></a>
 </nav>
 
 <script>
@@ -1171,13 +1266,215 @@ qEl.addEventListener('keydown',e=>{if(e.key==='Enter')qEl.blur()});
 $('clear').addEventListener('click',()=>{qEl.value='';runSearch();qEl.focus()});
 document.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',()=>{qEl.value=b.dataset.q;runSearch();if(location.hash!=='#search')location.hash='search'}));
 
+/* ---------- PERSONAL: profile, tracker, tools (stored only on this device) ---------- */
+const KEY='hb-me-v1';
+let ME={};
+try{ME=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){ME={}}
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(ME))}catch(e){}};
+ME.done=ME.done||{};ME.nums=ME.nums||{};ME.saved=ME.saved||[];ME.recent=ME.recent||[];ME.courses=ME.courses||[];ME.gpa=ME.gpa||{rows:[{n:'',cr:3,g:''},{n:'',cr:3,g:''},{n:'',cr:3,g:''}]};ME.exam=ME.exam||{};
+const DAY=864e5;
+const ymd=d=>`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`;
+const dFmt=d=>d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:d.getFullYear()!==today.getFullYear()?'numeric':undefined});
+const daysTo=d=>Math.round((d-today)/DAY);
+const inDays=n=>n===0?'today':n===1?'tomorrow':n<0?`${-n} days ago`:`in ${n} days`;
+const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
+const CHECK='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+const ENTRY=[['f26','Fall 2026'],['s26','Spring 2026'],['f25','Fall 2025'],['s25','Spring 2025'],['f24','Fall 2024'],['old','Before Fall 2024']];
+const GRAD=[];for(let y=2027;y<=2031;y++)['Spring','Summer','Fall'].forEach(s=>GRAD.push([s[0].toLowerCase()+y,`${s} ${y}`]));
+const P=()=>ME.p;
+const isNew=()=>P()&&['f26','s26','f25'].includes(P().entry);
+const expNeed=()=>isNew()?9:6;
+const entryDate=()=>{const e=P().entry;if(e==='old')return null;return {season:e[0]==='f'?'fall':'spring',year:2000+ +e.slice(1)}};
+const guideKey=()=>{const p=P();if(!p)return null;const e=p.entry;
+ if(p.div==='ft'){if(e==='f26'||e==='f25')return 'FT · Fall 2025+';if(e==='s26')return 'FT · Spring 2026+';if(e==='s25')return 'FT · Spring 2025 & earlier';return 'FT · Fall 2024 & earlier'}
+ if(e==='f26'||e==='f25')return 'PT · Fall 2025+';if(e==='f24'||e==='old')return 'PT · Fall 2024 & earlier';return null};
+const label=(arr,k)=>(arr.find(x=>x[0]===k)||[,''])[1];
+
+/* personal deadlines from the handbook rules */
+const myDeadlines=()=>{const p=P();if(!p)return [];const out=[];const A=(n,d,topic,note)=>out.push({n,s:d,e:d,topic,note,mine:1});
+ const en=entryDate();
+ if(en){const y=en.year;
+  if(en.season==='fall'){A('Undergraduate degree verified (official transcript)',new Date(y,9,15),'loads');A('Florida Bar student application (FBBE) deadline',new Date(y+1,0,15),'bar','Encouraged for everyone in the first semester');A('1L Career Services meeting',new Date(y+1,1,15),'orgs','Due before this date')}
+  else{A('Undergraduate degree verified (official transcript)',new Date(y,1,15),'loads');A('Florida Bar student application (FBBE) deadline',new Date(y,5,15),'bar','Encouraged for everyone in the first semester');A('1L Career Services meeting',new Date(y,5,15),'orgs','Due before this date')}}
+ const g=p.grad;if(g){const s=g[0],y=+g.slice(1);
+  if(s==='f'){A('Intent to Graduate form',new Date(y,2,15),'checklist');A('Service, pro bono and PEP hours reported',new Date(y,2,15),'service','Miss it and you can’t graduate with your class');A('ULWR certified by your professor',new Date(y,9,15),'ulwr','Your professor’s own deadline for your paper comes earlier')}
+  else{A('Intent to Graduate form',new Date(y-1,9,15),'checklist');A('Service, pro bono and PEP hours reported',new Date(y-1,9,15),'service','Miss it and you can’t graduate with your class');A('ULWR certified by your professor',s==='s'?new Date(y,2,15):new Date(y,5,15),'ulwr','Your professor’s own deadline for your paper comes earlier')}
+  if(g==='s2027')A('Graduation Ceremony',D('2027-05-14'),'calendar')}
+ return out};
+const KEYCAL=/First Day of Classes|full tuition refund|Last Day to Withdraw|Exam Period|Graduation|Registration Period|Enrollment Period|Add\/Drop|Spring Break|Thanksgiving|Christmas|grades due/i;
+const calItems=()=>all.filter(x=>KEYCAL.test(x.n)).map(x=>({...x,topic:'calendar'}));
+const upcoming=(onlyMine)=>{const L=[...myDeadlines(),...(onlyMine?[]:calItems())].filter(x=>x.e>=today).sort((a,b)=>a.s-b.s);const seen=new Set();return L.filter(x=>{const k=x.n+ +x.s;if(seen.has(k))return false;seen.add(k);return true})};
+const gcal=x=>`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(x.n+' (Barry Law)')}&dates=${ymd(x.s)}/${ymd(new Date(x.e.getTime()+DAY))}&details=${encodeURIComponent('From the Barry Law Interactive Student Handbook. Check the official Handbook and your Barry Law email for changes.')}`;
+const ics=list=>{const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Barry Law Handbook//EN'];list.forEach((x,i)=>L.push('BEGIN:VEVENT',`UID:hb-${ymd(x.s)}-${i}@barrylawhandbook`,`DTSTAMP:${ymd(today)}T000000Z`,`DTSTART;VALUE=DATE:${ymd(x.s)}`,`DTEND;VALUE=DATE:${ymd(new Date(x.e.getTime()+DAY))}`,`SUMMARY:${x.n.replace(/[,;]/g,' ')} (Barry Law)`,'END:VEVENT'));L.push('END:VCALENDAR');return URL.createObjectURL(new Blob([L.join('\r\n')],{type:'text/calendar'}))};
+const dlRow=(x,hot)=>{const n=daysTo(x.s),on=x.s<=today;return `<li><span class="dd"><b>${on?'Now':n}</b><small>${on?'':n===1?'day':'days'}</small></span><span class="dn">${esc(x.n)}${x.mine?'<span class="tag">You</span>':''}<small>${on?'through '+dFmt(x.e):dFmt(x.s)}${x.note?' · '+esc(x.note):''}</small></span></li>`};
+
+/* graduation tracker */
+const TRACK=()=>{const n=isNew();return [
+ ['Graduation requirements',[
+  ['credits','Credits completed',90,'checklist'],['exp','Experiential credits',expNeed(),'experiential'],n&&['bar','Bar-related menu credits',12,'required'],
+  ['svc','Community service hours (total)',50,'service'],['pb','Pro bono legal hours (part of the 50)',25,'service'],['pep','Professional Enhancement (PEP) hours',6,'service'],
+  ['cch','At least 1 cultural-competency hour',0,'service'],['ulwr1','ULWR: topic and supervising professor set',0,'ulwr'],['ulwr2','ULWR: draft submitted, feedback meeting held',0,'ulwr'],['ulwr3','ULWR: paper certified',0,'ulwr'],
+  ['intent','Intent to Graduate form submitted',0,'checklist'],P()&&P().loans==='y'&&['finaid','Financial Aid Exit Counseling',0,'checklist']]],
+ ['Career Services',[['cso1','1L Career Services meeting',0,'orgs'],['csoexit','Exit interview and graduate survey (final semester)',0,'checklist']]],
+ ['CLASP',[['cl1','Entrance interview (first semester)',0,'checklist'],['cl2','Four first-year workshops',0,'checklist'],['cl3','Two upper-level workshops each year',0,'checklist'],['cl4','Orientation II',0,'checklist'],['cl5','Diagnostic Exam (or 3.25 waiver)',0,'checklist'],['cl6','Mock MPRE (or waiver)',0,'checklist'],['cl7','Simulated Bar Exam',0,'checklist'],['cl8','CLASP exit interview (final semester)',0,'checklist']]]
+].map(([h,it])=>[h,it.filter(Boolean)])};
+const progress=()=>{let s=0,c=0;TRACK().forEach(([,it])=>it.forEach(([id,,max])=>{c++;s+=max?Math.min((+ME.nums[id]||0)/max,1):(ME.done[id]?1:0)}));return c?Math.round(s/c*100):0};
+const ring=p=>{const C=2*Math.PI*30;return `<svg class="ring" viewBox="0 0 72 72" role="img" aria-label="${p}% complete"><circle class="bgc" cx="36" cy="36" r="30"/><circle class="fgc" cx="36" cy="36" r="30" stroke-dasharray="${C*p/100} ${C}"/><text x="36" y="42" text-anchor="middle">${p}%</text></svg>`};
+const renderTrack=()=>{const b=$('trackBody');
+ b.innerHTML=`<h1 class="tt">Graduation tracker</h1><div class="ringrow" style="margin-bottom:6px">${ring(progress())}<p class="tsum" style="margin:0">Tick things off as you finish them. ${P()?`Set up for ${esc(label(ENTRY,P().entry))} entry, so you need <b>${expNeed()}</b> experiential credits${isNew()?' and 12 bar-related credits':''}.`:'<a href="#setup">Set up your profile</a> so the targets match your class.'}</p></div>`+
+ TRACK().map(([h,it])=>`<h2 style="font-size:24px;margin:18px 0 6px">${h}</h2><div class="trk">${it.map(([id,l,max,tp])=>{const v=+ME.nums[id]||0,done=max?v>=max:!!ME.done[id];return `<div class="ti${done?' done':''}">${max?(done?CHECK:'<span></span>'):`<input type="checkbox" data-c="${id}" ${done?'checked':''} aria-label="${esc(l)}">`}<div class="tl2">${l}<br><a href="#t-${tp}">What counts</a>${max?`<div class="bar"><i style="width:${Math.min(v/max,1)*100}%"></i></div>`:''}</div>${max?`<label class="numin"><input type="number" inputmode="decimal" min="0" step="0.5" value="${v||''}" data-n="${id}" aria-label="${esc(l)}">/ ${max}</label>`:''}</div>`}).join('')}</div>`).join('')+
+ `<p class="note">Optional and encouraged: file your Florida Bar student application in your first semester (<a href="#t-bar">why</a>). This tracker is a personal checklist. The Registrar’s records are what count.</p>`;
+ b.querySelectorAll('[data-c]').forEach(x=>x.addEventListener('change',()=>{ME.done[x.dataset.c]=x.checked;keep();renderTrack()}));
+ b.querySelectorAll('[data-n]').forEach(x=>x.addEventListener('change',()=>{ME.nums[x.dataset.n]=Math.max(0,+x.value||0);keep();const y=scrollY;renderTrack();scrollTo(0,y)}));
+};
+
+/* setup */
+const renderSetup=()=>{const p=P()||{entry:'',div:'ft',grad:'',loans:'',fl:''};const o=(arr,v)=>arr.map(([k,l])=>`<option value="${k}" ${k===v?'selected':''}>${l}</option>`).join('');
+ $('setupBody').innerHTML=`<h1 class="tt">Make it yours</h1><p class="tsum">Three quick questions so the app shows your course plan, your requirements and your deadlines. Your answers stay on this device.</p>
+ <form class="form" id="setupForm">
+ <label>When did you start law school?<select id="suEntry" required><option value="">Choose…</option>${o(ENTRY,p.entry)}</select></label>
+ <label>Full-time or part-time?<select id="suDiv">${o([['ft','Full-time (day)'],['pt','Part-time (evening)']],p.div)}</select></label>
+ <label>When do you expect to graduate?<select id="suGrad"><option value="">Not sure yet</option>${o(GRAD,p.grad)}</select></label>
+ <label>Do you have federal student loans?<select id="suLoans">${o([['','Prefer not to say'],['y','Yes'],['n','No']],p.loans)}</select><small>Only used to add Financial Aid Exit Counseling to your checklist.</small></label>
+ <div class="btns"><button class="btn" type="submit">Save</button>${P()?'<a class="btn ghost" href="#me">Cancel</a>':''}</div></form>`;
+ $('setupForm').addEventListener('submit',e=>{e.preventDefault();if(!$('suEntry').value){$('suEntry').focus();return}ME.p={entry:$('suEntry').value,div:$('suDiv').value,grad:$('suGrad').value,loans:$('suLoans').value};keep();location.hash='home'});
+};
+
+/* course plan */
+const renderPlan=()=>{const k=guideKey();
+ $('planBody').innerHTML=`<h1 class="tt">My course plan</h1>`+(!P()?`<p class="tsum">Tell us when you started to see your plan.</p><a class="btn" href="#setup">Set up</a>`:
+ `<p class="tsum">${esc(label(ENTRY,P().entry))} entry, ${P().div==='ft'?'full-time':'part-time'}. Courses in <b><em>bold italics</em></b> are required in that semester or year.</p>`+
+ (k?`<div class="terms">${PG[k].map(r=>`<div><b>${r[0]}</b>${r[2]?`<em>${r[1]}</em>`:r[1]}</div>`).join('')}</div>`:`<div class="warnbox">The handbook has no part-time guide for spring entrants. Check with the Registrar’s Office for your sequence.</div>`)+
+ `<p class="note" style="margin-top:14px">Experiential credits needed: <b>${expNeed()}</b>.${isNew()?' You also need 12 credits from the bar-related menu.':''} <a href="#t-progression">All progression guides</a> · <a href="#t-required">Required courses</a></p>`)};
+
+/* absences */
+const absTerm=()=>ME.absTerm||(today>=D('2027-05-25')&&today<=D('2027-08-09')?'sum':'sem');
+const limitOf=c=>c.t!=='reg'?0:(absTerm()==='sum'?[1,2,3]:[2,4,6])[c.m-1];
+const renderAbs=()=>{const b=$('absBody');const tt=absTerm();
+ b.innerHTML=`<h1 class="tt">Absence counter</h1><p class="tsum">Add your courses and tap when you miss one. You’ll see how many you have left before the limit.</p>
+ <div class="seg2" role="group" aria-label="Term">${[['sem','Fall / Spring'],['sum','Summer']].map(([k,l])=>`<button type="button" data-term="${k}" aria-pressed="${tt===k}">${l}</button>`).join('')}</div>
+ <div class="tool" style="margin-top:12px">${ME.courses.map((c,i)=>{const L=limitOf(c),left=L-c.a,cls=left>1?'ok':left>=0?'warn':'bad';
+  return `<div class="course"><div class="top2"><b>${esc(c.n)}</b><span class="left ${cls}">${c.t!=='reg'?'No absences allowed':left>=0?`${left} left of ${L}`:`${-left} over the limit`}</span></div>
+  <div class="dots" aria-hidden="true">${Array.from({length:Math.max(L,c.a)},(_,j)=>`<i class="${j<c.a?(j<L?'u':'x'):''}"></i>`).join('')}</div>
+  <span class="note">${c.t==='pri'?'PRI':c.t==='abroad'?'Study abroad':`Meets ${['once','twice','three times'][c.m-1]} a week`}</span>
+  ${left===0&&c.t==='reg'?'<div class="warnbox" style="margin:0">You’ve used every absence. One more and you’ll get a notice of withdrawal.</div>':''}
+  ${left<0?'<div class="warnbox" style="margin:0">Over the limit, you’ll get written notice and have <b>5 business days</b> to show the count is wrong or petition. Otherwise you’re withdrawn with a “W” and can’t sit the final. <a href="#t-absences">Read the rule</a></div>':''}
+  <div class="btns"><button class="btn sm" type="button" data-plus="${i}">I missed a class</button><button class="btn sm ghost" type="button" data-minus="${i}" ${c.a?'':'disabled'}>Undo</button><button class="btn sm ghost" type="button" data-del="${i}">Remove</button></div></div>`}).join('')||'<div class="empty">No courses yet. Add your first one below.</div>'}
+ <form class="course" id="addC"><b>Add a course</b><input id="acN" placeholder="Course name, e.g. Contracts" maxlength="60" required>
+ <div class="grow" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)"><select id="acM" aria-label="Meets per week"><option value="1">Meets once a week</option><option value="2" selected>Meets twice a week</option><option value="3">Meets three times a week</option></select><select id="acT" aria-label="Course type"><option value="reg">Regular course</option><option value="pri">PRI</option><option value="abroad">Study abroad</option></select></div>
+ <button class="btn" type="submit">Add course</button></form></div>
+ <p class="note">Absences count for any reason. Sign the roster every class; forgot? Email your professor within 24 hours. <a href="#t-absences">Full attendance rules</a></p>`;
+ b.querySelectorAll('[data-term]').forEach(x=>x.addEventListener('click',()=>{ME.absTerm=x.dataset.term;keep();renderAbs()}));
+ b.querySelectorAll('[data-plus]').forEach(x=>x.addEventListener('click',()=>{ME.courses[x.dataset.plus].a++;keep();renderAbs()}));
+ b.querySelectorAll('[data-minus]').forEach(x=>x.addEventListener('click',()=>{const c=ME.courses[x.dataset.minus];c.a=Math.max(0,c.a-1);keep();renderAbs()}));
+ b.querySelectorAll('[data-del]').forEach(x=>x.addEventListener('click',()=>{ME.courses.splice(+x.dataset.del,1);keep();renderAbs()}));
+ $('addC').addEventListener('submit',e=>{e.preventDefault();const n=$('acN').value.trim();if(!n)return;ME.courses.push({n,m:+$('acM').value,t:$('acT').value,a:0});keep();renderAbs()});
+};
+
+/* GPA */
+const GP={'A':4,'A-':3.7,'B+':3.3,'B':3,'B-':2.7,'C+':2.3,'C':2,'C-':1.7,'D+':1.3,'D':1,'F':0};
+const trunc=x=>Math.floor(x*100+1e-9)/100;
+const standing=g=>g>=3.75?['Summa cum laude range','ok']:g>=3.5?['Magna cum laude range','ok']:g>=3.25?['Cum laude range','ok']:g>=2.5?['Good standing','ok']:g>=2?['Good standing, but below 2.50 means academic support','warn']:['Below 2.00: notice of pending academic dismissal','bad'];
+const renderGpa=()=>{const b=$('gpaBody'),G2=ME.gpa;
+ b.innerHTML=`<h1 class="tt">GPA calculator</h1><p class="tsum">Uses the handbook’s grade scale. GPAs are cut off at two decimals, never rounded up.</p>
+ <div class="tool"><div class="grow" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)"><label class="form" style="gap:4px"><span style="font-weight:700;font-size:14px">Current cumulative GPA</span><input id="gCur" inputmode="decimal" placeholder="e.g. 2.85" value="${G2.cur||''}"></label><label class="form" style="gap:4px"><span style="font-weight:700;font-size:14px">Credits so far</span><input id="gCr" inputmode="numeric" placeholder="e.g. 31" value="${G2.cr||''}"></label></div>
+ <b style="margin-top:6px">This term</b><div class="gtable">${G2.rows.map((r,i)=>`<div class="grow"><input data-r="${i}" data-f="n" placeholder="Course" value="${esc(r.n||'')}" aria-label="Course name"><select data-r="${i}" data-f="cr" aria-label="Credits">${[1,2,3,4,5,6].map(c=>`<option ${+r.cr===c?'selected':''}>${c}</option>`).join('')}</select><select data-r="${i}" data-f="g" aria-label="Grade"><option value="">Grade</option>${Object.keys(GP).map(g=>`<option ${r.g===g?'selected':''}>${g}</option>`).join('')}</select><button type="button" class="xbtn" data-x="${i}" aria-label="Remove row">×</button></div>`).join('')}</div>
+ <button type="button" class="btn sm ghost" id="gAdd" style="justify-self:start">Add a course</button>
+ <div class="resultbox" id="gOut"></div>
+ <div class="resultbox"><b>What do I need this term?</b><label class="form" style="gap:4px"><span style="font-size:14px">Cumulative GPA you’re aiming for</span><input id="gT" inputmode="decimal" placeholder="e.g. 2.50" value="${G2.t||''}"></label><div id="gNeed"></div></div></div>
+ <p class="note"><a href="#t-scale">Grade scale</a> · <a href="#t-standing">What each GPA level means</a></p>`;
+ const calc=()=>{const rows=G2.rows.filter(r=>r.g!==''&&r.g!==undefined);const tc=rows.reduce((s,r)=>s+ +r.cr,0),tp=rows.reduce((s,r)=>s+GP[r.g]*r.cr,0);const cur=parseFloat(G2.cur),cr=parseFloat(G2.cr);
+  let h='';if(!tc)h='<span class="note">Pick a grade for at least one course to see your term GPA.</span>';else{const term=trunc(tp/tc);h=`<span class="note">Term GPA</span><span class="big">${term.toFixed(2)}</span>`;
+  if(cur>=0&&cur<=4&&cr>0){const cum=trunc((cur*cr+tp)/(cr+tc));const [s,c]=standing(cum);h+=`<span class="note">New cumulative GPA (${cr+tc} credits)</span><span class="big">${cum.toFixed(2)}</span><span class="st left ${c}">${s}</span>`}else{const [s,c]=standing(term);h+=`<span class="st left ${c}">${s}</span><span class="note">Add your current GPA and credits to see your new cumulative GPA.</span>`}}
+  $('gOut').innerHTML=h;
+  const T2=parseFloat(G2.t),all2=G2.rows.reduce((s,r)=>s+ +r.cr,0);let n='';
+  if(T2>0&&cur>=0&&cr>0&&all2){const need=(T2*(cr+all2)-cur*cr)/all2;n=need>4?`<span class="left bad">Not reachable this term with ${all2} credits (you’d need ${need.toFixed(2)}).</span>`:need<=0?`<span class="left ok">You’ll stay at or above ${T2.toFixed(2)} even with Fs.</span>`:`<span>You need a term GPA of at least <b>${(Math.ceil(need*100)/100).toFixed(2)}</b> across ${all2} credits.</span>`}else n='<span class="note">Fill in your current GPA, credits and this term’s courses.</span>';
+  $('gNeed').innerHTML=n};
+ b.querySelectorAll('[data-r]').forEach(x=>x.addEventListener(x.tagName==='INPUT'?'input':'change',()=>{G2.rows[x.dataset.r][x.dataset.f]=x.value;keep();calc()}));
+ b.querySelectorAll('[data-x]').forEach(x=>x.addEventListener('click',()=>{G2.rows.splice(+x.dataset.x,1);if(!G2.rows.length)G2.rows.push({n:'',cr:3,g:''});keep();renderGpa()}));
+ $('gAdd').addEventListener('click',()=>{G2.rows.push({n:'',cr:3,g:''});keep();renderGpa()});
+ [['gCur','cur'],['gCr','cr'],['gT','t']].forEach(([id,f])=>$(id).addEventListener('input',e=>{G2[f]=e.target.value;keep();calc()}));
+ calc()};
+
+/* refund */
+const TERMS={fall:{n:'Fall 2026',start:'2026-08-24',full:'2026-08-31',p:[80,60],w:3},spr:{n:'Spring 2027',start:'2027-01-11',full:'2027-01-19',p:[80,60],w:3},sum:{n:'Summer 2027',start:'2027-06-01',full:'2027-06-04',p:[50,50],w:1}};
+const renderRef=()=>{const b=$('refBody');const k=ME.refT||(today<=D('2026-12-18')?'fall':today<=D('2027-05-07')?'spr':'sum');const dv=ME.refD||`${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;
+ b.innerHTML=`<h1 class="tt">Drop and refund calculator</h1><p class="tsum">Pick a term and the day you’d drop or withdraw to see your tuition refund and what goes on your transcript.</p>
+ <div class="tool"><div class="seg2" role="group" aria-label="Term">${Object.entries(TERMS).map(([x,t])=>`<button type="button" data-t="${x}" aria-pressed="${x===k}">${t.n}</button>`).join('')}</div>
+ <label class="form" style="gap:4px"><span style="font-weight:700">Date you’d drop or withdraw</span><input type="date" id="rD" value="${dv}"></label><div class="resultbox" id="rOut"></div></div>
+ <p class="note">PRI sessions: 100% before the first class meeting, 0% after. Talk to Student Financial Services before dropping, since aid and scholarships can be affected. <a href="#t-refunds">Refund policy</a> · <a href="#t-adddrop">Add, drop and withdraw rules</a></p>`;
+ const calc=()=>{const t=TERMS[k],v=$('rD').value;if(!v){$('rOut').innerHTML='';return}const d=D(v),st=D(t.start),wk=Math.floor((d-st)/DAY/7)+1;
+  let pct=d<=D(t.full)?100:k==='sum'?(wk<=3?50:0):(wk<=2?80:wk<=3?60:0);
+  const tr=d<=D(t.full)?'Dropping during add/drop: it won’t appear on your transcript. Required courses need the Senior Associate Dean’s approval.':wk<=t.w?'After add/drop: a “W” goes on your transcript. You can withdraw from an elective without approval until this week ends.':'A “W” goes on your transcript, and withdrawing from an elective now needs a Petition for Variance showing extraordinary circumstances.';
+  $('rOut').innerHTML=`<span class="note">Estimated tuition refund</span><span class="big">${pct}%</span><span>${d<=D(t.full)?`Through ${dFmt(D(t.full))}, the calendar’s last day for a full refund.`:d<st?'':`Week ${wk} of classes.`}</span><span>${tr}</span><span class="note">Estimate based on the handbook’s week-by-week schedule. Confirm with Student Financial Services.</span>`};
+ b.querySelectorAll('[data-t]').forEach(x=>x.addEventListener('click',()=>{ME.refT=x.dataset.t;keep();renderRef()}));
+ $('rD').addEventListener('change',e=>{ME.refD=e.target.value;keep();calc()});calc()};
+
+/* deadlines */
+const renderDates=()=>{const only=!!ME.onlyMine;const L=upcoming(only);
+ $('datesBody').innerHTML=`<h1 class="tt">My deadlines</h1><p class="tsum">${P()?'Your personal deadlines are marked “You”.':'<a href="#setup">Set up your profile</a> to add your personal deadlines.'}</p>
+ <div class="seg2" role="group" aria-label="Filter"><button type="button" data-o="0" aria-pressed="${!only}">Everything</button><button type="button" data-o="1" aria-pressed="${only}">Only mine</button></div>
+ <div class="btns" style="margin:12px 0"><a class="btn sm" id="icsAll" download="barry-law-deadlines.ics">Add all to my calendar (.ics)</a><a class="btn sm ghost" href="#t-calendar">Full calendar</a></div>
+ <ul class="dl dlx">${L.map((x,i)=>dlRow(x).replace('</li>',`</li>`).replace('</span></li>',`<a href="${gcal(x)}" target="_blank" rel="noopener" style="font-size:13px;font-weight:700">Google Calendar</a> · <a data-ics="${i}" download="barry-law-${ymd(x.s)}.ics" style="font-size:13px;font-weight:700">Apple / Outlook</a> · <a href="#t-${x.topic}" style="font-size:13px;font-weight:700">Rule</a></span></li>`)).join('')||'<li class="empty">Nothing upcoming.</li>'}</ul>`;
+ $('datesBody').querySelectorAll('[data-o]').forEach(x=>x.addEventListener('click',()=>{ME.onlyMine=x.dataset.o==='1';keep();renderDates()}));
+ try{$('icsAll').href=ics(L);$('datesBody').querySelectorAll('[data-ics]').forEach(a=>a.href=ics([L[+a.dataset.ics]]))}catch(e){}};
+
+/* exam mode */
+const EXAMS=[['f26','Fall 2026','2026-11-30','2026-12-07','2026-12-18'],['s27','Spring 2027','2027-04-20','2027-04-26','2027-05-07'],['u27','Summer 2027','2027-07-14','2027-07-19','2027-07-23']];
+const examNow=()=>EXAMS.find(e=>today>=new Date(D(e[2]).getTime()-7*DAY)&&today<=D(e[4]));
+const EXCHK=[['ex1','Examplify installed and registered'],['ex2','Every exam file downloaded, 48+ hours before my first exam'],['ex3','Built-in practice exam and mock exam taken'],['ex4','Physical photo ID ready (no phone pictures)'],['ex5','Power cord and extension cord packed'],['ex6','Know my anonymous exam number'],['ex7','Plan to arrive 30 minutes early'],['ex8','Remember: upload and get both confirmations before leaving campus']];
+const renderExam=()=>{const e=examNow()||EXAMS.find(x=>D(x[4])>=today)||EXAMS[0];const st=ME.exam[e[0]]=ME.exam[e[0]]||{};const n=daysTo(D(e[3]));
+ $('examBody').innerHTML=`<h1 class="tt">Exam-day checklist</h1><p class="tsum">${e[1]} exams run ${dFmt(D(e[3]))} to ${dFmt(D(e[4]))}${n>0?` (start ${inDays(n)})`:''}. Problems with your laptop? Contact IT at least 48 hours before your first exam: 321-206-5799.</p>
+ <div class="trk">${EXCHK.map(([id,l])=>`<label class="ti${st[id]?' done':''}"><input type="checkbox" data-e="${id}" ${st[id]?'checked':''}><span class="tl2">${l}</span><span></span></label>`).join('')}</div>
+ <label class="form" style="gap:4px"><span style="font-weight:700">My anonymous exam number (saved only on this device)</span><input id="exNum" value="${esc(st.num||'')}" autocomplete="off"></label>
+ <div class="warnbox">Don’t contact your professors about an exam until grades are out. Missed an exam without a deferral = F. <a href="#t-exam-schedule">Deferrals</a> · <a href="#t-exam-day">All exam-day rules</a></div>`;
+ $('examBody').querySelectorAll('[data-e]').forEach(x=>x.addEventListener('change',()=>{st[x.dataset.e]=x.checked;keep();renderExam()}));
+ $('exNum').addEventListener('change',x=>{st.num=x.target.value;keep()})};
+
+/* tools hub */
+const TOOLS=[['x-track','Graduation tracker','Pro bono, PEP, ULWR, CLASP and every other requirement, ticked off as you go.'],['x-dates','My deadlines','Countdowns to your deadlines and the academic calendar, with Add to calendar.'],['x-absence','Absence counter','Know how many classes you can still miss in each course.'],['x-gpa','GPA calculator','Your term and cumulative GPA, and what you need to hit a target.'],['x-refund','Drop and refund calculator','Your refund and transcript result for any drop date.'],['x-exam','Exam-day checklist','Examplify, ID, cords and upload, ticked off before each exam.'],['x-plan','My course plan','Your semester-by-semester required courses.'],['t-calendar','Full calendar','Every 2026–2027 date for fall, spring and summer.']];
+$('toolTiles').innerHTML=TOOLS.map(([h,t,s])=>`<a class="tile" href="#${h}"><b>${t}</b><span>${s}</span><em>Open ›</em></a>`).join('');
+
+/* home and me */
+const topicLinks=ids=>ids.filter(id=>TBY[id]).map(id=>`<a href="#t-${id}">${TBY[id].t}${CHEV}</a>`).join('');
+const renderHome=()=>{const p=P(),ex=examNow(),L=upcoming(false).slice(0,3),rod=T[Math.floor(today.getTime()/DAY)%T.length];let h='<div class="mine">';
+ if(ex){const n=daysTo(D(ex[3]));const st=ME.exam[ex[0]]||{};const done=EXCHK.filter(([id])=>st[id]).length;h+=`<div class="mcard hot"><span class="k">Exam mode</span><h3>${n>0?`${ex[1]} exams start ${inDays(n)}`:`${ex[1]} exams are on`}</h3><span>${done} of ${EXCHK.length} exam-day items checked. Exam files must be downloaded 48 hours before your first exam.</span><div class="btns"><a class="btn gold" href="#x-exam">Open checklist</a></div></div>`}
+ h+=p?`<div class="mcard"><span class="k">${esc(label(ENTRY,p.entry))} · ${p.div==='ft'?'Full-time':'Part-time'}${p.grad?` · Graduating ${esc(label(GRAD,p.grad))}`:''}</span><div class="ringrow">${ring(progress())}<div><h3>Graduation progress</h3><a href="#x-track">Update your tracker</a></div></div></div>`
+  :`<div class="mcard setup"><span class="k">Make it yours</span><h3>See your own deadlines, course plan and graduation progress</h3><span>Three quick questions. Nothing leaves your device.</span><div class="btns"><a class="btn" href="#setup">Set up in 20 seconds</a></div></div>`;
+ h+=`<div class="mcard"><span class="k">Coming up</span><ul class="dl">${L.map(x=>dlRow(x)).join('')}</ul><a href="#x-dates">All deadlines</a></div>`;
+ h+=`<div class="mcard"><span class="k">Rule of the day</span><h3>${rod.t}</h3><span>${rod.sum}</span><a href="#t-${rod.id}">Read it</a></div>`;
+ if(ME.saved.length)h+=`<div class="mcard"><span class="k">Saved</span><div class="minirows">${topicLinks(ME.saved.slice(0,4))}</div></div>`;
+ else if(ME.recent.length)h+=`<div class="mcard"><span class="k">Pick up where you left off</span><div class="minirows">${topicLinks(ME.recent.slice(0,3))}</div></div>`;
+ $('homeMine').innerHTML=h+'</div>'};
+const renderMe=()=>{const p=P();let h=`<h1 class="tt">Me</h1>`;
+ h+=p?`<div class="mine"><div class="mcard"><span class="k">My profile</span><h3>${esc(label(ENTRY,p.entry))} entry · ${p.div==='ft'?'Full-time':'Part-time'}</h3><span>${p.grad?`Graduating ${esc(label(GRAD,p.grad))}`:'Graduation term not set'} · ${expNeed()} experiential credits needed</span><div class="btns"><a class="btn sm ghost" href="#setup">Edit</a><a class="btn sm ghost" href="#x-plan">My course plan</a></div></div>
+  <div class="mcard"><span class="k">Graduation progress</span><div class="ringrow">${ring(progress())}<a class="btn sm" href="#x-track">Open tracker</a></div></div></div>`
+  :`<div class="mcard setup"><h3>Set up your profile</h3><span>See your course plan, requirements and deadlines.</span><div class="btns"><a class="btn" href="#setup">Set up</a></div></div>`;
+ h+=`<h2 style="margin-top:26px">Saved topics</h2>${ME.saved.length?`<div class="minirows">${topicLinks(ME.saved)}</div>`:'<p class="note">Tap “Save” on any topic to keep it here.</p>'}`;
+ if(ME.recent.length)h+=`<h2 style="margin-top:22px">Recently viewed</h2><div class="minirows">${topicLinks(ME.recent)}</div>`;
+ h+=`<div style="margin-top:22px"><button type="button" class="btn sm ghost" id="resetBtn">Erase my data on this device</button><div id="resetBox"></div></div>`;
+ $('meTop').innerHTML=h;
+ $('resetBtn').addEventListener('click',()=>{$('resetBox').innerHTML=`<div class="confirm" style="margin-top:8px"><span>Erase your profile, tracker, courses, GPA entries and saved topics from this device? This can’t be undone.</span><div class="btns"><button type="button" class="btn sm" id="resetYes" style="background:#c0392b;border-color:#c0392b">Erase</button><button type="button" class="btn sm ghost" id="resetNo">Keep my data</button></div></div>`;
+  $('resetYes').addEventListener('click',()=>{try{localStorage.removeItem(KEY)}catch(e){}ME={done:{},nums:{},saved:[],recent:[],courses:[],gpa:{rows:[{n:'',cr:3,g:''}]},exam:{}};renderMe()});$('resetNo').addEventListener('click',()=>{$('resetBox').innerHTML=''})})};
+
+/* save buttons, recent, swipe */
+document.querySelectorAll('article.topicv').forEach(a=>{const id=a.id.slice(2);const btn=document.createElement('button');btn.type='button';btn.className='savebtn';btn.dataset.save=id;a.querySelector('.tsum').after(btn);
+ const paint=()=>{const on=ME.saved.includes(id);btn.setAttribute('aria-pressed',on);btn.innerHTML=STAR+(on?'Saved':'Save')};paint();
+ btn.addEventListener('click',()=>{ME.saved=ME.saved.includes(id)?ME.saved.filter(x=>x!==id):[id,...ME.saved];keep();paint()});
+ a.querySelector('.pn').insertAdjacentHTML('afterend','<p class="swipehint">Swipe left or right for the next topic</p>')});
+let sx=0,sy=0;$('topics').addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+$('topics').addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)<70||Math.abs(dx)<Math.abs(dy)*1.5)return;if(e.target.closest('.scroll,input,select,textarea'))return;const a=document.querySelector('article.topicv:not([hidden])');if(!a)return;const l=a.querySelector(dx<0?'.pnb.nx':'.pnb:not(.nx)');if(l)location.hash=l.getAttribute('href').slice(1)},{passive:true});
+const XV={'x-track':['Graduation tracker',renderTrack],'x-absence':['Absences',renderAbs],'x-gpa':['GPA calculator',renderGpa],'x-refund':['Drop and refund',renderRef],'x-dates':['My deadlines',renderDates],'x-plan':['My course plan',renderPlan],'x-exam':['Exam-day checklist',renderExam]};
+const onRoute=h=>{if(h.startsWith('t-')){const id=h.slice(2);ME.recent=[id,...ME.recent.filter(x=>x!==id)].slice(0,6);keep()}};
+
 /* ---------- ROUTER: one screen at a time ---------- */
 const views=[...document.querySelectorAll('.view')];
 const tabs=[...document.querySelectorAll('.tabbar a')];
 const back=$('back');
 const pos={};let here='home',prev='',goingBack=false;
 back.addEventListener('click',()=>{goingBack=true});
-const show=(el,title,tab,parent)=>{views.forEach(v=>v.hidden=v!==el);$('abTitle').textContent=title;tabs.forEach(a=>{const on=a.dataset.tab===tab;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});back.hidden=!parent;back.href='#'+(parent||'home');document.title=(title==='Barry Law Handbook'?'':title+' · ')+'Barry Law Interactive Student Handbook'};
+const show=(el,title,tab,parent)=>{views.forEach(v=>v.hidden=v!==el);$('abTitle').textContent=title;tabs.forEach(a=>{const on=a.dataset.tab===tab;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});back.hidden=!parent;back.href='#'+(parent||'home');document.title=(title==='Barry Law Handbook'?'':title+' · ')+'Barry Law Interactive Student Handbook';el.classList.remove('enter');void el.offsetWidth;el.classList.add('enter')};
 const route=()=>{
  pos[here]=scrollY;unmark();
  let h=decodeURIComponent(location.hash.slice(1))||'home';
@@ -1186,15 +1483,18 @@ const route=()=>{
  const el=document.getElementById(h);
  if(h.startsWith('t-')&&el&&el.matches('article')){
   const k=el.dataset.g,fromSearch=here==='search';
-  if(h==='t-calendar'&&!fromSearch)show(el,'Calendar','dates','');
+  if(h==='t-calendar'&&!fromSearch)show(el,'Calendar','tools','tools');
   else show(el,GN[k][1],fromSearch?'search':'browse',fromSearch?'search':'s-'+k);
   if(fromSearch)words().forEach(w=>{if(w.length>1)markIn(el,w)});
  }else if(h.startsWith('s-')&&GN[h.slice(2)]){renderSection(h.slice(2));show($('v-section'),GN[h.slice(2)][1],'browse','browse')}
  else if(h==='browse')show($('v-browse'),'Browse','browse','');
  else if(h==='search'){show($('v-search'),'Search','search','');if(!qEl.value)setTimeout(()=>qEl.focus({preventScroll:true}),60)}
- else if(h==='more')show($('v-more'),'More','more','');
- else{h='home';show($('v-home'),'Barry Law Handbook','home','')}
- prev=here;here=h;
+ else if(h==='me'||h==='more'){h='me';renderMe();show($('v-me'),'Me','me','')}
+ else if(h==='tools')show($('v-tools'),'Tools','tools','')
+ else if(h==='setup'){renderSetup();show($('v-setup'),'Set up','me',P()?'me':'home')}
+ else if(XV[h]){XV[h][1]();show($('v-'+h),XV[h][0],'tools','tools')}
+ else{h='home';renderHome();show($('v-home'),'Barry Law Handbook','home','')}
+ prev=here;here=h;onRoute(h);
  const y=goingBack&&pos[h]?pos[h]:0;goingBack=false;
  requestAnimationFrame(()=>scrollTo(0,y));
 };
