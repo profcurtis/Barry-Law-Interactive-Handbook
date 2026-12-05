@@ -1270,8 +1270,19 @@ document.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',()=>
 const KEY='hb-me-v1';
 let ME={};
 try{ME=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){ME={}}
-const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(ME))}catch(e){}};
-ME.done=ME.done||{};ME.nums=ME.nums||{};ME.saved=ME.saved||[];ME.recent=ME.recent||[];ME.courses=ME.courses||[];ME.gpa=ME.gpa||{rows:[{n:'',cr:3,g:''},{n:'',cr:3,g:''},{n:'',cr:3,g:''}]};ME.exam=ME.exam||{};
+/* Saved in two places on the device (localStorage and IndexedDB) so one being cleared doesn't lose it; students can also copy a backup code. */
+const LSOK=(()=>{try{localStorage.setItem('hb-t','1');localStorage.removeItem('hb-t');return true}catch(e){return false}})();
+const idb=(mode,fn)=>new Promise((res,rej)=>{try{const r=indexedDB.open('hb-handbook',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onerror=()=>rej(r.error);r.onsuccess=()=>{try{const t=r.result.transaction('kv',mode);const q=fn(t.objectStore('kv'));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error)}catch(e){rej(e)}}}catch(e){rej(e)}});
+const fillME=()=>{ME.done=ME.done||{};ME.nums=ME.nums||{};ME.saved=ME.saved||[];ME.recent=ME.recent||[];ME.courses=ME.courses||[];ME.gpa=ME.gpa||{rows:[{n:'',cr:3,g:''},{n:'',cr:3,g:''},{n:'',cr:3,g:''}]};ME.exam=ME.exam||{}};
+let askedPersist=false;
+const keep=()=>{ME.ts=Date.now();const s=JSON.stringify(ME);try{localStorage.setItem(KEY,s)}catch(e){}idb('readwrite',o=>o.put(s,KEY)).catch(()=>{});
+ if(!askedPersist){askedPersist=true;try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}}};
+const adopt=x=>{ME=x;fillME();keep();try{route()}catch(e){}};
+fillME();
+idb('readonly',o=>o.get(KEY)).then(v=>{if(!v)return;const x=JSON.parse(v);if(x&&(x.ts||0)>(ME.ts||0))adopt(x)}).catch(()=>{});
+const backupCode=()=>{const c=Object.assign({},ME);delete c.recent;return 'BLH1-'+btoa(unescape(encodeURIComponent(JSON.stringify(c))))};
+const readCode=t=>{t=(t||'').replace(/\s+/g,'');const i=t.indexOf('BLH1-');if(i<0)return null;try{const x=JSON.parse(decodeURIComponent(escape(atob(t.slice(i+5)))));return x&&typeof x==='object'?x:null}catch(e){return null}};
+const INCLAUDE=!!window.claude;
 const DAY=864e5;
 const ymd=d=>`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`;
 const dFmt=d=>d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:d.getFullYear()!==today.getFullYear()?'numeric':undefined});
@@ -1455,10 +1466,18 @@ const renderMe=()=>{const p=P();let h=`<h1 class="tt">Me</h1>`;
   :`<div class="mcard setup"><h3>Set up your profile</h3><span>See your course plan, requirements and deadlines.</span><div class="btns"><a class="btn" href="#setup">Set up</a></div></div>`;
  h+=`<h2 style="margin-top:26px">Saved topics</h2>${ME.saved.length?`<div class="minirows">${topicLinks(ME.saved)}</div>`:'<p class="note">Tap “Save” on any topic to keep it here.</p>'}`;
  if(ME.recent.length)h+=`<h2 style="margin-top:22px">Recently viewed</h2><div class="minirows">${topicLinks(ME.recent)}</div>`;
- h+=`<div style="margin-top:22px"><button type="button" class="btn sm ghost" id="resetBtn">Erase my data on this device</button><div id="resetBox"></div></div>`;
+ h+=`<h2 style="margin-top:26px">Keep your data safe</h2>
+ ${!LSOK?`<div class="warnbox">This browser isn’t letting the handbook save anything, so your entries will disappear when you close it. This usually means private browsing, or the handbook is open inside another app. Open it in Safari or Chrome instead, or add it to your Home Screen.</div>`:INCLAUDE?`<div class="warnbox">You’re viewing the handbook inside another app, which may clear your entries when you close it. For data that stays put, use the <a href="https://profcurtis.github.io/Barry-Law-Interactive-Handbook/" target="_blank" rel="noopener">installable app</a>.</div>`:''}
+ <p class="note">Your entries are saved only on this device, never online. On iPhone, Safari can clear a site’s data if you don’t visit for a week, and the Home Screen app keeps its data apart from Safari. Adding the handbook to your Home Screen keeps your data. Use a backup code to save a copy, or to move your data to another phone or browser.</p>
+ <div class="btns"><button type="button" class="btn sm" id="bkMake">Get my backup code</button><button type="button" class="btn sm ghost" id="bkLoad">Restore from a code</button></div><div id="bkBox"></div>
+ <div style="margin-top:22px"><button type="button" class="btn sm ghost" id="resetBtn">Erase my data on this device</button><div id="resetBox"></div></div>`;
  $('meTop').innerHTML=h;
+ $('bkMake').addEventListener('click',()=>{const c=backupCode();$('bkBox').innerHTML=`<div class="confirm" style="border-color:var(--line);margin-top:8px"><span>Copy this code and keep it somewhere safe, such as in a note or an email to yourself.</span><textarea id="bkCode" readonly rows="4" style="width:100%;font:13px ui-monospace,monospace;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);overflow-wrap:anywhere"></textarea><div class="btns"><button type="button" class="btn sm" id="bkCopy">Copy code</button></div><span class="note" id="bkMsg" aria-live="polite"></span></div>`;
+  const ta=$('bkCode');ta.value=c;$('bkCopy').addEventListener('click',()=>{const ok=()=>{$('bkMsg').textContent='Copied.'};ta.select();try{navigator.clipboard.writeText(c).then(ok,()=>{try{document.execCommand('copy');ok()}catch(e){$('bkMsg').textContent='Select the code and copy it.'}})}catch(e){try{document.execCommand('copy');ok()}catch(e2){$('bkMsg').textContent='Select the code and copy it.'}}})});
+ $('bkLoad').addEventListener('click',()=>{$('bkBox').innerHTML=`<div class="confirm" style="border-color:var(--line);margin-top:8px"><span>Paste your backup code. This replaces what’s on this device now.</span><textarea id="bkIn" rows="4" style="width:100%;font:13px ui-monospace,monospace;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)"></textarea><div class="btns"><button type="button" class="btn sm" id="bkGo">Restore</button></div><span class="note" id="bkMsg" aria-live="polite"></span></div>`;
+  $('bkGo').addEventListener('click',()=>{const x=readCode($('bkIn').value);if(!x){$('bkMsg').textContent='That code didn’t work. Check that you copied all of it.';return}x.recent=ME.recent;adopt(x);location.hash='me';renderMe()})});
  $('resetBtn').addEventListener('click',()=>{$('resetBox').innerHTML=`<div class="confirm" style="margin-top:8px"><span>Erase your profile, tracker, courses, GPA entries and saved topics from this device? This can’t be undone.</span><div class="btns"><button type="button" class="btn sm" id="resetYes" style="background:#c0392b;border-color:#c0392b">Erase</button><button type="button" class="btn sm ghost" id="resetNo">Keep my data</button></div></div>`;
-  $('resetYes').addEventListener('click',()=>{try{localStorage.removeItem(KEY)}catch(e){}ME={done:{},nums:{},saved:[],recent:[],courses:[],gpa:{rows:[{n:'',cr:3,g:''}]},exam:{}};renderMe()});$('resetNo').addEventListener('click',()=>{$('resetBox').innerHTML=''})})};
+  $('resetYes').addEventListener('click',()=>{try{localStorage.removeItem(KEY)}catch(e){}idb('readwrite',o=>o.delete(KEY)).catch(()=>{});ME={done:{},nums:{},saved:[],recent:[],courses:[],gpa:{rows:[{n:'',cr:3,g:''}]},exam:{}};renderMe()});$('resetNo').addEventListener('click',()=>{$('resetBox').innerHTML=''})})};
 
 /* save buttons, recent, swipe */
 document.querySelectorAll('article.topicv').forEach(a=>{const id=a.id.slice(2);const btn=document.createElement('button');btn.type='button';btn.className='savebtn';btn.dataset.save=id;a.querySelector('.tsum').after(btn);
