@@ -1306,7 +1306,9 @@ const KEYCAL=/First Day of Classes|full tuition refund|Last Day to Withdraw|Exam
 const calItems=()=>all.filter(x=>KEYCAL.test(x.n)).map(x=>({...x,topic:'calendar'}));
 const upcoming=(onlyMine)=>{const L=[...myDeadlines(),...(onlyMine?[]:calItems())].filter(x=>x.e>=today).sort((a,b)=>a.s-b.s);const seen=new Set();return L.filter(x=>{const k=x.n+ +x.s;if(seen.has(k))return false;seen.add(k);return true})};
 const gcal=x=>`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(x.n+' (Barry Law)')}&dates=${ymd(x.s)}/${ymd(new Date(x.e.getTime()+DAY))}&details=${encodeURIComponent('From the Barry Law Interactive Student Handbook. Check the official Handbook and your Barry Law email for changes.')}`;
-const ics=list=>{const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Barry Law Handbook//EN'];list.forEach((x,i)=>L.push('BEGIN:VEVENT',`UID:hb-${ymd(x.s)}-${i}@barrylawhandbook`,`DTSTAMP:${ymd(today)}T000000Z`,`DTSTART;VALUE=DATE:${ymd(x.s)}`,`DTEND;VALUE=DATE:${ymd(new Date(x.e.getTime()+DAY))}`,`SUMMARY:${x.n.replace(/[,;]/g,' ')} (Barry Law)`,'END:VEVENT'));L.push('END:VCALENDAR');return URL.createObjectURL(new Blob([L.join('\r\n')],{type:'text/calendar'}))};
+const ics=list=>{const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Barry Law Handbook//EN'];list.forEach((x,i)=>L.push('BEGIN:VEVENT',`UID:hb-${ymd(x.s)}-${i}@barrylawhandbook`,`DTSTAMP:${ymd(today)}T000000Z`,`DTSTART;VALUE=DATE:${ymd(x.s)}`,`DTEND;VALUE=DATE:${ymd(new Date(x.e.getTime()+DAY))}`,`SUMMARY:${x.n.replace(/[,;]/g,' ')} (Barry Law)`,'END:VEVENT'));L.push('END:VCALENDAR');return L.join('\r\n')};
+let DLNS=null;try{if(window.claude&&claude.use)claude.use('downloads').then(d=>{DLNS=d}).catch(()=>{})}catch(e){}
+const icsLink=(a,list)=>{const txt=ics(list);try{a.href=URL.createObjectURL(new Blob([txt],{type:'text/calendar'}))}catch(e){}a.addEventListener('click',e=>{if(!DLNS)return;e.preventDefault();DLNS.save({filename:a.getAttribute('download'),data:txt}).catch(()=>{})})};
 const dlRow=(x,hot)=>{const n=daysTo(x.s),on=x.s<=today;return `<li><span class="dd"><b>${on?'Now':n}</b><small>${on?'':n===1?'day':'days'}</small></span><span class="dn">${esc(x.n)}${x.mine?'<span class="tag">You</span>':''}<small>${on?'through '+dFmt(x.e):dFmt(x.s)}${x.note?' · '+esc(x.note):''}</small></span></li>`};
 
 /* graduation tracker */
@@ -1418,7 +1420,7 @@ const renderDates=()=>{const only=!!ME.onlyMine;const L=upcoming(only);
  <div class="btns" style="margin:12px 0"><a class="btn sm" id="icsAll" download="barry-law-deadlines.ics">Add all to my calendar (.ics)</a><a class="btn sm ghost" href="#t-calendar">Full calendar</a></div>
  <ul class="dl dlx">${L.map((x,i)=>dlRow(x).replace('</li>',`</li>`).replace('</span></li>',`<a href="${gcal(x)}" target="_blank" rel="noopener" style="font-size:13px;font-weight:700">Google Calendar</a> · <a data-ics="${i}" download="barry-law-${ymd(x.s)}.ics" style="font-size:13px;font-weight:700">Apple / Outlook</a> · <a href="#t-${x.topic}" style="font-size:13px;font-weight:700">Rule</a></span></li>`)).join('')||'<li class="empty">Nothing upcoming.</li>'}</ul>`;
  $('datesBody').querySelectorAll('[data-o]').forEach(x=>x.addEventListener('click',()=>{ME.onlyMine=x.dataset.o==='1';keep();renderDates()}));
- try{$('icsAll').href=ics(L);$('datesBody').querySelectorAll('[data-ics]').forEach(a=>a.href=ics([L[+a.dataset.ics]]))}catch(e){}};
+ icsLink($('icsAll'),L);$('datesBody').querySelectorAll('[data-ics]').forEach(a=>icsLink(a,[L[+a.dataset.ics]]))};
 
 /* exam mode */
 const EXAMS=[['f26','Fall 2026','2026-11-30','2026-12-07','2026-12-18'],['s27','Spring 2027','2027-04-20','2027-04-26','2027-05-07'],['u27','Summer 2027','2027-07-14','2027-07-19','2027-07-23']];
