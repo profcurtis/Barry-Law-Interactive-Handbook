@@ -140,11 +140,75 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
 @media(max-width:900px){.top,.intro{grid-template-columns:minmax(0,1fr)}.main{grid-template-columns:minmax(0,1fr)}nav.toc{display:none}.mtoc{display:block;margin-bottom:16px;border:1px solid var(--line);border-radius:10px;padding:10px 14px}.mtoc summary{font-weight:700;cursor:pointer}.mtoc a{display:block;padding:6px 0}}
 @media(max-width:600px){.faq{grid-template-columns:minmax(0,1fr)}.terms{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:6px 5px}.seg{font-size:0;padding:0}.track{height:90px}details.topic>summary h3{font-size:19px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
+.view[hidden]{display:none!important}
+.appbar{position:sticky;top:0;z-index:40;background:var(--field);color:#fff;display:grid;grid-template-columns:minmax(80px,auto) minmax(0,1fr) minmax(80px,auto);align-items:center;gap:8px;padding:calc(env(safe-area-inset-top,0px) + 6px) max(3vw,10px,env(safe-area-inset-right,0px)) 6px max(3vw,10px,env(safe-area-inset-left,0px));min-height:56px;border-bottom:1px solid rgba(255,255,255,.14)}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--field);z-index:41}
+.ab-title{text-align:center;font:650 19px Newsreader,Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ab-btn{background:none;border:0;color:#fff;font:700 15px "Public Sans",sans-serif;min-height:44px;min-width:44px;display:inline-flex;align-items:center;gap:2px;cursor:pointer;padding:0 6px;border-radius:8px;text-decoration:none}
+.ab-btn:hover{background:rgba(255,255,255,.12)}
+.ab-btn svg{width:22px;height:22px}
+#abSearch{justify-self:end}
+.ab-btn[hidden]{display:inline-flex!important;visibility:hidden}
+.hero .fakesearch{color:#5d4f52}
+.hero{margin-top:0;padding-top:clamp(18px,3vw,40px)}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:45;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);box-shadow:0 -4px 16px rgba(0,0,0,.06)}
+.tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:62px;text-decoration:none;color:var(--soft);font-size:12.5px;font-weight:700}
+.tabbar svg{width:24px;height:24px}
+.tabbar a.on{color:var(--brand)}
+.tabbar a.on span{background:var(--tint);border-radius:999px;padding:0 9px}
+@media(min-width:900px){.tabbar{left:50%;right:auto;transform:translateX(-50%);width:560px;bottom:12px;border:1px solid var(--line);border-radius:18px;padding:0 8px}body{padding-bottom:96px}}
+.narrow{max-width:820px;margin:0 auto}
+.crumb{display:inline-flex;align-items:center;gap:4px;font-weight:700;font-size:14.5px;text-decoration:none;margin-bottom:10px;min-height:32px}
+.tt{font-size:clamp(30px,4.5vw,42px);font-weight:650;margin-bottom:8px}
+.tsum{font-size:17px;color:var(--soft);margin:0 0 22px;line-height:1.45}
+.topicv .body{grid-template-columns:minmax(0,1fr);padding:0}
+.topicv .official{max-height:none;margin-top:22px}
+.topicv .official>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:40px}
+.topicv .official>summary::-webkit-details-marker{display:none}
+.topicv .official>summary h4{margin:0}
+.topicv .official>summary span{font-size:13.5px;font-weight:700;color:var(--brand);border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:var(--bg)}
+.topicv .official[open]>summary{margin-bottom:10px}
+.topicv .official[open]>summary span::after{content:" ▲"}
+.topicv .official:not([open])>summary span::after{content:" ▼"}
+.pn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:30px}
+.pnb{display:block;border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;color:var(--ink);font-weight:700;line-height:1.3;font-size:15px}
+.pnb small{display:block;color:var(--brand);font-size:13px;margin-bottom:2px}
+.pnb:hover,.row:hover,.tile:hover{border-color:var(--brand)}
+.pnb.nx{text-align:right;grid-column:2}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15em),1fr));gap:10px}
+.tile{display:flex;flex-direction:column;gap:4px;border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-decoration:none;color:var(--ink);background:var(--tint2);min-height:112px}
+.tile b{font:650 20px Newsreader,Georgia,serif;line-height:1.15}
+.tile span{font-size:14px;color:var(--soft);line-height:1.4}
+.tile em{margin-top:auto;font-style:normal;font-size:13px;font-weight:700;color:var(--brand)}
+.rows{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 20px;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:14px;text-decoration:none;color:var(--ink);background:var(--bg)}
+.row b{display:block;font-size:17px;line-height:1.3}
+.row>span>span{display:block;font-size:14.5px;color:var(--soft);line-height:1.45;margin-top:3px}
+.row small{display:block;font-size:12.5px;font-weight:700;color:var(--brand);margin-bottom:2px}
+.row svg{width:20px;height:20px;color:var(--brand)}
+.fakesearch{display:flex;align-items:center;gap:10px;background:#fff;color:#5d4f52;border-radius:10px;padding:13px 14px;text-decoration:none;font-size:16px;border:2px solid #fff;min-height:50px}
+.fakesearch svg{width:20px;height:20px;color:#7d1626}
+.sec-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.sec-h a{font-weight:700;font-size:15px}
+.sbar{position:sticky;top:calc(56px + env(safe-area-inset-top,0px));background:var(--bg);padding-block:12px;z-index:5;border-bottom:1px solid var(--line);margin-bottom:12px}
+#q{border-color:var(--brand)}
+.sbar .sb button{color:var(--brand);border-color:var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.chips button,.chips a{font:600 14px "Public Sans",sans-serif;border:1px solid var(--line);background:var(--tint2);color:var(--ink);border-radius:999px;padding:8px 13px;cursor:pointer;min-height:40px;text-decoration:none;display:inline-flex;align-items:center}
+#count{display:block;margin:4px 0 10px}
+.moregrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 36px}
+.card{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--tint2)}
+.card h2{font-size:24px;margin-bottom:8px}
+.card ul{padding-left:20px;margin:6px 0}
+.card p{margin:6px 0}
+@media(max-width:700px){.moregrid{grid-template-columns:minmax(0,1fr)}.appbar{grid-template-columns:minmax(64px,auto) minmax(0,1fr) minmax(64px,auto)}.tt{font-size:30px}}
 
 [hidden]{display:none!important}
 img{max-width:100%}
-.installbar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--ink);color:var(--bg);display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding:12px max(5vw,16px) calc(12px + env(safe-area-inset-bottom,0px));font-size:15px;box-shadow:0 -2px 12px rgba(0,0,0,.2)}
+.installbar{position:fixed;left:0;right:0;bottom:calc(62px + env(safe-area-inset-bottom,0px));z-index:50;background:var(--ink);color:var(--bg);display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding:12px max(5vw,16px);font-size:15px;box-shadow:0 -2px 12px rgba(0,0,0,.2)}
 .installbar b{display:block}
+@media(min-width:900px){.installbar{bottom:86px;left:50%;right:auto;transform:translateX(-50%);width:min(720px,94vw);border-radius:14px}}
 .installbar .ib{display:flex;gap:8px}
 .installbar button{font:700 15px "Public Sans",sans-serif;border-radius:8px;border:2px solid var(--bg);padding:8px 14px;cursor:pointer;min-height:44px}
 #ibGo{background:var(--gold);border-color:var(--gold);color:#1d1416}
@@ -164,70 +228,127 @@ img{max-width:100%}
 <body>
 
 
-<header class="band hero">
- <div class="wrap">
-  <div class="top">
-   <div>
-    <h1>Barry Law Interactive Student Handbook</h1>
-    <p class="lede">Every rule from the 2026–2027 Handbook, with a plain-English version beside the official wording. Search it, skim it, and open only what you need.</p>
-   </div>
-   <div class="searchbox">
-    <label for="q">Search the handbook</label>
-    <div class="sb"><input id="q" type="search" placeholder="Try “absences”, “exam deferral”, “pro bono”" autocomplete="off"><button id="clear" type="button">Clear</button></div>
-    <p class="hint">Popular: <button type="button" data-q="absences">absences</button> <button type="button" data-q="deferral">exam deferral</button> <button type="button" data-q="refund">refunds</button> <button type="button" data-q="probation">probation</button> <button type="button" data-q="pro bono">pro bono</button> <button type="button" data-q="AI">AI</button></p>
-   </div>
-  </div>
-  <div class="tl" aria-label="2026–2027 academic year timeline">
-   <div class="tlhead"><div class="now" id="now">2026–2027 academic year</div><a href="#t-calendar" style="color:var(--brand);font-weight:700;font-size:15px">Full calendar</a></div>
-   <div class="track" id="track"></div>
-   <div class="legend"><span><i style="background:var(--brand)"></i>Classes</span><span><i style="background:light-dark(#d79aa5,#8a4652)"></i>Reading period</span><span><i style="background:light-dark(#2b2023,#f2e9ea)"></i>Exams</span><span><i style="background:repeating-linear-gradient(135deg,var(--line) 0 3px,transparent 3px 6px)"></i>Break</span></div>
-   <ul class="next" id="next"></ul>
-  </div>
- </div>
+<header class="appbar" id="appbar">
+ <a class="ab-btn" id="back" href="#home" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Back</a>
+ <div class="ab-title" id="abTitle">Barry Law Handbook</div>
+ <a class="ab-btn" id="abSearch" href="#search" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></a>
 </header>
 
-<section class="band">
- <div class="wrap intro">
-  <div>
-   <h2>Quick answers</h2>
-   <div class="faq" id="faq"></div>
+<main id="views">
+
+<section class="view" id="v-home">
+ <div class="band hero">
+  <div class="wrap">
+   <div class="top">
+    <div>
+     <h1>Barry Law Interactive Student Handbook</h1>
+     <p class="lede">Every rule from the 2026–2027 Handbook, with a plain-English version beside the official wording. Tap a topic, or search for what you need.</p>
+    </div>
+    <div class="searchbox">
+     <a class="fakesearch" href="#search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Search the handbook</a>
+     <p class="hint">Popular: <button type="button" data-q="absences">absences</button> <button type="button" data-q="deferral">exam deferral</button> <button type="button" data-q="refund">refunds</button> <button type="button" data-q="probation">probation</button> <button type="button" data-q="pro bono">pro bono</button> <button type="button" data-q="AI">AI</button></p>
+    </div>
+   </div>
+   <div class="tl" aria-label="2026–2027 academic year timeline">
+    <div class="tlhead"><div class="now" id="now">2026–2027 academic year</div><a href="#t-calendar" style="color:var(--brand);font-weight:700;font-size:15px">Full calendar</a></div>
+    <div class="track" id="track"></div>
+    <div class="legend"><span><i style="background:var(--brand)"></i>Classes</span><span><i style="background:light-dark(#d79aa5,#8a4652)"></i>Reading period</span><span><i style="background:light-dark(#2b2023,#f2e9ea)"></i>Exams</span><span><i style="background:repeating-linear-gradient(135deg,var(--line) 0 3px,transparent 3px 6px)"></i>Break</span></div>
+    <ul class="next" id="next"></ul>
+   </div>
   </div>
-  <div>
-   <h2>Numbers to know</h2>
-   <div class="nums">
-    <div><b>2.00</b><span>Cumulative GPA for good standing</span></div>
-    <div><b>2.50</b><span>Below this you’re placed on academic support</span></div>
-    <div><b>2 / 4 / 6</b><span>Absences allowed per course meeting 1, 2 or 3 times a week</span></div>
-    <div><b>30 min</b><span>Arrive this early for every exam</span></div>
-    <div><b>48 hrs</b><span>Examplify installed and exams downloaded</span></div>
-    <div><b>90</b><span>Credits to graduate (60 at Barry Law)</span></div>
-    <div><b>50 hrs</b><span>Community service, 25 of them pro bono</span></div>
-    <div><b>6 hrs</b><span>Professional Enhancement, incl. 1 cultural-competency hour</span></div>
-    <div><b>$250</b><span>Monthly late fee on unpaid tuition</span></div>
-    <div><b>7 days</b><span>Business days to petition after a dismissal notice</span></div>
+ </div>
+ <div class="band">
+  <div class="wrap">
+   <div class="sec-h"><h2>Browse by topic</h2><a href="#browse">See all</a></div>
+   <div class="tiles" id="homeTiles"></div>
+  </div>
+ </div>
+ <div class="band" style="padding-top:0">
+  <div class="wrap intro">
+   <div><h2>Quick answers</h2><div class="faq" id="faq"></div></div>
+   <div><h2>Numbers to know</h2>
+    <div class="nums">
+     <div><b>2.00</b><span>Cumulative GPA for good standing</span></div>
+     <div><b>2.50</b><span>Below this you’re placed on academic support</span></div>
+     <div><b>2 / 4 / 6</b><span>Absences allowed per course meeting 1, 2 or 3 times a week</span></div>
+     <div><b>30 min</b><span>Arrive this early for every exam</span></div>
+     <div><b>48 hrs</b><span>Examplify installed and exams downloaded</span></div>
+     <div><b>90</b><span>Credits to graduate (60 at Barry Law)</span></div>
+     <div><b>50 hrs</b><span>Community service, 25 of them pro bono</span></div>
+     <div><b>6 hrs</b><span>Professional Enhancement, incl. 1 cultural-competency hour</span></div>
+     <div><b>$250</b><span>Monthly late fee on unpaid tuition</span></div>
+     <div><b>7 days</b><span>Business days to petition after a dismissal notice</span></div>
+    </div>
    </div>
   </div>
  </div>
 </section>
 
-<section class="band" style="padding-top:0">
- <div class="wrap main">
-  <nav class="toc" aria-label="Contents"><ol id="toc"></ol></nav>
-  <div>
-   <details class="mtoc"><summary>Jump to a section</summary><div id="mtoc"></div></details>
-   <div class="tools"><button type="button" id="openAll">Open all</button><button type="button" id="closeAll">Close all</button><span id="count"></span></div>
-   <div id="topics"></div>
-   <div class="empty" id="empty" hidden>Nothing matches that search. Try a shorter word, like “exam” or “GPA”.</div>
+<section class="view" id="v-browse" hidden>
+ <div class="band"><div class="wrap"><h1 class="tt">Browse the handbook</h1><p class="tsum">15 sections. Tap one to see its topics.</p><div class="tiles" id="browseList"></div></div></div>
+</section>
+
+<section class="view" id="v-section" hidden></section>
+
+<div id="topics"></div>
+
+<section class="view" id="v-search" hidden>
+ <div class="band" style="padding-top:0">
+  <div class="wrap narrow">
+   <div class="sbar">
+    <label for="q" style="font-weight:700;display:block;margin-bottom:6px">Search every rule and the official wording</label>
+    <div class="sb"><input id="q" type="search" placeholder="Try “absences”, “exam deferral”, “pro bono”" autocomplete="off" enterkeyhint="search"><button id="clear" type="button">Clear</button></div>
+   </div>
+   <div id="srStart"><p class="note">Popular searches</p><div class="chips"><button type="button" data-q="absences">absences</button><button type="button" data-q="deferral">exam deferral</button><button type="button" data-q="refund">refunds</button><button type="button" data-q="probation">probation</button><button type="button" data-q="pro bono">pro bono</button><button type="button" data-q="AI">AI</button><button type="button" data-q="Examplify">Examplify</button><button type="button" data-q="scholarship">scholarship</button><button type="button" data-q="leave of absence">leave of absence</button><button type="button" data-q="parking">parking</button></div></div>
+   <span id="count" class="note"></span>
+   <div class="rows" id="results"></div>
+   <div class="empty" id="srEmpty" hidden>Nothing matches that search. Try a shorter word, like “exam” or “GPA”.</div>
   </div>
  </div>
 </section>
 
-<footer class="band">
- <div class="wrap">
-  <p><b>This page is a study aid, not the Handbook.</b> It summarizes the Barry University Dwayne O. Andreas School of Law Student Handbook 2026–2027 (last revised August 10, 2026). If anything here differs from the official Handbook, the Handbook controls. Policies can change during the year; changes are announced to your Barry Law email.</p>
-  <p>Questions about what a rule means go to the Senior Associate Dean for Academic Affairs, whose written interpretation is authoritative (Part Two, Section I, Rule 4).</p>
- </div>
-</footer>
+<section class="view" id="v-more" hidden>
+ <div class="band"><div class="wrap">
+  <h1 class="tt">More</h1>
+  <div class="moregrid">
+   <div class="card"><h2>Help right now</h2>
+    <div class="scroll"><table><tbody>
+     <tr><th>Emergency</th><td><b>911</b></td></tr>
+     <tr><th>Campus security, 24 hours</th><td class="n">321-206-5744<br>407-733-9618</td></tr>
+     <tr><th>Crisis line</th><td>Call or text <b>988</b></td></tr>
+     <tr><th>Free counseling (Uwill)</th><td>24/7, sign up with your Barry Law email</td></tr>
+     <tr><th>IT Helpdesk</th><td class="n">321-206-5799</td></tr>
+    </tbody></table></div>
+    <div class="chips"><a href="#t-safety">Safety & emergencies</a><a href="#t-wellbeing">Counseling</a><a href="#t-disability">Accommodations</a></div>
+   </div>
+   <div class="card"><h2>Who to ask</h2>
+    <p>Academic rules, petitions and exams: the <b>Senior Associate Dean for Academic Affairs</b>, through the Registrar.</p>
+    <p>Complaints, conduct, accommodations and transfers: the <b>Associate Dean for Student Affairs</b>.</p>
+    <div class="chips"><a href="#t-directory">Offices and locations</a><a href="#t-petition">Asking for an exception</a><a href="#t-complaints">Complaints</a></div>
+   </div>
+   <div class="card"><h2>Put it on your phone</h2>
+    <p><b>iPhone:</b> open this page in Safari, tap Share, then “Add to Home Screen”.</p>
+    <p><b>Android:</b> in Chrome, tap the menu, then “Install app” or “Add to Home screen”.</p>
+    <p><b>Laptop:</b> in Chrome or Edge, click the install icon in the address bar.</p>
+    <p class="note">Once installed and opened once, it works without internet.</p>
+   </div>
+   <div class="card"><h2>About this guide</h2>
+    <p><b>This is a study aid, not the Handbook.</b> It summarizes the Barry University Dwayne O. Andreas School of Law Student Handbook 2026–2027 (last revised August 10, 2026). If anything here differs from the official Handbook, the Handbook controls. Policies can change during the year; changes are announced to your Barry Law email.</p>
+    <p class="note">Questions about what a rule means go to the Senior Associate Dean for Academic Affairs, whose written interpretation is authoritative (Part Two, Section I, Rule 4).</p>
+   </div>
+  </div>
+ </div></div>
+</section>
+
+</main>
+
+<nav class="tabbar" aria-label="Main menu">
+ <a href="#home" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7M6 9.5V20h4.5v-6h3v6H18V9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Home</span></a>
+ <a href="#browse" data-tab="browse"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Browse</span></a>
+ <a href="#search" data-tab="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Search</span></a>
+ <a href="#t-calendar" data-tab="dates"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Dates</span></a>
+ <a href="#more" data-tab="more"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="18.5" cy="12" r="1.8" fill="currentColor"/></svg><span>More</span></a>
+</nav>
 
 <script>
 {
@@ -913,17 +1034,15 @@ const FAQ=[
 ];
 document.getElementById('faq').innerHTML=FAQ.map(f=>`<a href="#t-${f[2]}"><b>${f[0]}</b><span>${f[1]}</span></a>`).join('');
 
-/* ---------- RENDER TOPICS ---------- */
-const host=document.getElementById('topics');
-host.innerHTML=G.map(g=>{
- const ts=T.filter(t=>t.g===g[0]);
- return `<section class="group" id="g-${g[0]}" data-g="${g[0]}"><h2>${g[1]}<small>${ts.length} topic${ts.length>1?'s':''}</small></h2><p class="gintro">${g[2]}</p>${ts.map(t=>`<details class="topic" id="t-${t.id}"><summary><h3>${t.t}</h3><p>${t.sum}</p></summary><div class="body"><div class="plain"><h4>The short version</h4>${t.plain}</div><details class="official"><summary><h4 style="display:inline">From the handbook</h4></summary>${t.off}</details></div></details>`).join('')}</section>`;
-}).join('');
-const tocH=G.map(g=>`<li data-g="${g[0]}"><a href="#g-${g[0]}">${g[1]}<span class="ct"></span></a></li>`).join('');
-document.getElementById('toc').innerHTML=tocH;
-document.getElementById('mtoc').innerHTML=G.map(g=>`<a href="#g-${g[0]}">${g[1]}</a>`).join('');
-
-/* official panels open by default on wide screens */
+/* ---------- RENDER APP VIEWS ---------- */
+const $=id=>document.getElementById(id);
+const GN=Object.fromEntries(G.map(g=>[g[0],g]));
+const CHEV='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+$('topics').innerHTML=T.map((t,i)=>{const p=T[i-1],n=T[i+1];return `<article class="view topicv" id="t-${t.id}" data-g="${t.g}" hidden><div class="band"><div class="wrap narrow"><a class="crumb" href="#s-${t.g}">${GN[t.g][1]}</a><h1 class="tt">${t.t}</h1><p class="tsum">${t.sum}</p><div class="body"><div class="plain"><h4>The short version</h4>${t.plain}</div><details class="official"><summary><h4>From the handbook</h4><span>Official wording</span></summary>${t.off}</details></div><div class="pn">${p?`<a class="pnb" href="#t-${p.id}"><small>‹ Previous</small>${p.t}</a>`:''}${n?`<a class="pnb nx" href="#t-${n.id}"><small>Next ›</small>${n.t}</a>`:''}</div></div></div></article>`}).join('');
+const tile=g=>{const n=T.filter(t=>t.g===g[0]).length;return `<a class="tile" href="#s-${g[0]}"><b>${g[1]}</b><span>${g[2]}</span><em>${n} topic${n>1?'s':''} ›</em></a>`};
+$('homeTiles').innerHTML=G.map(tile).join('');
+$('browseList').innerHTML=G.map(tile).join('');
+const renderSection=k=>{const g=GN[k],ts=T.filter(t=>t.g===k);$('v-section').innerHTML=`<div class="band"><div class="wrap narrow"><a class="crumb" href="#browse">All sections</a><h1 class="tt">${g[1]}</h1><p class="tsum">${g[2]}</p><div class="rows">${ts.map(t=>`<a class="row" href="#t-${t.id}"><span><b>${t.t}</b><span>${t.sum}</span></span>${CHEV}</a>`).join('')}</div></div></div>`};
 const wide=matchMedia('(min-width:1001px)');
 const setOff=()=>document.querySelectorAll('details.official').forEach(d=>d.open=wide.matches);
 setOff();
@@ -1030,37 +1149,61 @@ const EXP=[["Adv. Civil Government Externship Field","2–4"],["Adv. Civil Pover
 document.getElementById('expRows').innerHTML=EXP.map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td></tr>`).join('');
 
 /* ---------- SEARCH ---------- */
-const topics=[...document.querySelectorAll('details.topic')];
-const groups=[...document.querySelectorAll('section.group')];
-topics.forEach(d=>{d._txt=d.textContent.toLowerCase()});
-const qEl=document.getElementById('q'),count=document.getElementById('count'),empty=document.getElementById('empty');
+const txtOf=a=>{const w=document.createTreeWalker(a,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('.pn,.crumb')?2:1});const out=[];let n;while(n=w.nextNode())out.push(n.nodeValue);return out.join(' ').replace(/\s+/g,' ').replace(/ ([,.;:)])/g,'$1')};
+const IDX=[...document.querySelectorAll('article.topicv')].map(a=>{const txt=txtOf(a);return {id:a.id.slice(2),txt,low:txt.toLowerCase()}});
+const TBY=Object.fromEntries(T.map(t=>[t.id,t]));
+const qEl=$('q'),res=$('results'),count=$('count');
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const unmark=()=>document.querySelectorAll('mark').forEach(m=>m.replaceWith(document.createTextNode(m.textContent)));
 const markIn=(el,term)=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const hits=[];let n;while(n=w.nextNode()){if(n.nodeValue.toLowerCase().includes(term))hits.push(n)}hits.forEach(n=>{const s=n.nodeValue,low=s.toLowerCase(),f=document.createDocumentFragment();let i=0,j;while((j=low.indexOf(term,i))>-1){f.append(s.slice(i,j));const m=document.createElement('mark');m.textContent=s.slice(j,j+term.length);f.append(m);i=j+term.length}f.append(s.slice(i));n.replaceWith(f)})};
-const run=()=>{
- const v=qEl.value.trim().toLowerCase();unmark();
- let shown=0;
- topics.forEach(d=>{const words=v.split(/\s+/).filter(Boolean);const hit=!v||words.every(w=>d._txt.includes(w));d.hidden=!hit;if(hit)shown++;if(v&&hit){d.open=true;d.querySelector('details.official').open=true;words.forEach(w=>{if(w.length>1)markIn(d,w)})}});
- groups.forEach(g=>{const n=g.querySelectorAll('details.topic:not([hidden])').length;g.hidden=n===0;const li=document.querySelector(`.toc li[data-g="${g.dataset.g}"]`);li.hidden=n===0;li.querySelector('.ct').textContent=v?n:''});
- empty.hidden=shown>0;
- count.textContent=v?`${shown} topic${shown===1?'':'s'} match “${qEl.value.trim()}”`:'';
- if(!v){topics.forEach(d=>d.open=false);setOff()}
+const words=()=>qEl.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+const runSearch=()=>{
+ const ws=words();
+ if(!ws.length){res.innerHTML='';count.textContent='';$('srEmpty').hidden=true;$('srStart').hidden=false;return}
+ $('srStart').hidden=true;
+ const hits=IDX.filter(x=>ws.every(w=>x.low.includes(w)));
+ res.innerHTML=hits.map(x=>{const t=TBY[x.id],i=x.low.indexOf(ws[0]),a=Math.max(0,i-60);let sn=esc((a>0?'…':'')+x.txt.slice(a,i+130)+'…');ws.forEach(w=>{if(w.length>1)sn=sn.split(new RegExp('('+w.replace(/[.*+?^$()|[\]\\{}]/g,'\\$&')+')','i')).map((part,k)=>k%2?`<mark>${part}</mark>`:part).join('')});return `<a class="row" href="#t-${x.id}"><span><small>${GN[t.g][1]}</small><b>${t.t}</b><span>${sn}</span></span>${CHEV}</a>`}).join('');
+ count.textContent=`${hits.length} topic${hits.length===1?'':'s'} match “${qEl.value.trim()}”`;
+ $('srEmpty').hidden=hits.length>0;
 };
-let tmr;qEl.addEventListener('input',()=>{clearTimeout(tmr);tmr=setTimeout(run,160)});
-document.getElementById('clear').addEventListener('click',()=>{qEl.value='';run();qEl.focus()});
-document.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',()=>{qEl.value=b.dataset.q;run();document.getElementById('topics').scrollIntoView()}));
-document.getElementById('openAll').addEventListener('click',()=>topics.forEach(d=>{if(!d.hidden)d.open=true}));
-document.getElementById('closeAll').addEventListener('click',()=>topics.forEach(d=>d.open=false));
+let tmr;qEl.addEventListener('input',()=>{clearTimeout(tmr);tmr=setTimeout(runSearch,150)});
+qEl.addEventListener('keydown',e=>{if(e.key==='Enter')qEl.blur()});
+$('clear').addEventListener('click',()=>{qEl.value='';runSearch();qEl.focus()});
+document.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',()=>{qEl.value=b.dataset.q;runSearch();if(location.hash!=='#search')location.hash='search'}));
 
-/* hash routing: open a linked topic */
-const go=()=>{const h=location.hash.slice(1);if(!/^[a-z0-9-]+$/i.test(h))return;const el=document.getElementById(h);if(el&&el.matches('details.topic')){if(el.hidden){qEl.value='';run()}el.open=true;setTimeout(()=>el.scrollIntoView({block:'start'}),30)}};
-addEventListener('hashchange',go);go();
-
-/* highlight current group in contents */
-const links=[...document.querySelectorAll('.toc a')];
-const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-20% 0px -70% 0px'});
-groups.forEach(g=>io.observe(g));
+/* ---------- ROUTER: one screen at a time ---------- */
+const views=[...document.querySelectorAll('.view')];
+const tabs=[...document.querySelectorAll('.tabbar a')];
+const back=$('back');
+const pos={};let here='home',prev='',goingBack=false;
+back.addEventListener('click',()=>{goingBack=true});
+const show=(el,title,tab,parent)=>{views.forEach(v=>v.hidden=v!==el);$('abTitle').textContent=title;tabs.forEach(a=>{const on=a.dataset.tab===tab;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});back.hidden=!parent;back.href='#'+(parent||'home');document.title=(title==='Barry Law Handbook'?'':title+' · ')+'Barry Law Interactive Student Handbook'};
+const route=()=>{
+ pos[here]=scrollY;unmark();
+ let h=decodeURIComponent(location.hash.slice(1))||'home';
+ if(!/^[a-z0-9-]+$/i.test(h))h='home';
+ if(h.startsWith('g-'))h='s-'+h.slice(2);
+ const el=document.getElementById(h);
+ if(h.startsWith('t-')&&el&&el.matches('article')){
+  const k=el.dataset.g,fromSearch=here==='search';
+  if(h==='t-calendar'&&!fromSearch)show(el,'Calendar','dates','');
+  else show(el,GN[k][1],fromSearch?'search':'browse',fromSearch?'search':'s-'+k);
+  if(fromSearch)words().forEach(w=>{if(w.length>1)markIn(el,w)});
+ }else if(h.startsWith('s-')&&GN[h.slice(2)]){renderSection(h.slice(2));show($('v-section'),GN[h.slice(2)][1],'browse','browse')}
+ else if(h==='browse')show($('v-browse'),'Browse','browse','');
+ else if(h==='search'){show($('v-search'),'Search','search','');if(!qEl.value)setTimeout(()=>qEl.focus({preventScroll:true}),60)}
+ else if(h==='more')show($('v-more'),'More','more','');
+ else{h='home';show($('v-home'),'Barry Law Handbook','home','')}
+ prev=here;here=h;
+ const y=goingBack&&pos[h]?pos[h]:0;goingBack=false;
+ requestAnimationFrame(()=>scrollTo(0,y));
+};
+addEventListener('hashchange',route);
+addEventListener('popstate',()=>{goingBack=true});
+route();
 }
 </script>
+
 
 <div class="installbar" id="installbar" hidden>
  <div><b id="ibTitle">Install the handbook as an app</b><span id="ibText">One tap from your home screen, and it works without internet.</span></div>
