@@ -1646,6 +1646,13 @@ const paintMe=list=>{const grid=document.querySelector('#v-me .moregrid');if(!gr
 // ---- Push notifications (OneSignal). Off until "pushAppId" is filled in announcements.json. ----
 const push={state:'off',os:null,started:false,
  base(){return location.pathname.replace(/[^/]*$/,'')},
+ // Both apps can share one OneSignal app on one web address: set "pushWorkerFolder" in
+ // announcements.json to the folder of ONE copy of OneSignalSDKWorker.js (for example
+ // "/Barry-Law-Interactive-Handbook/push/onesignal/") so the browser keeps one subscription.
+ folder(){const f=data&&String(data.pushWorkerFolder||'').trim();return /^\/[^?#]*\/$/.test(f)?f:this.base()+'push/onesignal/'},
+ // Subscribers are tagged student=1 and/or faculty=1, so a send can go to one group.
+ tags(){try{return this.os.User.getTags()||{}}catch(e){return {}}},
+ mine(){const t=this.tags();return typeof this.os.User.getTags!=='function'||String(t[AUDIENCE])==='1'},
  standalone(){return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true},
  ios(){const ua=navigator.userAgent;return /iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)},
  setup(){const id=data&&String(data.pushAppId||'').trim();if(!id||this.started||!/^[0-9a-f-]{36}$/i.test(id))return this.paint();
@@ -1654,7 +1661,8 @@ const push={state:'off',os:null,started:false,
   this.started=true;this.state='loading';this.paint();
   window.OneSignalDeferred=window.OneSignalDeferred||[];
   OneSignalDeferred.push(async OneSignal=>{try{
-   await OneSignal.init({appId:id,serviceWorkerPath:this.base().slice(1)+'push/onesignal/OneSignalSDKWorker.js',serviceWorkerParam:{scope:this.base()+'push/onesignal/'},notifyButton:{enable:false},autoResubscribe:true});
+   const dir=this.folder();
+   await OneSignal.init({appId:id,serviceWorkerPath:dir.slice(1)+'OneSignalSDKWorker.js',serviceWorkerParam:{scope:dir},notifyButton:{enable:false},autoResubscribe:true});
    this.os=OneSignal;
    OneSignal.User.PushSubscription.addEventListener('change',()=>this.sync());
    OneSignal.Notifications.addEventListener('permissionChange',()=>this.sync());
@@ -1663,12 +1671,13 @@ const push={state:'off',os:null,started:false,
  sync(){const O=this.os;if(!O)return;
   if(!O.Notifications.isPushSupported())this.state='unsupported';
   else if(typeof Notification!=='undefined'&&Notification.permission==='denied')this.state='blocked';
-  else this.state=O.User.PushSubscription.optedIn?'on':'ready';
-  if(this.state==='on'){try{O.User.addTag('audience',AUDIENCE)}catch(e){}}
+  else this.state=O.User.PushSubscription.optedIn&&this.mine()?'on':'ready';
   this.paint()},
  async toggle(){const O=this.os;if(!O)return;try{
-  if(this.state==='on')await O.User.PushSubscription.optOut();
-  else{if(!O.Notifications.permission)await O.Notifications.requestPermission();await O.User.PushSubscription.optIn()}}catch(e){}
+  if(this.state==='on'){try{O.User.removeTag(AUDIENCE)}catch(e){}
+   const t=this.tags();if(!['student','faculty'].some(k=>k!==AUDIENCE&&String(t[k])==='1'))await O.User.PushSubscription.optOut()}
+  else{if(!O.Notifications.permission)await O.Notifications.requestPermission();await O.User.PushSubscription.optIn();
+   O.User.addTag(AUDIENCE,'1')}}catch(e){}
   this.sync()},
  paint(){renderBox();const row=$('pushrow');if(!row)return;
   const has=data&&String(data.pushAppId||'').trim();

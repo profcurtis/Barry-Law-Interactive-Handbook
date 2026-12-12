@@ -1,7 +1,7 @@
 {
   "pushAppId": "",
-  "announcements": [
-  ],
+  "pushWorkerFolder": "/Barry-Law-Interactive-Handbook/push/onesignal/",
+  "announcements": [],
   "example_copy_this": {
     "title": "Building closed Monday",
     "message": "The law school is closed Monday, January 18 for Martin Luther King Jr. Day.",

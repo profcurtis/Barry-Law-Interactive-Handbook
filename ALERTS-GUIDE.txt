@@ -1,5 +1,5 @@
-Alerts for the Barry Law Handbook apps
-======================================
+Alerts for the Barry Law Handbook apps (student and faculty)
+============================================================
 
 There are two kinds of alerts. Both are controlled by one small file,
 announcements.json, which sits next to index.html.
@@ -14,8 +14,11 @@ announcements.json, which sits next to index.html.
 PART 1. POSTING AN ANNOUNCEMENT
 -------------------------------
 
-On GitHub (student app):
-  1. Go to https://github.com/profcurtis/Barry-Law-Interactive-Handbook
+Each app has its own announcements.json, in its own GitHub repository:
+  Student app: https://github.com/profcurtis/Barry-Law-Interactive-Handbook
+  Faculty app: the faculty handbook's repository.
+
+  1. Open the app's repository on GitHub.
   2. Click announcements.json, then the pencil icon (Edit this file).
   3. Add your announcement between the square brackets after
      "announcements": , like this:
@@ -71,42 +74,58 @@ Note: editing the file doesn't change sw.js or the app itself, so you never
 need to bump VERSION for an announcement.
 
 
-PART 2. TURNING ON PUSH NOTIFICATIONS (ONE-TIME SETUP)
-------------------------------------------------------
+PART 2. PUSH NOTIFICATIONS: ONE ONESIGNAL APP FOR BOTH HANDBOOKS
+----------------------------------------------------------------
 
-Until you do this, the app works exactly as before and shows no
+Both apps live at the same web address (profcurtis.github.io), so they
+share ONE OneSignal app and ONE App ID. When someone taps "Turn on
+notifications", the app tags them "student" or "faculty" (someone who uses
+both apps gets both tags). You then send each notification to the
+Students group, the Faculty group, or everyone.
+
+Until the App ID is filled in, the apps work exactly as before and show no
 notification button.
 
+One-time setup (about 15 minutes):
   1. Go to https://onesignal.com and click "Get started free". Sign up with
      your work email. (Web push is free; the 2026 limits on the free plan
-     apply to mobile apps, not websites.)
-  2. Create a new App. Name it "Barry Law Student Handbook".
-     Choose the platform "Web".
+     apply to phone apps, not websites.)
+  2. Create a new App. Name it "Barry Law Handbooks". Choose "Web".
   3. On the Web setup page:
        Integration:  choose "Custom Code".
-       Site Name:    Barry Law Student Handbook
+       Site Name:    Barry Law Handbook
        Site URL:     https://profcurtis.github.io
-                     (only the start of the address, no folder, no slash
+                     (only the start of the address: no folder, no slash
                      at the end)
        Default icon: https://profcurtis.github.io/Barry-Law-Interactive-Handbook/icons/icon-192.png
-     Leave the other settings as they are and click Save.
-     OneSignal then shows some code to paste. Skip that; it's already in
-     the app. Ignore any instruction to upload OneSignalSDKWorker.js; it is
-     already at push/onesignal/OneSignalSDKWorker.js.
-  4. Copy the App ID. It looks like 1a2b3c4d-1234-5678-9abc-1234567890ab
-     (Settings > Keys & IDs).
-  5. Edit announcements.json on GitHub and paste it between the quotes:
+     Leave the other settings as they are and click Save. Skip the code
+     OneSignal shows you, and any instruction to upload
+     OneSignalSDKWorker.js: both are already in the apps.
+  4. Copy the App ID (Settings > Keys & IDs). It looks like
+     1a2b3c4d-1234-5678-9abc-1234567890ab
+  5. Paste it into BOTH apps' announcements.json, between the quotes:
        "pushAppId": "1a2b3c4d-1234-5678-9abc-1234567890ab",
-     Commit.
-  6. Test: open the app, tap Me, and under Announcements tap
-     "Turn on notifications", then allow. In OneSignal, click
-     Messages > New Push, write a test message and send it.
+     Commit each file. Leave the "pushWorkerFolder" line as it is.
+  6. Make the two groups. In OneSignal go to Audience > Segments > New
+     Segment:
+       Name "Students". Add filter "User Tag": key  student  is  1. Save.
+       Name "Faculty".  Add filter "User Tag": key  faculty  is  1. Save.
+     (The groups fill up as people turn notifications on.)
+  7. Test: open either app, tap Me, and under Announcements tap
+     "Turn on notifications", then allow. Then send yourself a test
+     (below).
 
-Sending a notification later:
-  OneSignal > Messages > New Push. Write a title and message, set the
-  Launch URL to https://profcurtis.github.io/Barry-Law-Interactive-Handbook/
-  and send to "Total Subscriptions". Tip: also add the same text to
-  announcements.json, so people who didn't turn on notifications see it too.
+Sending a notification:
+  1. OneSignal > Messages > New Push.
+  2. Audience: choose "Send to particular segment(s)" and pick Students,
+     Faculty, or both. ("Total Subscriptions" goes to everyone.)
+  3. Write a title and message.
+  4. Launch URL (where a tap takes them):
+       Students: https://profcurtis.github.io/Barry-Law-Interactive-Handbook/
+       Faculty:  the faculty app's address
+  5. Send.
+  Tip: add the same text to that app's announcements.json too, so people
+  who didn't turn on notifications see it the next time they open the app.
 
 Who can get push notifications:
   - Android (Chrome), Windows and Mac (Chrome, Edge, Firefox, Safari):
@@ -114,8 +133,16 @@ Who can get push notifications:
   - iPhone and iPad: only after the app is added to the Home Screen from
     Safari (iOS 16.4 or later) and opened from there. The app explains this
     when someone taps Me on an iPhone in Safari.
-  - Nothing is ever turned on without the person tapping the button and
-    allowing it.
+  - Nothing is turned on without the person tapping the button and
+    allowing it. Turning it off in one app keeps the other app's
+    notifications if they use both.
 
-Keep push/onesignal/OneSignalSDKWorker.js where it is. Moving or deleting
-it stops notifications for everyone who turned them on.
+Things to keep as they are:
+  - The student repository's push/onesignal/OneSignalSDKWorker.js. Both
+    apps use that one file (that's what "pushWorkerFolder" points to).
+    Moving or deleting it, or renaming the student repository, stops
+    notifications for everyone.
+  - If the faculty app is ever moved to a different website (for example
+    the law school's), it needs its own OneSignal app with that site's
+    address: in its announcements.json, put the new App ID and change
+    "pushWorkerFolder" to "" so it uses its own copy of the worker file.
