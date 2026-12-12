@@ -1,0 +1,14 @@
+{
+  "pushAppId": "",
+  "announcements": [
+  ],
+  "example_copy_this": {
+    "title": "Building closed Monday",
+    "message": "The law school is closed Monday, January 18 for Martin Luther King Jr. Day.",
+    "level": "info",
+    "start": "2027-01-14",
+    "end": "2027-01-18",
+    "link": "",
+    "linkText": ""
+  }
+}

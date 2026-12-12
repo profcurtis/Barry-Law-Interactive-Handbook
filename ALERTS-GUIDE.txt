@@ -1,0 +1,121 @@
+Alerts for the Barry Law Handbook apps
+======================================
+
+There are two kinds of alerts. Both are controlled by one small file,
+announcements.json, which sits next to index.html.
+
+  1. Announcement banners: appear at the top of the app the next time
+     someone opens it (or comes back to it after 5 minutes). Free, no account.
+  2. Push notifications (optional): pop up on the phone or computer even
+     when the app is closed, for people who tapped "Turn on notifications".
+     Uses a free OneSignal account.
+
+
+PART 1. POSTING AN ANNOUNCEMENT
+-------------------------------
+
+On GitHub (student app):
+  1. Go to https://github.com/profcurtis/Barry-Law-Interactive-Handbook
+  2. Click announcements.json, then the pencil icon (Edit this file).
+  3. Add your announcement between the square brackets after
+     "announcements": , like this:
+
+  "announcements": [
+    {
+      "title": "Building closed Monday",
+      "message": "The law school is closed Monday, January 18 for MLK Day.",
+      "level": "info",
+      "start": "2027-01-14",
+      "end": "2027-01-18"
+    }
+  ],
+
+  4. Click "Commit changes". The app shows it within a few minutes.
+
+For two or more announcements, put a comma between them:
+    { ...first one... },
+    { ...second one... }
+
+What each line means (only "title" is required):
+  title     The bold headline.
+  message   The text under it. Plain text only.
+  level     "info" (school colour) or "urgent" (gold, listed first).
+  start     First day it shows, as YYYY-MM-DD. Leave out to show now.
+            You can add a time: "2027-01-14 17:00".
+  end       Last day it shows (it shows all that day). Leave out to keep it
+            up until you remove it.
+  link      Optional web address, email (mailto:...) or a topic in the app,
+            for example "#t-safety". Copy a topic's address from the app.
+  linkText  The words for the link (default "Learn more").
+  audience  Optional. "student", "faculty" or "all" (the default). Only
+            matters if both apps ever read the same file.
+  dismissible  Optional. Put false (no quotes) to stop people closing it.
+
+Each person can close a banner with the X. Closed and current announcements
+stay listed under Me > Announcements until their end date.
+
+Rules that keep the file working (if you break one, the app just keeps
+showing the last good copy, so nothing crashes):
+  - Use straight double quotes "like this", not curly quotes.
+  - Put a comma after every line inside { } except the last one.
+  - Put a comma between announcements, but not after the last one.
+  - To check before committing, paste the file into https://jsonlint.com
+
+To remove an announcement early, delete its { ... } block (and the comma
+before it) and commit.
+
+The "example_copy_this" block at the bottom of the file is ignored by the
+app. Leave it there as a template.
+
+Note: editing the file doesn't change sw.js or the app itself, so you never
+need to bump VERSION for an announcement.
+
+
+PART 2. TURNING ON PUSH NOTIFICATIONS (ONE-TIME SETUP)
+------------------------------------------------------
+
+Until you do this, the app works exactly as before and shows no
+notification button.
+
+  1. Go to https://onesignal.com and click "Get started free". Sign up with
+     your work email. (Web push is free; the 2026 limits on the free plan
+     apply to mobile apps, not websites.)
+  2. Create a new App. Name it "Barry Law Student Handbook".
+     Choose the platform "Web".
+  3. On the Web setup page:
+       Integration:  choose "Custom Code".
+       Site Name:    Barry Law Student Handbook
+       Site URL:     https://profcurtis.github.io
+                     (only the start of the address, no folder, no slash
+                     at the end)
+       Default icon: https://profcurtis.github.io/Barry-Law-Interactive-Handbook/icons/icon-192.png
+     Leave the other settings as they are and click Save.
+     OneSignal then shows some code to paste. Skip that; it's already in
+     the app. Ignore any instruction to upload OneSignalSDKWorker.js; it is
+     already at push/onesignal/OneSignalSDKWorker.js.
+  4. Copy the App ID. It looks like 1a2b3c4d-1234-5678-9abc-1234567890ab
+     (Settings > Keys & IDs).
+  5. Edit announcements.json on GitHub and paste it between the quotes:
+       "pushAppId": "1a2b3c4d-1234-5678-9abc-1234567890ab",
+     Commit.
+  6. Test: open the app, tap Me, and under Announcements tap
+     "Turn on notifications", then allow. In OneSignal, click
+     Messages > New Push, write a test message and send it.
+
+Sending a notification later:
+  OneSignal > Messages > New Push. Write a title and message, set the
+  Launch URL to https://profcurtis.github.io/Barry-Law-Interactive-Handbook/
+  and send to "Total Subscriptions". Tip: also add the same text to
+  announcements.json, so people who didn't turn on notifications see it too.
+
+Who can get push notifications:
+  - Android (Chrome), Windows and Mac (Chrome, Edge, Firefox, Safari):
+    in the browser or the installed app.
+  - iPhone and iPad: only after the app is added to the Home Screen from
+    Safari (iOS 16.4 or later) and opened from there. The app explains this
+    when someone taps Me on an iPhone in Safari.
+  - Nothing is ever turned on without the person tapping the button and
+    allowing it.
+
+Keep push/onesignal/OneSignalSDKWorker.js where it is. Moving or deleting
+it stops notifications for everyone who turned them on.

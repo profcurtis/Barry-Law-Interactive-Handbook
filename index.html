@@ -305,6 +305,25 @@ img{max-width:100%}
 #igClose{width:100%;font:700 16px "Public Sans",sans-serif;background:var(--brand);color:#fff;border:0;border-radius:10px;min-height:48px;cursor:pointer}
 .iosbtn{margin-top:6px;align-self:flex-start;font:700 15px "Public Sans",sans-serif;background:var(--gold);color:#1d1416;border:0;border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer}
 .offline-pill{display:inline-block;margin-left:8px;font:700 12.5px "Public Sans",sans-serif;background:var(--gold);color:#1d1416;border-radius:999px;padding:2px 10px;vertical-align:middle}
+/* alerts:start (announcements banner + push opt-in; source handbook/alerts-src) */
+.alerts{padding:12px max(5vw,16px,env(safe-area-inset-right,0px)) 0 max(5vw,16px,env(safe-area-inset-left,0px))}
+.alerts[hidden]{display:none}
+.alerts .wrap{display:grid;gap:10px}
+.alert{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:start;border:1px solid var(--line);border-left:5px solid var(--brand);background:var(--tint);border-radius:0 12px 12px 0;padding:12px 12px 12px 14px}
+.alert.urgent{border-left-color:var(--gold);background:light-dark(#fff6d6,#2e2610)}
+.alert svg{width:22px;height:22px;color:var(--brand);margin-top:2px}
+.alert.urgent svg{color:light-dark(#8a6400,#f1c84b)}
+.alert b{display:block;font-size:16.5px;line-height:1.3}
+.alert p{margin:3px 0 0;font-size:15px;white-space:pre-line}
+.alert .when{display:block;margin-top:4px;font-size:13px;color:var(--soft)}
+.alert a.more{display:inline-block;margin-top:6px;font-weight:700;color:var(--brand)}
+.alert .x{background:none;border:0;color:var(--soft);font:700 22px/1 "Public Sans",sans-serif;min-width:40px;min-height:40px;border-radius:8px;cursor:pointer;margin:-8px -6px 0 0}
+.alert .x:hover{background:var(--tint2);color:var(--ink)}
+.alerts .shownall{justify-self:start;background:none;border:0;color:var(--brand);font:700 14px "Public Sans",sans-serif;padding:4px 0;cursor:pointer;text-decoration:underline}
+.ancard .alert{margin:8px 0}
+.ancard .pushrow{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.ancard .pushst{font-size:14.5px;color:var(--soft);margin:6px 0 0}
+/* alerts:end */
 </style>
 </head>
 <body>
@@ -1579,5 +1598,94 @@ addEventListener('online',net);addEventListener('offline',net);net();
 }
 </script>
 
+<script>
+// alerts:start (announcements banner + push opt-in; source handbook/alerts-src)
+{
+// Settings live in announcements.json next to this page, so nothing here needs editing.
+const FEED='announcements.json', KEYD='hb-alerts-dismissed', KEYC='hb-alerts-cache', AUDIENCE='student';
+const KEYA=KEYD+'-pushask';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ICON={info:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.2v.1" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',
+ urgent:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.5 20h19z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4.5M12 17.3v.1" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>'};
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let data=ls.get(KEYC,null), dismissed=ls.get(KEYD,[]), lastFetch=0;
+const main=$('views');
+const box=document.createElement('div');box.className='alerts';box.id='alerts';box.hidden=true;box.setAttribute('role','region');box.setAttribute('aria-label','Announcements');
+box.innerHTML='<div class="wrap"></div>';main.parentNode.insertBefore(box,main);
+// Dates: "2027-01-10" or "2027-01-10 17:00". A start date begins at 12:00 AM; an end date with no time lasts all day.
+const parse=(s,end)=>{if(!s)return null;const m=String(s).trim().match(/^(\d{4})-(\d{1,2})-(\d{1,2})(?:[ T](\d{1,2}):(\d{2}))?/);if(!m)return null;
+ return m[4]!=null?new Date(+m[1],m[2]-1,+m[3],+m[4],+m[5]):end?new Date(+m[1],m[2]-1,+m[3],23,59,59):new Date(+m[1],m[2]-1,+m[3])};
+const idOf=a=>String(a.id||((a.title||'')+'|'+(a.start||'')+'|'+(a.message||'')).slice(0,200));
+const forMe=a=>{const w=String(a.audience||'all').toLowerCase();return w==='all'||w.split(/[ ,]+/).includes(AUDIENCE)};
+const current=()=>{const now=new Date();return ((data&&Array.isArray(data.announcements))?data.announcements:[]).filter(a=>{if(!a||!(a.title||a.message)||!forMe(a))return false;
+ const s=parse(a.start),e=parse(a.end,true);return (!s||s<=now)&&(!e||now<=e)}).sort((x,y)=>(y.level==='urgent')-(x.level==='urgent')||String(y.start||'').localeCompare(String(x.start||'')))};
+const fmt=s=>{const d=parse(s);return d?d.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}):''};
+const safeLink=u=>{u=String(u||'').trim();return /^(https?:|mailto:|tel:|#)/i.test(u)?u:''};
+const card=(a,x)=>{const lv=a.level==='urgent'?'urgent':'info',lk=safeLink(a.link),ext=lk&&!lk.startsWith('#');
+ return `<div class="alert ${lv}" data-id="${esc(idOf(a))}">${ICON[lv]}<div><b>${esc(a.title||'Announcement')}</b>${a.message?`<p>${esc(a.message)}</p>`:''}${lk?`<a class="more" href="${esc(lk)}"${ext?' target="_blank" rel="noopener"':''}>${esc(a.linkText||'Learn more')}</a>`:''}${a.start?`<span class="when">Posted ${esc(fmt(a.start))}</span>`:''}</div>${x?`<button type="button" class="x" aria-label="Dismiss: ${esc(a.title||'announcement')}">×</button>`:'<span></span>'}</div>`};
+const askCard=()=>`<div class="alert" id="pushAsk">${ICON.info}<div><b>Get alerts on this device</b><p>Turn on notifications to hear about urgent announcements, even when the app is closed.</p><button type="button" class="btn sm" data-push="on" style="margin-top:8px">Turn on notifications</button></div><button type="button" class="x" data-push="no" aria-label="Not now">×</button></div>`;
+const renderBox=()=>{const live=current().filter(a=>!dismissed.includes(idOf(a))),ask=push.state==='ready'&&!ls.get(KEYA,0);
+ box.firstChild.innerHTML=live.map(a=>card(a,a.dismissible!==false)).join('')+(ask?askCard():'');
+ box.hidden=!live.length&&!ask};
+const render=()=>{renderBox();paintMe(current())};
+box.addEventListener('click',e=>{const pb=e.target.closest('[data-push]');if(pb){ls.set(KEYA,1);if(pb.dataset.push==='on')push.toggle();else renderBox();return}
+ const b=e.target.closest('.x');if(!b)return;const id=b.closest('.alert').dataset.id;if(!dismissed.includes(id))dismissed.push(id);
+ dismissed=dismissed.slice(-200);ls.set(KEYD,dismissed);render()});
+const load=async()=>{if(!navigator.onLine)return;lastFetch=Date.now();try{const r=await fetch(FEED+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(j&&typeof j==='object'){data=j;ls.set(KEYC,j);render();push.setup()}}catch(e){}};
+addEventListener('online',load);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-lastFetch>5*60e3)load();else render()});
+
+// ---- Me tab card: every current announcement (dismissed ones too) and the notifications switch ----
+let meCard=null;
+const paintMe=list=>{const grid=document.querySelector('#v-me .moregrid');if(!grid)return;
+ if(!meCard){meCard=document.createElement('div');meCard.className='card ancard';meCard.id='ancard';grid.prepend(meCard);
+  meCard.addEventListener('click',e=>{if(e.target.closest('#pushBtn'))push.toggle()})}
+ meCard.innerHTML=`<h2>Announcements</h2>${list.length?list.map(a=>card(a,false)).join(''):'<p class="note">No announcements right now. New ones appear at the top of the app.</p>'}<div class="pushrow" id="pushrow"></div>`;push.paint()};
+
+// ---- Push notifications (OneSignal). Off until "pushAppId" is filled in announcements.json. ----
+const push={state:'off',os:null,started:false,
+ base(){return location.pathname.replace(/[^/]*$/,'')},
+ standalone(){return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true},
+ ios(){const ua=navigator.userAgent;return /iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)},
+ setup(){const id=data&&String(data.pushAppId||'').trim();if(!id||this.started||!/^[0-9a-f-]{36}$/i.test(id))return this.paint();
+  if(this.ios()&&!this.standalone()){this.state='ios-install';return this.paint()}
+  if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window)){this.state=this.ios()&&!this.standalone()?'ios-install':'unsupported';return this.paint()}
+  this.started=true;this.state='loading';this.paint();
+  window.OneSignalDeferred=window.OneSignalDeferred||[];
+  OneSignalDeferred.push(async OneSignal=>{try{
+   await OneSignal.init({appId:id,serviceWorkerPath:this.base().slice(1)+'push/onesignal/OneSignalSDKWorker.js',serviceWorkerParam:{scope:this.base()+'push/onesignal/'},notifyButton:{enable:false},autoResubscribe:true});
+   this.os=OneSignal;
+   OneSignal.User.PushSubscription.addEventListener('change',()=>this.sync());
+   OneSignal.Notifications.addEventListener('permissionChange',()=>this.sync());
+   this.sync()}catch(e){this.state='error';this.paint()}});
+  const s=document.createElement('script');s.src='https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';s.defer=true;s.onerror=()=>{this.started=false;this.state='error';this.paint()};document.head.append(s)},
+ sync(){const O=this.os;if(!O)return;
+  if(!O.Notifications.isPushSupported())this.state='unsupported';
+  else if(typeof Notification!=='undefined'&&Notification.permission==='denied')this.state='blocked';
+  else this.state=O.User.PushSubscription.optedIn?'on':'ready';
+  if(this.state==='on'){try{O.User.addTag('audience',AUDIENCE)}catch(e){}}
+  this.paint()},
+ async toggle(){const O=this.os;if(!O)return;try{
+  if(this.state==='on')await O.User.PushSubscription.optOut();
+  else{if(!O.Notifications.permission)await O.Notifications.requestPermission();await O.User.PushSubscription.optIn()}}catch(e){}
+  this.sync()},
+ paint(){renderBox();const row=$('pushrow');if(!row)return;
+  const has=data&&String(data.pushAppId||'').trim();
+  if(!has){row.hidden=true;return}row.hidden=false;
+  const ios=this.ios()&&!this.standalone();
+  const T={loading:['Notifications','Checking…',''],
+   ready:['Turn on notifications','Get urgent announcements on this device, even when the app is closed.','btn'],
+   on:['Turn off notifications','Notifications are on for this device.','btn ghost'],
+   blocked:['','Notifications are blocked for this site. To allow them, change the notification setting for this app in your device or browser settings.',''],
+   unsupported:['',ios?'On iPhone and iPad, notifications work only after you add this app to your Home Screen (iOS 16.4 or later) and open it from there.':'This browser can’t show notifications. The announcements above still appear whenever you open the app.',''],
+   'ios-install':['','On iPhone and iPad, notifications work only after you add this app to your Home Screen (iOS 16.4 or later) and open it from there.',''],
+   error:['','Notifications couldn’t start right now. Check your connection and try again later.',''],off:['','','']}[this.state]||['','',''];
+  row.innerHTML=`<h3 style="margin:0;font-size:18px">Notifications</h3>${T[2]?`<button type="button" id="pushBtn" class="${T[2]} sm" style="margin-top:8px">${T[0]}</button>`:''}<p class="pushst">${T[1]}</p>`}};
+
+render();push.setup();load();
+}
+// alerts:end
+</script>
 </body>
 </html>
