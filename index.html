@@ -417,6 +417,22 @@ a.mcard:active,.itile:active,.lrows a:active,.qrows a:active{transform:scale(.98
 .upcard.mine .ud{background:var(--gold);color:#3b2a00}
 .upcard:active{transform:scale(.98)}
 .nowcard .now small{display:none}
+/* who to contact (home) */
+.ccards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:700px){.ccards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ccard{display:flex;flex-direction:column;gap:2px;padding:14px 14px 12px;border-radius:var(--r);background:var(--card);box-shadow:var(--shadow)}
+.ccard b{font-size:16px;line-height:1.25}
+.ccard small{font-size:13px;line-height:1.3;color:var(--soft)}
+.cacts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:10px}
+.cact{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 12px;border-radius:999px;background:var(--tint);color:var(--brand);font-weight:800;font-size:14px;text-decoration:none}
+.cact svg{width:17px;height:17px}
+.cact:active{transform:scale(.96)}
+/* rule-of-the-day banner on Search */
+.rodban{display:flex;flex-direction:column;gap:4px;margin:4px 0 18px;padding:16px 18px;border-radius:var(--r);background:linear-gradient(150deg,var(--field),light-dark(#4e0c17,#22090e));color:#fff;text-decoration:none;box-shadow:var(--shadow)}
+.rodban .k{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.rodban b{font:650 20px/1.25 Newsreader,Georgia,serif}
+.rodban .go{font-weight:800;font-size:14px;color:#f5d3d9}
+.rodban:active{transform:scale(.98)}
 /* sleek:end */
 
 [hidden]{display:none!important}
@@ -496,19 +512,9 @@ img{max-width:100%}
  </div>
  <div class="band">
   <div class="wrap">
-   <h2>Numbers to know</h2>
-   <div class="nums" tabindex="0" aria-label="Numbers to know (scrolls sideways)">
-    <div><b>2.00</b><span>GPA for good standing</span></div>
-    <div><b>5,000</b><span>Words for the Upper-Level Writing Requirement</span></div>
-    <div><b>30 min</b><span>Arrive early for every exam</span></div>
-    <div><b>48 hrs</b><span>Examplify ready before exams</span></div>
-    <div><b>90</b><span>Credits to graduate</span></div>
-    <div><b>50 hrs</b><span>Community service (25 pro bono)</span></div>
-    <div><b>6 hrs</b><span>Professional Enhancement</span></div>
-    <div><b>2.50</b><span>Below this: academic support</span></div>
-    <div><b>$250</b><span>Monthly late fee on tuition</span></div>
-    <div><b>7 days</b><span>Business days to petition after dismissal</span></div>
-   </div>
+   <div class="sec-h"><h2>Who to contact</h2><a href="#t-directory">Directory</a></div>
+   <div class="ccards"><div class="ccard"><b>Campus security</b><small>24 hours</small><div class="cacts"><a class="cact" href="tel:+13212065744" aria-label="Call campus security, 321-206-5744"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>Call</span></a></div></div><div class="ccard"><b>Crisis line</b><small>Call or text 988, any time</small><div class="cacts"><a class="cact" href="tel:988" aria-label="Call 988"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>Call</span></a><a class="cact" href="sms:988" aria-label="Text 988"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Text</span></a></div></div><div class="ccard"><b>Free counseling</b><small>Uwill, 24/7</small><div class="cacts"><a class="cact" href="#t-wellbeing" aria-label="How to sign up for Uwill counseling"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.1"/></svg><span>How</span></a></div></div><div class="ccard"><b>IT help</b><small>Laptops, email, Examplify</small><div class="cacts"><a class="cact" href="tel:+13212065799" aria-label="Call IT help, 321-206-5799"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>Call</span></a><a class="cact" href="mailto:lawhelp@barry.edu" aria-label="Email lawhelp@barry.edu"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg><span>Email</span></a></div></div><div class="ccard"><b>Registrar</b><small>Petitions, deferrals, transcripts</small><div class="cacts"><a class="cact" href="mailto:lawregistrar@barry.edu" aria-label="Email lawregistrar@barry.edu"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg><span>Email</span></a></div></div><div class="ccard"><b>Accessibility Services</b><small>Accommodations</small><div class="cacts"><a class="cact" href="tel:+13058993488" aria-label="Call Accessibility Services, 305-899-3488"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>Call</span></a><a class="cact" href="mailto:accessibility.services@barry.edu" aria-label="Email accessibility.services@barry.edu"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg><span>Email</span></a></div></div></div>
+   <p class="note" style="margin-top:10px">Emergency: <a href="tel:911"><b>911</b></a></p>
   </div>
  </div>
 </section>
@@ -528,7 +534,7 @@ img{max-width:100%}
     <label for="q" style="font-weight:700;display:block;margin-bottom:6px">Search every rule and the official wording</label>
     <div class="sb"><input id="q" type="search" placeholder="Try “absences”, “exam deferral”, “pro bono”" autocomplete="off" enterkeyhint="search"><button id="clear" type="button">Clear</button></div>
    </div>
-   <div id="srStart"><p class="note">Popular searches</p><div class="chips"><button type="button" data-q="absences">absences</button><button type="button" data-q="deferral">exam deferral</button><button type="button" data-q="refund">refunds</button><button type="button" data-q="probation">probation</button><button type="button" data-q="pro bono">pro bono</button><button type="button" data-q="AI">AI</button><button type="button" data-q="Examplify">Examplify</button><button type="button" data-q="scholarship">scholarship</button><button type="button" data-q="leave of absence">leave of absence</button><button type="button" data-q="parking">parking</button></div><h2 class="qh">Common questions</h2><div class="qrows" id="faq"></div></div>
+   <div id="srStart"><a class="rodban" id="rodBan" href="#"></a><p class="note">Popular searches</p><div class="chips"><button type="button" data-q="absences">absences</button><button type="button" data-q="deferral">exam deferral</button><button type="button" data-q="refund">refunds</button><button type="button" data-q="probation">probation</button><button type="button" data-q="pro bono">pro bono</button><button type="button" data-q="AI">AI</button><button type="button" data-q="Examplify">Examplify</button><button type="button" data-q="scholarship">scholarship</button><button type="button" data-q="leave of absence">leave of absence</button><button type="button" data-q="parking">parking</button></div><h2 class="qh">Common questions</h2><div class="qrows" id="faq"></div></div>
    <span id="count" class="note"></span>
    <div class="rows" id="results"></div>
    <div class="empty" id="srEmpty" hidden>Nothing matches that search. Try a shorter word, like “exam” or “GPA”.</div>
@@ -1634,13 +1640,13 @@ const topicLinks=ids=>ids.filter(id=>TBY[id]).map(id=>`<a href="#t-${id}">${TBY[
 const renderUp=()=>{const L=upcoming(false).slice(0,8);$('upBand').hidden=!L.length;
  $('homeUp').innerHTML=L.map(x=>{const n=daysTo(x.s),on=x.s<=today,wd=x.s.toLocaleDateString('en-US',{weekday:'short'}),mo=x.s.toLocaleDateString('en-US',{month:'short'});
   return `<a class="upcard${on?' on':''}${x.mine?' mine':''}" href="#${x.mine?'x-dates':'t-'+(x.topic||'calendar')}"><span class="ud"><small>${on?'Now':wd}</small><b>${on?'●':x.s.getDate()}</b><small>${on?'':mo}</small></span><span class="un">${esc(x.n)}</span><span class="uw">${on?'through '+dFmt(x.e):inDays(n)}</span></a>`}).join('')};
-const renderHome=()=>{renderUp();const p=P(),ex=examNow(),rod=T[Math.floor(today.getTime()/DAY)%T.length];let h='<div class="mine">';
+{const rod=T[Math.floor(today.getTime()/DAY)%T.length],b=$('rodBan');b.href='#t-'+rod.id;b.innerHTML=`<span class="k">Rule of the day</span><b>${rod.t}</b><span class="go">Read it ›</span>`}
+const renderHome=()=>{renderUp();const p=P(),ex=examNow();let h='<div class="mine">';
  if(ex){const n=daysTo(D(ex[3]));const st=ME.exam[ex[0]]||{};const done=EXCHK.filter(([id])=>st[id]).length;h+=`<a class="mcard hot" href="#x-exam"><span class="k">Exam mode</span><h3>${n>0?`${ex[1]} exams start ${inDays(n)}`:`${ex[1]} exams are on`}</h3><span class="meta">${done} of ${EXCHK.length} checklist items done</span><span class="go">Open checklist ›</span></a>`}
- h+=p?`<a class="mcard" href="#x-track"><div class="ringrow">${ring(progress())}<div><span class="k">Graduation progress</span><h3>${p.grad?`Graduating ${esc(label(GRAD,p.grad))}`:'Your requirements'}</h3><span class="go">Update ›</span></div></div></a>`
-  :`<a class="mcard setup" href="#setup"><span class="k">Make it yours</span><h3>Your deadlines and graduation progress</h3><span class="go">Set up in 20 seconds ›</span></a>`;
- h+=`<a class="mcard" href="#t-${rod.id}"><span class="k">Rule of the day</span><h3>${rod.t}</h3><span class="go">Read it ›</span></a>`;
  const pick=ME.saved.length?['Saved',ME.saved.slice(0,4)]:ME.recent.length?['Pick up where you left off',ME.recent.slice(0,3)]:null;
  if(pick)h+=`<div class="mcard flat"><span class="k">${pick[0]}</span><div class="minirows">${topicLinks(pick[1])}</div></div>`;
+ h+=p?`<a class="mcard" href="#x-track"><div class="ringrow">${ring(progress())}<div><span class="k">Graduation progress</span><h3>${p.grad?`Graduating ${esc(label(GRAD,p.grad))}`:'Your requirements'}</h3><span class="go">Update ›</span></div></div></a>`
+  :`<a class="mcard setup" href="#setup"><span class="k">Make it yours</span><h3>Your deadlines and graduation progress</h3><span class="go">Set up in 20 seconds ›</span></a>`;
  $('homeMine').innerHTML=h+'</div>'};
 const renderMe=()=>{const p=P();let h=`<h1 class="tt">Me</h1>`;
  h+=p?`<div class="mine"><div class="mcard"><span class="k">My profile</span><h3>${esc(label(ENTRY,p.entry))} entry · ${p.div==='ft'?'Full-time':'Part-time'}</h3><span>${p.grad?`Graduating ${esc(label(GRAD,p.grad))}`:'Graduation term not set'} · ${expNeed()} experiential credits needed</span><div class="btns"><a class="btn sm ghost" href="#setup">Edit</a><a class="btn sm ghost" href="#x-plan">My course plan</a></div></div>

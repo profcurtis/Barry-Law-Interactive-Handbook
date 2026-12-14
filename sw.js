@@ -1,6 +1,6 @@
 // Barry Law Interactive Student Handbook: offline support.
 // When you change index.html, bump VERSION so students get the update.
-const VERSION = 'handbook-2026-27-v10';
+const VERSION = 'handbook-2026-27-v11';
 // Only this app's own old caches are cleared, so other apps on the same web address
 // (the faculty handbook, the push-notification worker) keep theirs.
 const PREFIX = 'handbook-';
