@@ -403,6 +403,20 @@ a.mcard:active,.itile:active,.lrows a:active,.qrows a:active{transform:scale(.98
 .formsbtn.inline small{color:var(--soft)}
 .formsbtn.inline .ext{color:var(--brand)}
 [data-k=forms]{--icbg:light-dark(#c9922a,#b88a2a)}
+/* coming up strip */
+#upBand{padding-top:18px;padding-bottom:0}
+.upc{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 14px;margin:0 -2px;scrollbar-width:none}
+.upc::-webkit-scrollbar{display:none}
+.upcard{flex:0 0 150px;scroll-snap-align:start;display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:var(--r);background:var(--card);box-shadow:var(--shadow);color:var(--ink);text-decoration:none;min-height:168px}
+.upcard .ud{display:flex;flex-direction:column;align-items:center;justify-content:center;width:56px;height:62px;border-radius:14px;background:var(--tint);color:var(--brand);line-height:1}
+.upcard .ud b{font:650 24px/1 Newsreader,Georgia,serif;margin:3px 0}
+.upcard .ud small{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.upcard .un{font-weight:700;font-size:14.5px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.upcard .uw{margin-top:auto;font-size:13px;font-weight:700;color:var(--soft)}
+.upcard.on .ud{background:var(--brand);color:#fff}
+.upcard.mine .ud{background:var(--gold);color:#3b2a00}
+.upcard:active{transform:scale(.98)}
+.nowcard .now small{display:none}
 /* sleek:end */
 
 [hidden]{display:none!important}
@@ -472,6 +486,7 @@ img{max-width:100%}
    <ul class="next" id="next" hidden></ul>
   </div>
  </div>
+ <div class="band" id="upBand"><div class="wrap"><div class="sec-h"><h2>Coming up</h2><a href="#x-dates">All dates</a></div><div class="upc" id="homeUp"></div></div></div>
  <div class="band" id="homeMineBand"><div class="wrap" id="homeMine"></div></div>
  <div class="band">
   <div class="wrap">
@@ -655,7 +670,8 @@ q("Non-Discrimination Policy","Complaints regarding sex-based discrimination or 
 add("dates","calendar","Academic calendar 2026–2027","Add/drop, first and last days, holidays, exams and grade dates for all three terms.",
 `<div id="calTables"></div>
 <p class="note">The calendar is subject to change. A <b>Legislative Day</b> (for example “Legislative Monday”) is a weekday that follows a different day’s class schedule, used to make up for holidays so every class meets the ABA-required minutes.</p>
-<p class="note"><b>Possible make-up Saturdays</b> if classes are cancelled. Fall 2026: Sep. 12, Sep. 26, Oct. 10, Oct. 24, Nov. 14. Spring 2027: Jan. 30, Feb. 20, Mar. 20, Apr. 3, Apr. 17. Summer 2027: Jun. 12, Jun. 26, Jul. 10.</p>
+<p class="note"><b>Possible make-up Saturdays</b> if classes are cancelled. Fall 2026: Sep. 12, Sep. 26, Oct. 10, Oct. 24, Nov. 14. Spring 2027: Feb. 20 and Apr. 17.</p>
+<p class="note"><b>Spring 2027 has no legislative days.</b> Instead there are <b>required Saturday classes</b>: Jan. 30 (Monday-only courses), Mar. 20 (Thursday-only courses) and Apr. 3 (Friday-only courses). Your syllabus gives the time and format. Summer 2027: Jun. 12, Jun. 26, Jul. 10.</p>
 <div class="warnbox">Don’t make travel plans during any exam period. The exam schedule can change, and travel is never a reason to defer an exam.</div>`,
 q("Academic Calendar","The Academic Calendar is subject to change.")+
 q("Calendar footnote *","Students considering dropping courses should consult the institutional refund policy in student handbook for full tuition refund schedule.")+
@@ -669,9 +685,10 @@ add("dates","holidays","Holidays and make-up days","Which holidays have a make-u
 <tr><td>Columbus Day / Indigenous People’s Day</td><td class="n">Mon, Oct. 12</td><td>None needed</td><td>—</td></tr>
 <tr><td>Veterans Day</td><td class="n">Wed, Nov. 11</td><td class="n">Tue, Nov. 24</td><td>Wednesday schedule</td></tr>
 <tr><td colspan="4"><b>Spring 2027</b></td></tr>
-<tr><td>MLK Day</td><td class="n">Mon, Jan. 18</td><td class="n">Fri, Apr. 16</td><td>Monday schedule</td></tr>
-<tr><td>Presidents Day</td><td class="n">Mon, Feb. 15</td><td>None needed</td><td>—</td></tr>
-<tr><td>Easter Break</td><td class="n">Thu, Mar. 25</td><td class="n">Mon, Apr. 19</td><td>Thursday schedule</td></tr>
+<tr><td>MLK Day</td><td class="n">Mon, Jan. 18</td><td colspan="2">Saturday class (below)</td></tr>
+<tr><td>Presidents Day</td><td class="n">Mon, Feb. 15</td><td colspan="2">Saturday class (below)</td></tr>
+<tr><td>Easter Break</td><td class="n">Thu, Mar. 25</td><td colspan="2">Saturday class (below)</td></tr>
+<tr><td colspan="4" style="white-space:normal">No legislative days in spring. <b>Required Saturday classes</b>: Sat, Jan. 30 (Monday-only courses) · Sat, Mar. 20 (Thursday-only courses) · Sat, Apr. 3 (Friday-only courses).</td></tr>
 <tr><td colspan="4"><b>Summer 2027</b></td></tr>
 <tr><td>Juneteenth</td><td class="n">Fri, Jun. 18</td><td class="n">Tue, Jul. 13</td><td>Friday schedule</td></tr>
 <tr><td>Independence Day</td><td class="n">Mon, Jul. 5</td><td class="n">Mon, Jul. 12<span class="flag">Printed as “Jul. 1219” in the PDF; the calendar lists Jul. 12.</span></td><td>Monday schedule</td></tr>
@@ -1095,13 +1112,13 @@ add("grad","ulwr","Upper-Level Writing Requirement (ULWR)","At least 5,000 words
 `<ul><li><b>What it is</b>: after your first year, under a faculty member’s supervision, you research, analyze, draft and revise legal writing totaling <b>at least 5,000 words</b>. It can be one substantial paper or several shorter documents, such as motions, briefs, memos or transactional documents.</li>
 <li><b>When you can start</b>: only after you finish the required first-year curriculum, including Legal Research and Writing I and II (full-time or part-time). Nothing written before then counts.</li>
 <li><b>Usual route: a “ULW” course</b>. Pass a course marked “ULW” on the course schedule and you’ve met the requirement. No separate certification is needed. The ULW mark belongs to one professor’s section in one semester, so <b>check that your section shows “ULW”</b>. Don’t pass it? Take another ULW course in a later semester.</li>
-<li><b>Other routes</b>: Directed Research supervised by a full-time faculty member, or a note or comment for the Barry Law Review or another law school journal. For a journal piece, the journal’s faculty advisor (not just the student editors) must confirm to the Registrar in writing that it’s long enough and good enough.</li>
+<li><b>Other routes, with approval in advance</b>: Directed Research supervised by a full-time faculty member, or a note or comment for the Barry Law Review or another law school journal. Either one needs the <b>Senior Associate Dean’s approval before the semester</b> in which you do the work. For a journal piece, the journal’s faculty advisor (not just the student editors) must also confirm to the Registrar in writing, on the Registrar’s form, that it’s long enough and good enough.</li>
 <li><b>Double counting</b>: some courses count for both ULW and experiential credit. If you use one for the ULWR, 3 of its credits also count toward the 9 experiential credits, but you still need at least 6 experiential credits from other courses.</li></ul>
 <div class="warnbox">Finish it <b>before your final semester</b> if you can. If you don’t meet it in your final semester, you won’t graduate on schedule.</div>`,
 q("Upper-Level Writing Requirement Policy, A. The Requirement","Every candidate for the Juris Doctor must satisfy the Upper-Level Writing Requirement before the degree is conferred. The requirement ensures that, after the first year and under the supervision of a faculty member, every student researches, analyzes, drafts, and revises legal writing at a depth the first-year curriculum cannot fully reach.<br><br>Because lawyers write in many forms, a student may satisfy the requirement through a single substantial paper or through a body of shorter scholarly or practice documents, including motions, briefs, memoranda, and transactional instruments, provided that the work as a whole totals at least 5,000 words and meets the standards set out in this policy.")+
 q("B. When a Student May Begin","A student may begin work toward the requirement only after completing the required first-year curriculum, including Legal Research and Writing I and II, whether in the full-time or the part-time program, and no part of the qualifying work may be prepared before the student becomes eligible.<br><br>Students are strongly encouraged to satisfy the requirement before their final semester, because a student who does not satisfy it in the final semester will not graduate on schedule.")+
 q("C. Satisfying the Requirement Through a Designated Course","A student satisfies the requirement by earning a passing grade in a course that the Senior Associate Dean for Academic Affairs has designated for that purpose. Designated courses are identified on the published course schedule with the notation “ULW.” Because a designation attaches to a course as taught by a particular instructor and may be made for a single semester, a student should confirm that the ULW notation appears on the section and semester in which the student plans to enroll, since the same course taught by another instructor or offered in another semester may not carry the designation.<br><br>Completing all of the qualifying written work in a designated course, including the required revisions, is a condition of passing that course. A passing grade therefore establishes that the student has satisfied the requirement, and no separate certification is needed. A student who does not pass a designated course must satisfy the requirement in a later semester through another designated course.")+
-q("D. Directed Research and Journal Writing","A student may also satisfy the requirement through either of the following routes:<br>1. Directed Research supervised by a full-time member of the faculty; or<br>2. a note or comment written for the Barry Law Review or another law school journal, provided that the journal’s faculty advisor, and not student editors alone, confirms in writing to the Registrar that the piece is of sufficient length and quality to satisfy the requirement.")+
+q("ULWR Policy, 7. Directed Research and Law Review","With the approval of the Senior Associate Dean, given before the semester in which the work is undertaken, a student may also satisfy the requirement through either of the following routes:<br>A. Directed Research supervised by a full-time member of the faculty; or<br>B. a note or comment written for the Barry Law Review or another law school journal, provided that the faculty advisor, and not student editors alone, confirms in writing to the Registrar that the piece is [the] of sufficient length and quality to fulfill the ULW requirement. Each term, the Registrar will provide the faculty advisors for each journal with a single form to record such certification.<span class=\"flag\">The policy text reads “is the of sufficient length”.</span>")+
 q("E. Relationship to the Experiential Learning Requirement","A course may be designated as eligible for both upper-level writing credit and experiential credit. A student who uses such a course to satisfy the Upper-Level Writing Requirement may also count three of the same credits toward the law school’s nine-credit experiential learning requirement. Students must still earn at least six experiential credits in courses other than the one used to satisfy the writing requirement."));
 
 add("grad","service","Community service, pro bono and PEP hours","50 service hours (25 pro bono) and 6 PEP hours, all due a semester before you graduate.",
@@ -1333,13 +1350,16 @@ const CAL=[
 ["First Day of Classes","2027-01-11",0,"Mon, Jan. 11"],
 ["Martin Luther King Holiday (closed, no classes)","2027-01-18",0,"Mon, Jan. 18"],
 ["Last day for full tuition refund on dropped classes","2027-01-19",0,"Tue, Jan. 19"],
+["Required Saturday class (Monday-only courses)","2027-01-30",0,"Sat, Jan. 30"],
 ["Presidents Day (closed, no classes)","2027-02-15",0,"Mon, Feb. 15"],
+["Make-up Saturday (only if a class is cancelled)","2027-02-20",0,"Sat, Feb. 20"],
 ["Spring Break","2027-03-08","2027-03-12","Mon, Mar. 8 – Fri, Mar. 12"],
+["Required Saturday class (Thursday-only courses)","2027-03-20",0,"Sat, Mar. 20"],
 ["Easter Break","2027-03-25","2027-03-28","Thu, Mar. 25 – Sun, Mar. 28"],
 ["Summer 2027 Registration Period","2027-03-31","2027-06-04","Wed, Mar. 31 – Jun. 4<span class=\"flag\">The PDF says “Monday, Jun. 4”; June 4, 2027 is a Friday.</span>"],
+["Required Saturday class (Friday-only courses)","2027-04-03",0,"Sat, Apr. 3"],
 ["Fall 2027 Registration Period","2027-04-07","2027-08-30","Wed, Apr. 7 – Mon, Aug. 30"],
-["Legislative Monday","2027-04-16",0,"Fri, Apr. 16"],
-["Legislative Thursday","2027-04-19",0,"Mon, Apr. 19"],
+["Make-up Saturday (only if a class is cancelled)","2027-04-17",0,"Sat, Apr. 17"],
 ["Last Day of Classes","2027-04-19",0,"Mon, Apr. 19"],
 ["Last Day to Withdraw (“W”)","2027-04-19",0,"Mon, Apr. 19"],
 ["Reading Period","2027-04-20","2027-04-25","Tue, Apr. 20 – Sun, Apr. 25"],
@@ -1474,7 +1494,7 @@ const myDeadlines=()=>{const p=P();if(!p)return [];const out=[];const A=(n,d,top
   else{A('Intent to Graduate form',new Date(y-1,9,15),'checklist');A('Service, pro bono and PEP hours reported',new Date(y-1,9,15),'service','Miss it and you can’t graduate with your class')}
   if(g==='s2027')A('Graduation Ceremony',D('2027-05-14'),'calendar')}
  return out};
-const KEYCAL=/First Day of Classes|full tuition refund|Last Day to Withdraw|Exam Period|Graduation|Registration Period|Enrollment Period|Add\/Drop|Spring Break|Thanksgiving|Christmas|grades due/i;
+const KEYCAL=/Required Saturday class|Last Day of Classes|Reading Period|Easter|First Day of Classes|full tuition refund|Last Day to Withdraw|Exam Period|Graduation|Registration Period|Enrollment Period|Add\/Drop|Spring Break|Thanksgiving|Christmas|grades due/i;
 const calItems=()=>all.filter(x=>KEYCAL.test(x.n)).map(x=>({...x,topic:'calendar'}));
 const upcoming=(onlyMine)=>{const L=[...myDeadlines(),...(onlyMine?[]:calItems())].filter(x=>x.e>=today).sort((a,b)=>a.s-b.s);const seen=new Set();return L.filter(x=>{const k=x.n+ +x.s;if(seen.has(k))return false;seen.add(k);return true})};
 const gcal=x=>`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(x.n+' (Barry Law)')}&dates=${ymd(x.s)}/${ymd(new Date(x.e.getTime()+DAY))}&details=${encodeURIComponent('From the Barry Law Interactive Student Handbook. Check the official Handbook and your Barry Law email for changes.')}`;
@@ -1488,7 +1508,7 @@ const TRACK=()=>{const n=isNew();return [
  ['Graduation requirements',[
   ['credits','Credits completed',90,'checklist'],['exp','Experiential credits',expNeed(),'experiential'],n&&['bar','Bar-related menu credits',12,'required'],
   ['svc','Community service hours (total)',50,'service'],['pb','Pro bono legal hours (part of the 50)',25,'service'],['pep','Professional Enhancement (PEP) hours',6,'service'],
-  ['cch','At least 1 cultural-competency hour',0,'service'],['ulwr1','ULWR: first-year curriculum (incl. LRW I and II) done',0,'ulwr'],['ulwr2','ULWR: enrolled in a “ULW” section, Directed Research or a journal note',0,'ulwr'],['ulwr3','ULWR: ULW course passed (or written confirmation sent to the Registrar)',0,'ulwr'],
+  ['cch','At least 1 cultural-competency hour',0,'service'],['ulwr1','ULWR: first-year curriculum (incl. LRW I and II) done',0,'ulwr'],['ulwr2','ULWR: enrolled in a “ULW” section, or Directed Research / journal note approved before the semester',0,'ulwr'],['ulwr3','ULWR: ULW course passed (or written confirmation sent to the Registrar)',0,'ulwr'],
   ['intent','Intent to Graduate form submitted',0,'checklist'],P()&&P().loans==='y'&&['finaid','Financial Aid Exit Counseling',0,'checklist']]],
  ['Career Services',[['cso1','1L Career Services meeting',0,'orgs'],['csoexit','Exit interview and graduate survey (final semester)',0,'checklist']]],
  ['CLASP',[['cl1','Entrance interview (first semester)',0,'checklist'],['cl2','Four first-year workshops',0,'checklist'],['cl3','Two upper-level workshops each year',0,'checklist'],['cl4','Orientation II',0,'checklist'],['cl5','Diagnostic Exam (or 3.25 waiver)',0,'checklist'],['cl6','Mock MPRE (or waiver)',0,'checklist'],['cl7','Simulated Bar Exam',0,'checklist'],['cl8','CLASP exit interview (final semester)',0,'checklist']]]
@@ -1611,7 +1631,10 @@ $('toolTiles').innerHTML=TOOLS.map(([h,t])=>itile(h,h,t)).join('')+`<a class="it
 
 /* home and me */
 const topicLinks=ids=>ids.filter(id=>TBY[id]).map(id=>`<a href="#t-${id}">${TBY[id].t}${CHEV}</a>`).join('');
-const renderHome=()=>{const p=P(),ex=examNow(),rod=T[Math.floor(today.getTime()/DAY)%T.length];let h='<div class="mine">';
+const renderUp=()=>{const L=upcoming(false).slice(0,8);$('upBand').hidden=!L.length;
+ $('homeUp').innerHTML=L.map(x=>{const n=daysTo(x.s),on=x.s<=today,wd=x.s.toLocaleDateString('en-US',{weekday:'short'}),mo=x.s.toLocaleDateString('en-US',{month:'short'});
+  return `<a class="upcard${on?' on':''}${x.mine?' mine':''}" href="#${x.mine?'x-dates':'t-'+(x.topic||'calendar')}"><span class="ud"><small>${on?'Now':wd}</small><b>${on?'●':x.s.getDate()}</b><small>${on?'':mo}</small></span><span class="un">${esc(x.n)}</span><span class="uw">${on?'through '+dFmt(x.e):inDays(n)}</span></a>`}).join('')};
+const renderHome=()=>{renderUp();const p=P(),ex=examNow(),rod=T[Math.floor(today.getTime()/DAY)%T.length];let h='<div class="mine">';
  if(ex){const n=daysTo(D(ex[3]));const st=ME.exam[ex[0]]||{};const done=EXCHK.filter(([id])=>st[id]).length;h+=`<a class="mcard hot" href="#x-exam"><span class="k">Exam mode</span><h3>${n>0?`${ex[1]} exams start ${inDays(n)}`:`${ex[1]} exams are on`}</h3><span class="meta">${done} of ${EXCHK.length} checklist items done</span><span class="go">Open checklist ›</span></a>`}
  h+=p?`<a class="mcard" href="#x-track"><div class="ringrow">${ring(progress())}<div><span class="k">Graduation progress</span><h3>${p.grad?`Graduating ${esc(label(GRAD,p.grad))}`:'Your requirements'}</h3><span class="go">Update ›</span></div></div></a>`
   :`<a class="mcard setup" href="#setup"><span class="k">Make it yours</span><h3>Your deadlines and graduation progress</h3><span class="go">Set up in 20 seconds ›</span></a>`;
