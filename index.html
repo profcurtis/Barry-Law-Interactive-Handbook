@@ -285,6 +285,125 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 .confirm{border:1px solid #c0392b;border-radius:12px;padding:12px;display:grid;gap:8px}
 .swipehint{text-align:center;font-size:13px;color:var(--soft);margin-top:10px}
 @media(min-width:900px){.swipehint{display:none}}
+/* sleek:start (2026-12-14 redesign: fewer, larger tap targets; less text) */
+:root{--r:20px;--shadow:0 1px 2px rgba(40,10,16,.06),0 8px 24px -12px rgba(40,10,16,.18);--card:light-dark(#ffffff,#1c1215);--soft2:light-dark(#f6f1f2,#191013)}
+body{background:var(--soft2);-webkit-tap-highlight-color:transparent}
+.band{padding-block:clamp(14px,2.4vw,28px)}
+h2{font-size:clamp(22px,2.6vw,28px);margin-bottom:12px}
+.sec-h{margin-bottom:2px}
+.sec-h h2{margin-bottom:12px}
+.sec-h a{text-decoration:none;font-size:14.5px}
+.tt{font-size:clamp(32px,5vw,44px);letter-spacing:-.02em}
+.sub{margin:-2px 0 18px;color:var(--soft);font-size:15px}
+/* app bar: blends into the hero */
+.appbar{border-bottom:0;background:var(--field)}
+/* hero */
+.hero{background:radial-gradient(120% 120% at 100% 0%,light-dark(#a8263d,#5a1a26) 0%,transparent 55%),linear-gradient(165deg,var(--field),light-dark(#560e1a,#22090e));border-radius:0 0 30px 30px;padding-top:clamp(8px,2vw,28px);padding-bottom:22px;box-shadow:0 10px 30px -18px rgba(60,6,16,.7)}
+.hero .wrap{max-width:760px}
+#v-home .band:not(.hero)>.wrap{max-width:1000px}
+.eyebrow{margin:0 0 4px;font:800 12.5px "Public Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:light-dark(#f5c6cf,#e8a8b4)}
+.hero h1{font-size:clamp(36px,9vw,56px);letter-spacing:-.02em;margin-bottom:18px}
+.hero .fakesearch{min-height:58px;border-radius:18px;border:0;font-size:17px;padding:0 18px;box-shadow:0 10px 24px -12px rgba(0,0,0,.45);background:#fff}
+.hero .fakesearch svg{width:22px;height:22px}
+.hero .hint{margin:0}
+.hero .iosbtn{margin-top:12px;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:999px;font-size:14px;min-height:40px;padding:8px 16px}
+.nowcard{display:block;margin-top:14px;padding:16px 18px 14px;border-radius:var(--r);background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.18);color:#fff;text-decoration:none;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.nowcard:active{background:rgba(255,255,255,.18)}
+.nowcard .now{font-size:clamp(22px,5.6vw,28px);line-height:1.15;color:#fff}
+.nowcard .now small{margin-top:6px;font-size:14.5px;line-height:1.35;color:light-dark(#f5d3d9,#e5bcc4);font-weight:600}
+.nowcard .track{height:8px;margin:16px 0 12px;border-radius:99px;background:rgba(255,255,255,.14)}
+.nowcard .seg{top:0;height:8px;border-radius:0;font-size:0;padding:0}
+.nowcard .seg.cls{background:rgba(255,255,255,.55)}
+.nowcard .seg.rd{background:rgba(255,255,255,.32)}
+.nowcard .seg.ex{background:var(--gold)}
+.nowcard .seg.br{background:none}
+.nowcard .mo{display:none}
+.nowcard .today{top:-5px;bottom:auto;height:18px;width:4px;background:#fff;box-shadow:0 0 0 3px rgba(0,0,0,.18)}
+.nowcard .today span{display:none}
+.nowgo{display:block;font-weight:800;font-size:14.5px;color:var(--gold)}
+/* personal cards */
+#homeMineBand{padding-top:18px;padding-bottom:4px}
+#homeMine:empty{display:none}
+.mine{grid-template-columns:repeat(auto-fit,minmax(min(100%,19em),1fr));gap:12px}
+.mcard{border:0;border-radius:var(--r);background:var(--card);box-shadow:var(--shadow);padding:18px 20px;gap:6px;text-decoration:none;color:var(--ink)}
+a.mcard:active,.itile:active,.lrows a:active,.qrows a:active{transform:scale(.98)}
+.mcard h3{font-size:22px;line-height:1.2}
+.mcard .k{font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.mcard .meta{font-size:14.5px;color:var(--soft)}
+.mcard .go{margin-top:4px;font-weight:800;font-size:14.5px;color:var(--brand)}
+.mcard.hot{background:linear-gradient(150deg,var(--field),light-dark(#4e0c17,#22090e));border:0}
+.mcard.hot .meta{color:#f1cdd3}
+.mcard.hot .go{color:var(--gold)}
+.mcard.setup{background:linear-gradient(150deg,light-dark(#fff4d1,#2e2610),light-dark(#ffe9a8,#3a2f10))}
+.mcard.setup .k{color:light-dark(#8a6400,#f1c84b)}
+.mcard.flat .minirows a{border:0;background:var(--soft2);border-radius:12px;min-height:48px}
+.ringrow{gap:16px}
+/* icon tiles: Explore, Browse, Tools */
+.itiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:700px){.itiles{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}}
+.itile{display:flex;flex-direction:column;justify-content:space-between;gap:16px;min-height:128px;padding:16px 16px 18px;border-radius:var(--r);background:var(--card);box-shadow:var(--shadow);color:var(--ink);text-decoration:none;transition:transform .12s ease,box-shadow .12s ease}
+.itile:hover{box-shadow:0 1px 2px rgba(40,10,16,.06),0 14px 30px -14px rgba(40,10,16,.3)}
+.itile b{font:700 16.5px/1.25 "Public Sans",system-ui,sans-serif;letter-spacing:-.005em}
+.ic{flex:none;width:46px;height:46px;border-radius:15px;display:grid;place-items:center;color:#fff;background:var(--icbg,var(--brand))}
+.ic svg{width:25px;height:25px}
+[data-k=dates],[data-k=grades],[data-k=money],[data-k=x-gpa],[data-k=x-refund],[data-k=reg]{--icbg:light-dark(#c9922a,#b88a2a)}
+[data-k=attend],[data-k=x-absence],[data-k=standing],[data-k=leave],[data-k=x-plan]{--icbg:light-dark(#b8475b,#c25b6e)}
+[data-k=grad],[data-k=x-track],[data-k=ai],[data-k=guides]{--icbg:light-dark(#3f2a4f,#6c4f86)}
+[data-k=campus],[data-k=start],[data-k=t-calendar]{--icbg:light-dark(#2f4858,#4b6b80)}
+/* section page */
+.shead{display:flex;align-items:center;gap:16px;margin:4px 0 18px}
+.shead .ic{width:60px;height:60px;border-radius:19px}
+.shead .ic svg{width:30px;height:30px}
+.shead .tt{margin:0;font-size:clamp(28px,6.5vw,40px)}
+.shead .sub{margin:4px 0 0}
+.lrows,.qrows{display:grid;background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+.lrows a,.qrows a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:14px 18px;text-decoration:none;color:var(--ink);font-weight:650;font-size:17px;line-height:1.3;border-top:1px solid var(--line)}
+.lrows a:first-child,.qrows a:first-child{border-top:0}
+.lrows a:hover,.qrows a:hover{background:var(--tint2)}
+.lrows svg,.qrows svg{flex:none;width:18px;height:18px;color:var(--soft)}
+/* numbers strip: swipe sideways */
+.nums{display:flex;gap:12px;background:none;border:0;border-radius:0;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 14px;margin:0 -2px;scrollbar-width:none}
+.nums::-webkit-scrollbar{display:none}
+.nums div{flex:0 0 152px;scroll-snap-align:start;background:var(--card);box-shadow:var(--shadow);border-radius:var(--r);padding:16px}
+.nums b{font-size:32px}
+.nums span{font-size:14px;color:var(--soft)}
+/* search start */
+#srStart .note{font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin:6px 0 0}
+.qh{margin:28px 0 12px;font-size:22px}
+.sbar{background:var(--soft2);border-bottom:0}
+#q{border-radius:16px;min-height:54px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+#q:focus{border-color:var(--brand)}
+.chips button,.chips a{background:var(--card);border-color:var(--line);min-height:44px;padding:8px 16px;font-size:15px}
+.row{border:0;border-radius:16px;box-shadow:var(--shadow);background:var(--card)}
+/* Me and topic pages: softer cards */
+.card{border:0;border-radius:var(--r);background:var(--card);box-shadow:var(--shadow)}
+.topicv .narrow{background:transparent}
+.official{border-radius:16px}
+.pnb{border:0;border-radius:16px;background:var(--card);box-shadow:var(--shadow)}
+.savebtn{background:var(--card)}
+/* glassy tab bar */
+.tabbar{background:color-mix(in srgb,var(--bg) 80%,transparent);-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent);box-shadow:none}
+.tabbar a{font-size:12px;gap:4px}
+.tabbar a.on span{background:none;padding:0}
+.tabbar a.on svg{background:var(--tint);border-radius:999px;padding:3px 14px;width:52px;height:30px;box-sizing:border-box}
+.tabbar a svg{width:52px;height:30px;padding:3px 14px;box-sizing:border-box}
+@media(min-width:900px){.tabbar{border-radius:22px;box-shadow:var(--shadow)}}
+@media(max-width:899px){.installbar{border-radius:18px;left:10px;right:10px;bottom:calc(70px + env(safe-area-inset-bottom,0px))}}
+@media(prefers-reduced-motion:reduce){.itile,a.mcard{transition:none}}
+/* registrar forms button */
+.hero .formsbtn,.formsbtn{display:flex;align-items:center;gap:14px;margin-top:12px;padding:14px 16px;min-height:64px;border-radius:var(--r);background:#fff;color:#4e0d18;text-decoration:none;box-shadow:0 10px 24px -14px rgba(0,0,0,.5)}
+.formsbtn .fi{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--gold);color:#3b2a00}
+.formsbtn .fi svg{width:22px;height:22px}
+.formsbtn>span:nth-child(2){flex:1}
+.formsbtn b{display:block;font-size:17px;line-height:1.2}
+.formsbtn small{display:block;font-size:13.5px;line-height:1.3;color:#6b5a5d;margin-top:2px}
+.formsbtn .ext{flex:none;width:20px;height:20px;color:#8c1a2c}
+.formsbtn:active{transform:scale(.98)}
+.formsbtn.inline{margin:0 0 16px;background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
+.formsbtn.inline small{color:var(--soft)}
+.formsbtn.inline .ext{color:var(--brand)}
+[data-k=forms]{--icbg:light-dark(#c9922a,#b88a2a)}
+/* sleek:end */
 
 [hidden]{display:none!important}
 img{max-width:100%}
@@ -340,54 +459,47 @@ img{max-width:100%}
 <section class="view" id="v-home">
  <div class="band hero">
   <div class="wrap">
-   <div class="top">
-    <div>
-     <h1>Barry Law Interactive Student Handbook</h1>
-     <p class="lede">Every rule from the 2026–2027 Handbook, with a plain-English version beside the official wording. Tap a topic, or search for what you need.</p>
-    </div>
-    <div class="searchbox">
-     <a class="fakesearch" href="#search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Search the handbook</a>
-     <p class="hint">Popular: <button type="button" data-q="absences">absences</button> <button type="button" data-q="deferral">exam deferral</button> <button type="button" data-q="refund">refunds</button> <button type="button" data-q="probation">probation</button> <button type="button" data-q="pro bono">pro bono</button> <button type="button" data-q="AI">AI</button></p>
-    </div>
-   </div>
-   <div class="tl" aria-label="2026–2027 academic year timeline">
-    <div class="tlhead"><div class="now" id="now">2026–2027 academic year</div><a href="#x-dates" style="color:var(--brand);font-weight:700;font-size:15px">My deadlines</a></div>
+   <p class="eyebrow">Barry Law · 2026–2027</p>
+   <h1>Student Handbook</h1>
+   <a class="fakesearch" href="#search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Search the handbook</a>
+   <div class="hint"></div>
+   <a class="nowcard" href="#x-dates" aria-label="Where we are in the academic year. Open my deadlines.">
+    <div class="now" id="now">2026–2027 academic year</div>
     <div class="track" id="track"></div>
-    <div class="legend"><span><i style="background:var(--brand)"></i>Classes</span><span><i style="background:light-dark(#d79aa5,#8a4652)"></i>Reading period</span><span><i style="background:light-dark(#2b2023,#f2e9ea)"></i>Exams</span><span><i style="background:repeating-linear-gradient(135deg,var(--line) 0 3px,transparent 3px 6px)"></i>Break</span></div>
-    <ul class="next" id="next"></ul>
-   </div>
+    <span class="nowgo">My deadlines ›</span>
+   </a>
+   <a class="formsbtn" href="https://www.barry.edu/en/academics/law/registrar/forms/" target="_blank" rel="noopener"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 3.5H6.5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-10z"/><path d="M14.5 3.5v5h5M8.5 13h7M8.5 16.5h5"/></svg></span><span><b>Forms &amp; petitions</b><small>Petition for variance and other registrar forms</small></span><svg class="ext" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></svg></a>
+   <ul class="next" id="next" hidden></ul>
   </div>
  </div>
- <div class="band" style="padding-bottom:0"><div class="wrap" id="homeMine"></div></div>
+ <div class="band" id="homeMineBand"><div class="wrap" id="homeMine"></div></div>
  <div class="band">
   <div class="wrap">
-   <div class="sec-h"><h2>Browse by topic</h2><a href="#browse">See all</a></div>
-   <div class="tiles" id="homeTiles"></div>
+   <div class="sec-h"><h2>Explore</h2><a href="#browse">All 15 sections</a></div>
+   <div class="itiles" id="homeTiles"></div>
   </div>
  </div>
- <div class="band" style="padding-top:0">
-  <div class="wrap intro">
-   <div><h2>Quick answers</h2><div class="faq" id="faq"></div></div>
-   <div><h2>Numbers to know</h2>
-    <div class="nums">
-     <div><b>2.00</b><span>Cumulative GPA for good standing</span></div>
-     <div><b>2.50</b><span>Below this you’re placed on academic support</span></div>
-     <div><b>2 / 4 / 6</b><span>Absences allowed per course meeting 1, 2 or 3 times a week</span></div>
-     <div><b>30 min</b><span>Arrive this early for every exam</span></div>
-     <div><b>48 hrs</b><span>Examplify installed and exams downloaded</span></div>
-     <div><b>90</b><span>Credits to graduate (60 at Barry Law)</span></div>
-     <div><b>50 hrs</b><span>Community service, 25 of them pro bono</span></div>
-     <div><b>6 hrs</b><span>Professional Enhancement, incl. 1 cultural-competency hour</span></div>
-     <div><b>$250</b><span>Monthly late fee on unpaid tuition</span></div>
-     <div><b>7 days</b><span>Business days to petition after a dismissal notice</span></div>
-    </div>
+ <div class="band">
+  <div class="wrap">
+   <h2>Numbers to know</h2>
+   <div class="nums" tabindex="0" aria-label="Numbers to know (scrolls sideways)">
+    <div><b>2.00</b><span>GPA for good standing</span></div>
+    <div><b>5,000</b><span>Words for the Upper-Level Writing Requirement</span></div>
+    <div><b>30 min</b><span>Arrive early for every exam</span></div>
+    <div><b>48 hrs</b><span>Examplify ready before exams</span></div>
+    <div><b>90</b><span>Credits to graduate</span></div>
+    <div><b>50 hrs</b><span>Community service (25 pro bono)</span></div>
+    <div><b>6 hrs</b><span>Professional Enhancement</span></div>
+    <div><b>2.50</b><span>Below this: academic support</span></div>
+    <div><b>$250</b><span>Monthly late fee on tuition</span></div>
+    <div><b>7 days</b><span>Business days to petition after dismissal</span></div>
    </div>
   </div>
  </div>
 </section>
 
 <section class="view" id="v-browse" hidden>
- <div class="band"><div class="wrap"><h1 class="tt">Browse the handbook</h1><p class="tsum">15 sections. Tap one to see its topics.</p><div class="tiles" id="browseList"></div></div></div>
+ <div class="band"><div class="wrap"><h1 class="tt">Browse</h1><div class="itiles" id="browseList"></div></div></div>
 </section>
 
 <section class="view" id="v-section" hidden></section>
@@ -401,7 +513,7 @@ img{max-width:100%}
     <label for="q" style="font-weight:700;display:block;margin-bottom:6px">Search every rule and the official wording</label>
     <div class="sb"><input id="q" type="search" placeholder="Try “absences”, “exam deferral”, “pro bono”" autocomplete="off" enterkeyhint="search"><button id="clear" type="button">Clear</button></div>
    </div>
-   <div id="srStart"><p class="note">Popular searches</p><div class="chips"><button type="button" data-q="absences">absences</button><button type="button" data-q="deferral">exam deferral</button><button type="button" data-q="refund">refunds</button><button type="button" data-q="probation">probation</button><button type="button" data-q="pro bono">pro bono</button><button type="button" data-q="AI">AI</button><button type="button" data-q="Examplify">Examplify</button><button type="button" data-q="scholarship">scholarship</button><button type="button" data-q="leave of absence">leave of absence</button><button type="button" data-q="parking">parking</button></div></div>
+   <div id="srStart"><p class="note">Popular searches</p><div class="chips"><button type="button" data-q="absences">absences</button><button type="button" data-q="deferral">exam deferral</button><button type="button" data-q="refund">refunds</button><button type="button" data-q="probation">probation</button><button type="button" data-q="pro bono">pro bono</button><button type="button" data-q="AI">AI</button><button type="button" data-q="Examplify">Examplify</button><button type="button" data-q="scholarship">scholarship</button><button type="button" data-q="leave of absence">leave of absence</button><button type="button" data-q="parking">parking</button></div><h2 class="qh">Common questions</h2><div class="qrows" id="faq"></div></div>
    <span id="count" class="note"></span>
    <div class="rows" id="results"></div>
    <div class="empty" id="srEmpty" hidden>Nothing matches that search. Try a shorter word, like “exam” or “GPA”.</div>
@@ -427,7 +539,7 @@ img{max-width:100%}
    <div class="card"><h2>Who to ask</h2>
     <p>Academic rules, petitions and exams: the <b>Senior Associate Dean for Academic Affairs</b>, through the Registrar.</p>
     <p>Complaints, conduct, accommodations and transfers: the <b>Associate Dean for Student Affairs</b>.</p>
-    <div class="chips"><a href="#t-directory">Offices and locations</a><a href="#t-petition">Asking for an exception</a><a href="#t-complaints">Complaints</a></div>
+    <div class="chips"><a href="https://www.barry.edu/en/academics/law/registrar/forms/" target="_blank" rel="noopener">Forms &amp; petitions ↗</a><a href="#t-directory">Offices and locations</a><a href="#t-petition">Asking for an exception</a><a href="#t-complaints">Complaints</a></div>
    </div>
    <div class="card"><h2>Put it on your phone</h2>
     <p><b>iPhone:</b> open this page in Safari, tap Share, then “Add to Home Screen”.</p>
@@ -444,7 +556,7 @@ img{max-width:100%}
 </section>
 
 <section class="view" id="v-tools" hidden>
- <div class="band"><div class="wrap"><h1 class="tt">Tools</h1><p class="tsum">Track your progress and work out the rules for your own situation. Everything you enter stays on this device.</p><div class="tiles" id="toolTiles"></div></div></div>
+ <div class="band"><div class="wrap"><h1 class="tt">Tools</h1><p class="sub">Everything you enter stays on this device.</p><div class="itiles" id="toolTiles"></div></div></div>
 </section>
 <section class="view" id="v-setup" hidden><div class="band"><div class="wrap narrow" id="setupBody"></div></div></section>
 <section class="view" id="v-x-track" hidden><div class="band"><div class="wrap narrow" id="trackBody"></div></div></section>
@@ -782,32 +894,25 @@ q("Part Two, §II, Rule 8(C)(1)–(2)","In all circumstances, a “W” is enter
 add("reg","special","Clinics, externships, PRIs, audits, visiting and study abroad","Eligibility rules for everything outside a regular class.",
 `<div class="scroll"><table><thead><tr><th>Option</th><th>Key rules</th></tr></thead><tbody>
 <tr><td>Clinics and externships</td><td>Apply through Clinical Programs by the posted deadline, the semester before. Minimum cumulative GPA 2.00; judicial externships need more. Students who haven’t done one yet get preference.</td></tr>
-<tr><td>Practice Ready Institute (PRI)</td><td>Complete 18 credits first. One PRI per term, four total. No absences allowed.</td></tr>
+<tr><td>Practice Ready Institute (PRI)</td><td>Complete 18 credits first. One PRI per term, four total. Attendance rules are in the syllabus.</td></tr>
 <tr><td>Auditing</td><td>Electives only, after add/drop, with the professor’s permission and space available. No credit and can’t be retaken for credit later. Attendance rules apply; you get “AU” or “W”.</td></tr>
 <tr><td>Visiting another school</td><td>One semester at an ABA-approved school, by petition. Good standing with GPA 2.50+. Courses approved in advance; no required courses; not your final semester. Must show a specialty interest not offered here or substantial hardship (being near home or cheaper tuition doesn’t count). Credits transfer only at C or higher and don’t count in your GPA.</td></tr>
-<tr><td>Study abroad (Barry summer program)</td><td>Good standing with GPA 2.30+, apply by the deadline, submit the Visiting or Study Abroad Request Form, pay on time, and have travel documents. No absences allowed.</td></tr>
+<tr><td>Study abroad (Barry summer program)</td><td>Good standing with GPA 2.30+, apply by the deadline, submit the Visiting or Study Abroad Request Form, pay on time, and have travel documents. Attendance rules are in the syllabus.</td></tr>
 <tr><td>TA, RA, Dean’s Fellow, Directed Research, co-curriculars</td><td>Need permission to register. See <a href="#t-nonclass">non-classroom credit</a>.</td></tr></tbody></table></div>`,
 q("Part Two, §II, Rule 6(B)","Every clinic and externship placement requires a minimum cumulative GPA of 2.00. Judicial externships require higher minimum GPAs, which are published for each court level by the Clinical Programs Office.")+
 q("Part Two, §II, Rule 7(C)","A student must complete eighteen (18) credit hours before taking a Practice Ready Institute (PRI). A student may take only one (1) PRI per term and no more than four (4) PRI total.")+
 q("Part Two, §II, Rule 10(A)(4)","demonstrate either a special interest in a concentration of courses in an area of legal specialization not offered at the School of Law, or that substantial hardship will result if the visit is not granted. Proximity to home and lower tuition do not constitute substantial hardship."));
 
 /* ---------- ATTENDANCE ---------- */
-add("attend","absences","Attendance and absences","You can miss a set number of classes for any reason; go over and you’re withdrawn.",
-`<div class="scroll"><table><thead><tr><th>Class meets</th><th class="n">Fall / Spring</th><th class="n">Summer</th></tr></thead><tbody>
-<tr><td>Once a week</td><td class="n">2 absences</td><td class="n">1 absence</td></tr>
-<tr><td>Twice a week</td><td class="n">4 absences</td><td class="n">2 absences</td></tr>
-<tr><td>Three times a week</td><td class="n">6 absences</td><td class="n">3 absences</td></tr>
-<tr><td>PRI or Barry Study Abroad</td><td class="n" colspan="2">0 absences</td></tr></tbody></table></div>
-<ul><li>These absences are for <b>any reason</b>, no explanation needed. Save them for when you’re sick.</li>
-<li><b>Sign the roster yourself every class.</b> The Student Portal is the only official record (Canvas doesn’t count).</li>
-<li>Forgot to sign? Send your professor <b>one email within 24 hours</b> asking them to verify you were there.</li>
-<li>Arriving late, leaving early or being unprepared can count as an absence.</li>
-<li>Need more? Petition the Senior Associate Dean for documented extraordinary circumstances (for example medically necessary pregnancy-related absences, disability accommodations, or religious observance). Never for travel. Conditions such as make-up work may apply.</li></ul>
-<div class="warnbox"><b>Over the limit:</b> you get written notice and <b>5 business days</b> to show the record is wrong or the absences should be allowed. Otherwise you’re withdrawn with a “W”, <b>can’t take the final</b>, and still owe the tuition.</div>
+add("attend","absences","Attendance and absences","Each professor sets the attendance rules in the syllabus. Go over the limit and you can be withdrawn.",
+`<ul><li>Regular, on-time attendance is <b>required to earn credit</b>.</li>
+<li><b>Your syllabus sets the rules</b> for each course, including any limit on absences. Check every syllabus at the start of the term.</li>
+<li>Your professor alone decides whether an absence is excused, and can start a withdrawal for too many absences.</li>
+<li>You won’t be penalized for <b>medically necessary pregnancy-related absences</b>, <b>approved disability accommodations</b>, or <b>religious observance</b>.</li></ul>
+<div class="warnbox"><b>Over the limit</b> (or, in a clinic, not consistently putting in the required case hours): your professor can ask the Senior Associate Dean for Academic Affairs to withdraw you. The Dean meets with you, then either drops you or sets conditions for you to stay. That decision is final. <b>Keep going to class until it’s made.</b> If you’re dropped, you get a “W” and still owe the tuition and fees.</div>
 <p class="note">Signing in for someone else, or signing in and then leaving, is an <a href="#t-honor-basics">Honor Code</a> violation.</p>`,
-q("Part Two, §III, Rule 1(B)","Each student must personally sign the attendance roster for every class session. The Student Portal is the official attendance record, and attendance tracked anywhere else, including Canvas, is not official. A student who attended class but failed to sign the roster may ask the professor to verify attendance by a single email sent no more than twenty-four (24) hours after the class. A student who is unprepared, arrives late, or leaves early may be counted absent for that day.")+
-q("Part Two, §III, Rule 1(C)","No absences are permitted in PRIs or Barry Law Study Abroad Programs. In all other courses, a student may be absent, for any reason and without explanation, up to the following limits: 1. during the fall and spring semesters: two (2) absences in a course that meets once a week, four (4) absences in a course that meets twice a week, and six (6) absences in a course that meets three times a week; 2. during the summer term: one (1) absence in a course that meets once a week, two (2) in a course that meets twice a week, and three (3) in a course that meets three times a week.")+
-q("Part Two, §III, Rule 1(E)","A student whose absences exceed the applicable limit will receive written notice of pending administrative withdrawal from the course and will have five (5) business days to demonstrate that the attendance record is erroneous or that the absences should be allowed under paragraph (D). If the student makes no such showing, the Senior Associate Dean will withdraw the student from the course with a grade of “W,” and the student will not be permitted to sit for the final examination. The student remains responsible for the tuition and fees associated with the course."));
+q("Part Two, §III, Rule 1(A)","Regular and punctual class attendance is required to earn academic credit. The attendance policy, including any limits on absences, will be announced in each course syllabus. The instructor has the sole authority to set the attendance policy, to determine whether an absence should be excused, and to initiate withdraw for excessive absences. Consistent with state and federal law, no student will be penalized for medically necessary pregnancy-related absences, approved accommodations for a disability, or religious observance.")+
+q("Part Two, §III, Rule 1(B)","At any time during the semester, if a student’s absences exceed those permitted by the attendance policy described in the course syllabus, the faculty member may file a request with the Senior Associate Dean for Academic Affairs to administratively withdraw the student from the course. In a clinical course, the faculty member may file the same request if the student is not consistently working on cases for the number of hours required by the course requirements.<br><br>The Senior Associate Dean for Academic Affairs will meet with the student to discuss the request and will either drop the student from the course or set specific guidelines for the student’s continued enrollment in the course. The decision of the Senior Associate Dean for Academic Affairs is final. Until that decision is made, the student remains enrolled and should continue to attend the course.<br><br>A student who is dropped under this policy receives a notation of W on the transcript. The student remains responsible for the tuition and fees associated with the course."));
 
 /* ---------- EXAMS ---------- */
 add("exams","exam-schedule","Missing an exam and deferrals","A missed exam is an F unless it was deferred in advance for a documented emergency.",
@@ -968,7 +1073,7 @@ add("grad","checklist","Graduation checklist","Everything you need to graduate, 
 <tr><td>Required courses</td><td>All completed at Barry Law (except transfer credit accepted at admission)</td></tr>
 <tr><td>GPA</td><td>Cumulative 2.00 or higher</td></tr>
 <tr><td>Experiential courses</td><td>9 credits if you entered Fall 2025 or later; 6 if earlier (<a href="#t-experiential">list</a>)</td></tr>
-<tr><td>Upper-Level Writing Requirement</td><td>See <a href="#t-ulwr">ULWR</a></td></tr>
+<tr><td>Upper-Level Writing Requirement</td><td>5,000+ words, usually a passed “ULW” course (<a href="#t-ulwr">details</a>)</td></tr>
 <tr><td>Community service</td><td>50 hours, 25 of them pro bono legal work (<a href="#t-service">details</a>)</td></tr>
 <tr><td>Professional Enhancement (PEP)</td><td>6 hours, including 1 cultural-competency hour</td></tr>
 <tr><td>Financial Aid Exit Counseling</td><td>If you received federal loans</td></tr>
@@ -986,14 +1091,18 @@ add("grad","checklist","Graduation checklist","Everything you need to graduate, 
 q("Part Two, §X, Rule 1","To graduate, a student must submit the Intent to Graduate Form through the Student Portal by October 15 (spring or summer graduation) or March 15 (fall graduation) and be approved by the faculty. … A. Successfully complete ninety (90) credit hours, including at least sixty (60) credits at Barry Law. B. Successfully complete all required courses at Barry Law, except those accepted for transfer credit at admission. C. Attain a cumulative grade point average of 2.00 or higher. D. Satisfy the experiential learning requirement. … E. Satisfy the Upper-Level Writing Requirement. F. Satisfy the Community Service Requirement. G. Complete six (6) hours of Professional Enhancement, including at least one (1) cultural competency hour. H. Complete Financial Aid Exit Counseling, if the student received federal student loans.")+
 q("Part Two, §IX, Rule 2","Every student must complete the following requirements through the Comprehensive Legal Academic Success Program (CLASP): A. Attend an entrance interview with a CLASP counselor in their first semester. B. Attend four (4) first-year workshops in the first semester and at least two (2) upper-level CLASP workshops in each academic year thereafter. …"));
 
-add("grad","ulwr","Upper-Level Writing Requirement (ULWR)","A 7,500-word original research paper, with at least one draft and feedback meeting.",
-`<ul><li><b>Length and format</b>: 7,500 words including footnotes (appendices don’t count). Double-spaced, 1-inch margins, page numbers bottom-center, Bluebook footnotes, Times New Roman 12 pt. For a sole-authored brief, only the Statement of Jurisdiction, Argument and Conclusion count.</li>
-<li><b>Process</b>: submit at least one outline or draft and get written feedback, meet with your supervisor at least once, and revise as directed.</li>
-<li><b>Substance</b>: your own original work, thoroughly researched, describing the current law and scholarship, defending a thesis, and mainly analytical rather than descriptive.</li>
-<li><b>What qualifies</b>: a seminar paper approved by its full-time professor; an adjunct’s seminar paper certified by a full-time professor the Senior Associate Dean assigns; a supervised Note or Comment approved by the end of your fifth semester (or part-time equivalent); a Directed Research paper (good standing, max 2 credits a semester); or an approved sole-authored brief.</li></ul>
-<div class="warnbox">Your professor must certify the paper to the Registrar by <b>Mar. 15</b> (spring grads), <b>Jun. 15</b> (summer grads) or <b>Oct. 15</b> (fall grads). Your own deadline to hand it in is set by the professor and comes earlier. <b>Miss it and you may not graduate with your class.</b></div>`,
-q("Part Two, §X, Rule 2(B)","The supervising professor must certify the completed paper and submit it to the Registrar by March 15 for spring graduates, June 15 for summer graduates, and October 15 for fall graduates. … It is the responsibility of the student to submit the paper to the professor according to the deadline set by the professor. A student who misses the deadline set by their professor, thereby causing a delay in the professor’s certification, may not graduate with their class.")+
-q("Part Two, §X, Rule 2(D)","The paper must be 7,500 words, counting footnotes and excluding appendices; for a sole-authored brief, only the Statement of Jurisdiction, Argument, and Conclusion are counted. The paper must be double-spaced with one-inch margins, bottom-center page numbers, footnotes in standard Bluebook form, and Times New Roman 12-point font."));
+add("grad","ulwr","Upper-Level Writing Requirement (ULWR)","At least 5,000 words of supervised legal writing after your first year, usually through a course marked “ULW”.",
+`<ul><li><b>What it is</b>: after your first year, under a faculty member’s supervision, you research, analyze, draft and revise legal writing totaling <b>at least 5,000 words</b>. It can be one substantial paper or several shorter documents, such as motions, briefs, memos or transactional documents.</li>
+<li><b>When you can start</b>: only after you finish the required first-year curriculum, including Legal Research and Writing I and II (full-time or part-time). Nothing written before then counts.</li>
+<li><b>Usual route: a “ULW” course</b>. Pass a course marked “ULW” on the course schedule and you’ve met the requirement. No separate certification is needed. The ULW mark belongs to one professor’s section in one semester, so <b>check that your section shows “ULW”</b>. Don’t pass it? Take another ULW course in a later semester.</li>
+<li><b>Other routes</b>: Directed Research supervised by a full-time faculty member, or a note or comment for the Barry Law Review or another law school journal. For a journal piece, the journal’s faculty advisor (not just the student editors) must confirm to the Registrar in writing that it’s long enough and good enough.</li>
+<li><b>Double counting</b>: some courses count for both ULW and experiential credit. If you use one for the ULWR, 3 of its credits also count toward the 9 experiential credits, but you still need at least 6 experiential credits from other courses.</li></ul>
+<div class="warnbox">Finish it <b>before your final semester</b> if you can. If you don’t meet it in your final semester, you won’t graduate on schedule.</div>`,
+q("Upper-Level Writing Requirement Policy, A. The Requirement","Every candidate for the Juris Doctor must satisfy the Upper-Level Writing Requirement before the degree is conferred. The requirement ensures that, after the first year and under the supervision of a faculty member, every student researches, analyzes, drafts, and revises legal writing at a depth the first-year curriculum cannot fully reach.<br><br>Because lawyers write in many forms, a student may satisfy the requirement through a single substantial paper or through a body of shorter scholarly or practice documents, including motions, briefs, memoranda, and transactional instruments, provided that the work as a whole totals at least 5,000 words and meets the standards set out in this policy.")+
+q("B. When a Student May Begin","A student may begin work toward the requirement only after completing the required first-year curriculum, including Legal Research and Writing I and II, whether in the full-time or the part-time program, and no part of the qualifying work may be prepared before the student becomes eligible.<br><br>Students are strongly encouraged to satisfy the requirement before their final semester, because a student who does not satisfy it in the final semester will not graduate on schedule.")+
+q("C. Satisfying the Requirement Through a Designated Course","A student satisfies the requirement by earning a passing grade in a course that the Senior Associate Dean for Academic Affairs has designated for that purpose. Designated courses are identified on the published course schedule with the notation “ULW.” Because a designation attaches to a course as taught by a particular instructor and may be made for a single semester, a student should confirm that the ULW notation appears on the section and semester in which the student plans to enroll, since the same course taught by another instructor or offered in another semester may not carry the designation.<br><br>Completing all of the qualifying written work in a designated course, including the required revisions, is a condition of passing that course. A passing grade therefore establishes that the student has satisfied the requirement, and no separate certification is needed. A student who does not pass a designated course must satisfy the requirement in a later semester through another designated course.")+
+q("D. Directed Research and Journal Writing","A student may also satisfy the requirement through either of the following routes:<br>1. Directed Research supervised by a full-time member of the faculty; or<br>2. a note or comment written for the Barry Law Review or another law school journal, provided that the journal’s faculty advisor, and not student editors alone, confirms in writing to the Registrar that the piece is of sufficient length and quality to satisfy the requirement.")+
+q("E. Relationship to the Experiential Learning Requirement","A course may be designated as eligible for both upper-level writing credit and experiential credit. A student who uses such a course to satisfy the Upper-Level Writing Requirement may also count three of the same credits toward the law school’s nine-credit experiential learning requirement. Students must still earn at least six experiential credits in courses other than the one used to satisfy the writing requirement."));
 
 add("grad","service","Community service, pro bono and PEP hours","50 service hours (25 pro bono) and 6 PEP hours, all due a semester before you graduate.",
 `<div class="warnbox"><b>Deadline for both</b>: logged and reported by <b>October 15 of the semester before</b> you graduate (spring and summer grads) or <b>March 15</b> (fall grads). Miss it and you can’t graduate with your class.</div>
@@ -1113,6 +1222,7 @@ q("Part Two, §II, Rule 5(A)","A designation in the Course Progression Guide ind
 
 add("guides","experiential","Approved experiential courses","Courses that count toward the 9-credit (or 6-credit) experiential requirement.",
 `<p>Entered Fall 2025 or later: <b>9 credits</b>. Entered earlier: <b>6 credits</b>.</p>
+<p class="note">A course marked both ULW and experiential can count 3 credits toward this requirement if you use it for your <a href="#t-ulwr">ULWR</a>, but at least 6 experiential credits must come from other courses.</p>
 <div class="scroll"><table><thead><tr><th>Course</th><th class="n">Credits</th></tr></thead><tbody id="expRows"></tbody></table></div>`,
 q("Appendix B","Students who matriculated Fall 2025 and after must complete a minimum of nine (9) credits in approved experiential courses. Students who matriculated prior to Fall 2025 are required to complete a minimum of six (6) credits in approved experiential courses."));
 
@@ -1137,7 +1247,7 @@ q("Appendix C","See Student Handbook, Part Two, Section X, Rule 6 for certificat
 
 /* ---------- FAQ ---------- */
 const FAQ=[
-["Can I miss class?","Yes: 2, 4 or 6 times a semester, depending on how often it meets. Go over and you’re withdrawn.","absences"],
+["Can I miss class?","Only as many times as your syllabus allows. Go over and you can be withdrawn.","absences"],
 ["Can I reschedule an exam for a trip?","No. Travel is never a reason to defer an exam.","exam-schedule"],
 ["What do I bring to an exam?","Physical photo ID, laptop with the exam downloaded, power cord and extension cord.","exam-day"],
 ["Can I use ChatGPT?","To study, usually yes. In exams or to write any part of a paper, no.","ai"],
@@ -1146,17 +1256,49 @@ const FAQ=[
 ["What do I need to graduate?","90 credits, 2.00 GPA, ULWR, 50 service hours, 6 PEP hours and more.","checklist"],
 ["I saw someone cheating. Do I have to report it?","Yes, within 5 days. Not reporting is a violation itself.","honor-basics"]
 ];
-document.getElementById('faq').innerHTML=FAQ.map(f=>`<a href="#t-${f[2]}"><b>${f[0]}</b><span>${f[1]}</span></a>`).join('');
+/* ---------- ICONS (landing tiles) ---------- */
+const CHEV0='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const IC=(d)=>`<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const ICONS={
+start:'<path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5v13"/>',
+dates:'<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="12" cy="15" r="1.3" fill="currentColor"/>',
+campus:'<path d="M3 20.5h18M5 20.5V10M19 20.5V10M9.5 20.5V10M14.5 20.5V10M2.5 10 12 4l9.5 6z"/>',
+money:'<rect x="2.5" y="6" width="19" height="12.5" rx="2.5"/><circle cx="12" cy="12.25" r="2.75"/><path d="M6 9.5v5.5M18 9.5v5.5"/>',
+reg:'<rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V2.8h6V4M8.5 10h7M8.5 13.5h7M8.5 17h4"/>',
+attend:'<circle cx="10" cy="8" r="3.6"/><path d="M3.5 20c.8-3.6 3.4-5.6 6.5-5.6 1.6 0 3 .5 4.1 1.4M15 18l2 2 4-4.5"/>',
+exams:'<path d="M14.5 3.5H6.5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-10z"/><path d="M14.5 3.5v5h5M8.5 13.5h7M8.5 17h4.5"/>',
+grades:'<path d="M4 20.5V14M10 20.5V9M16 20.5V4.5M2.5 20.5h19"/><path d="M19.5 9.5v4M17.5 11.5h4"/>',
+ai:'<path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9z"/><path d="M18.5 16.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/>',
+standing:'<path d="M3 17l5.5-5.5 4 4L21 7"/><path d="M15.5 7H21v5.5"/>',
+leave:'<path d="M14 4.5H6.5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2H14"/><path d="M10.5 12H21M17.5 8.5 21 12l-3.5 3.5"/>',
+grad:'<path d="M2 9.5 12 5l10 4.5-10 4.5z"/><path d="M6 11.5V16c1.5 1.5 3.7 2.3 6 2.3s4.5-.8 6-2.3v-4.5M21.5 9.5V15"/>',
+conduct:'<path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.3 7.5 9.5 4.4-1.2 7.5-4.9 7.5-9.5V6z"/><path d="M8.8 12.2l2.2 2.2 4.3-4.6"/>',
+honor:'<path d="M12 3.5v17M7.5 20.5h9M5 7h14M5 7l-2.5 6.5a3 3 0 0 0 5 0zM19 7l-2.5 6.5a3 3 0 0 0 5 0z"/>',
+guides:'<path d="M9 4.5 3.5 6.5v13L9 17.5l6 2 5.5-2v-13L15 6.5z"/><path d="M9 4.5v13M15 6.5v13"/>',
+'x-track':'<circle cx="12" cy="12" r="8.5"/><path d="M8 12.3l2.7 2.7L16.2 9.4"/>',
+'x-dates':'<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v3l2 1.3"/>',
+'x-absence':'<circle cx="10" cy="8" r="3.6"/><path d="M3.5 20c.8-3.6 3.4-5.6 6.5-5.6 1.4 0 2.7.4 3.8 1.1M16 16l4 4M20 16l-4 4"/>',
+'x-gpa':'<rect x="5" y="2.8" width="14" height="18.5" rx="2.5"/><path d="M8.5 7h7M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01M8.5 15h.01M12 15h.01M15.5 15h.01M8.5 18.5h.01M12 18.5h3.5"/>',
+'x-refund':'<path d="M6 2.8h12v18.4l-3-1.8-3 1.8-3-1.8-3 1.8z"/><path d="M14.3 8.2c-.4-.8-1.3-1.2-2.3-1.2-1.3 0-2.3.7-2.3 1.7 0 2.4 4.7 1.2 4.7 3.6 0 1-1 1.8-2.4 1.8-1.1 0-2-.5-2.4-1.3M12 5.8v1.2M12 14.1v1.2"/>',
+'x-exam':'<path d="M9 5.5H6.5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-12a2 2 0 0 0-2-2H15"/><rect x="9" y="3.5" width="6" height="4" rx="1"/><path d="M8.5 14l2.2 2.2 4.8-4.8"/>',
+'x-plan':'<path d="M12 3 2.5 8 12 13l9.5-5z"/><path d="M2.5 12.5 12 17.5l9.5-5M2.5 16.5 12 21.5l9.5-5"/>',
+'t-calendar':'<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M7.5 13.5h.01M12 13.5h.01M16.5 13.5h.01M7.5 17h.01M12 17h.01"/>'
+};
+const itile=(href,key,label,extra)=>`<a class="itile" href="#${href}" data-k="${key}"><span class="ic">${IC(ICONS[key]||ICONS.start)}</span><b>${label}</b>${extra||''}</a>`;
+
+document.getElementById('faq').innerHTML=FAQ.map(f=>`<a href="#t-${f[2]}"><span>${f[0]}</span>${CHEV0}</a>`).join('');
+
 
 /* ---------- RENDER APP VIEWS ---------- */
 const $=id=>document.getElementById(id);
 const GN=Object.fromEntries(G.map(g=>[g[0],g]));
 const CHEV='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 $('topics').innerHTML=T.map((t,i)=>{const p=T[i-1],n=T[i+1];return `<article class="view topicv" id="t-${t.id}" data-g="${t.g}" hidden><div class="band"><div class="wrap narrow"><a class="crumb" href="#s-${t.g}">${GN[t.g][1]}</a><h1 class="tt">${t.t}</h1><p class="tsum">${t.sum}</p><div class="body"><div class="plain"><h4>The short version</h4>${t.plain}</div><details class="official"><summary><h4>From the handbook</h4><span>Official wording</span></summary>${t.off}</details></div><div class="pn">${p?`<a class="pnb" href="#t-${p.id}"><small>‹ Previous</small>${p.t}</a>`:''}${n?`<a class="pnb nx" href="#t-${n.id}"><small>Next ›</small>${n.t}</a>`:''}</div></div></div></article>`}).join('');
-const tile=g=>{const n=T.filter(t=>t.g===g[0]).length;return `<a class="tile" href="#s-${g[0]}"><b>${g[1]}</b><span>${g[2]}</span><em>${n} topic${n>1?'s':''} ›</em></a>`};
-$('homeTiles').innerHTML=G.map(tile).join('');
+const tile=g=>itile('s-'+g[0],g[0],g[1]);
+const HOMEG=['dates','attend','exams','grades','money','grad'];
+$('homeTiles').innerHTML=HOMEG.map(k=>tile(GN[k])).join('');
 $('browseList').innerHTML=G.map(tile).join('');
-const renderSection=k=>{const g=GN[k],ts=T.filter(t=>t.g===k);$('v-section').innerHTML=`<div class="band"><div class="wrap narrow"><a class="crumb" href="#browse">All sections</a><h1 class="tt">${g[1]}</h1><p class="tsum">${g[2]}</p><div class="rows">${ts.map(t=>`<a class="row" href="#t-${t.id}"><span><b>${t.t}</b><span>${t.sum}</span></span>${CHEV}</a>`).join('')}</div></div></div>`};
+const renderSection=k=>{const g=GN[k],ts=T.filter(t=>t.g===k);$('v-section').innerHTML=`<div class="band"><div class="wrap narrow"><div class="shead"><span class="ic" data-k="${k}">${IC(ICONS[k]||ICONS.start)}</span><div><h1 class="tt">${g[1]}</h1><p class="sub">${ts.length} topic${ts.length>1?'s':''}</p></div></div><div class="lrows">${ts.map(t=>`<a href="#t-${t.id}"><span>${t.t}</span>${CHEV}</a>`).join('')}</div></div></div>`};
 const wide=matchMedia('(min-width:1001px)');
 const setOff=()=>document.querySelectorAll('details.official').forEach(d=>d.open=wide.matches);
 setOff();
@@ -1328,8 +1470,8 @@ const myDeadlines=()=>{const p=P();if(!p)return [];const out=[];const A=(n,d,top
   if(en.season==='fall'){A('Undergraduate degree verified (official transcript)',new Date(y,9,15),'loads');A('Florida Bar student application (FBBE) deadline',new Date(y+1,0,15),'bar','Encouraged for everyone in the first semester');A('1L Career Services meeting',new Date(y+1,1,15),'orgs','Due before this date')}
   else{A('Undergraduate degree verified (official transcript)',new Date(y,1,15),'loads');A('Florida Bar student application (FBBE) deadline',new Date(y,5,15),'bar','Encouraged for everyone in the first semester');A('1L Career Services meeting',new Date(y,5,15),'orgs','Due before this date')}}
  const g=p.grad;if(g){const s=g[0],y=+g.slice(1);
-  if(s==='f'){A('Intent to Graduate form',new Date(y,2,15),'checklist');A('Service, pro bono and PEP hours reported',new Date(y,2,15),'service','Miss it and you can’t graduate with your class');A('ULWR certified by your professor',new Date(y,9,15),'ulwr','Your professor’s own deadline for your paper comes earlier')}
-  else{A('Intent to Graduate form',new Date(y-1,9,15),'checklist');A('Service, pro bono and PEP hours reported',new Date(y-1,9,15),'service','Miss it and you can’t graduate with your class');A('ULWR certified by your professor',s==='s'?new Date(y,2,15):new Date(y,5,15),'ulwr','Your professor’s own deadline for your paper comes earlier')}
+  if(s==='f'){A('Intent to Graduate form',new Date(y,2,15),'checklist');A('Service, pro bono and PEP hours reported',new Date(y,2,15),'service','Miss it and you can’t graduate with your class')}
+  else{A('Intent to Graduate form',new Date(y-1,9,15),'checklist');A('Service, pro bono and PEP hours reported',new Date(y-1,9,15),'service','Miss it and you can’t graduate with your class')}
   if(g==='s2027')A('Graduation Ceremony',D('2027-05-14'),'calendar')}
  return out};
 const KEYCAL=/First Day of Classes|full tuition refund|Last Day to Withdraw|Exam Period|Graduation|Registration Period|Enrollment Period|Add\/Drop|Spring Break|Thanksgiving|Christmas|grades due/i;
@@ -1346,7 +1488,7 @@ const TRACK=()=>{const n=isNew();return [
  ['Graduation requirements',[
   ['credits','Credits completed',90,'checklist'],['exp','Experiential credits',expNeed(),'experiential'],n&&['bar','Bar-related menu credits',12,'required'],
   ['svc','Community service hours (total)',50,'service'],['pb','Pro bono legal hours (part of the 50)',25,'service'],['pep','Professional Enhancement (PEP) hours',6,'service'],
-  ['cch','At least 1 cultural-competency hour',0,'service'],['ulwr1','ULWR: topic and supervising professor set',0,'ulwr'],['ulwr2','ULWR: draft submitted, feedback meeting held',0,'ulwr'],['ulwr3','ULWR: paper certified',0,'ulwr'],
+  ['cch','At least 1 cultural-competency hour',0,'service'],['ulwr1','ULWR: first-year curriculum (incl. LRW I and II) done',0,'ulwr'],['ulwr2','ULWR: enrolled in a “ULW” section, Directed Research or a journal note',0,'ulwr'],['ulwr3','ULWR: ULW course passed (or written confirmation sent to the Registrar)',0,'ulwr'],
   ['intent','Intent to Graduate form submitted',0,'checklist'],P()&&P().loans==='y'&&['finaid','Financial Aid Exit Counseling',0,'checklist']]],
  ['Career Services',[['cso1','1L Career Services meeting',0,'orgs'],['csoexit','Exit interview and graduate survey (final semester)',0,'checklist']]],
  ['CLASP',[['cl1','Entrance interview (first semester)',0,'checklist'],['cl2','Four first-year workshops',0,'checklist'],['cl3','Two upper-level workshops each year',0,'checklist'],['cl4','Orientation II',0,'checklist'],['cl5','Diagnostic Exam (or 3.25 waiver)',0,'checklist'],['cl6','Mock MPRE (or waiver)',0,'checklist'],['cl7','Simulated Bar Exam',0,'checklist'],['cl8','CLASP exit interview (final semester)',0,'checklist']]]
@@ -1381,27 +1523,25 @@ const renderPlan=()=>{const k=guideKey();
  `<p class="note" style="margin-top:14px">Experiential credits needed: <b>${expNeed()}</b>.${isNew()?' You also need 12 credits from the bar-related menu.':''} <a href="#t-progression">All progression guides</a> · <a href="#t-required">Required courses</a></p>`)};
 
 /* absences */
-const absTerm=()=>ME.absTerm||(today>=D('2027-05-25')&&today<=D('2027-08-09')?'sum':'sem');
-const limitOf=c=>c.t!=='reg'?0:(absTerm()==='sum'?[1,2,3]:[2,4,6])[c.m-1];
-const renderAbs=()=>{const b=$('absBody');const tt=absTerm();
- b.innerHTML=`<h1 class="tt">Absence counter</h1><p class="tsum">Add your courses and tap when you miss one. You’ll see how many you have left before the limit.</p>
- <div class="seg2" role="group" aria-label="Term">${[['sem','Fall / Spring'],['sum','Summer']].map(([k,l])=>`<button type="button" data-term="${k}" aria-pressed="${tt===k}">${l}</button>`).join('')}</div>
- <div class="tool" style="margin-top:12px">${ME.courses.map((c,i)=>{const L=limitOf(c),left=L-c.a,cls=left>1?'ok':left>=0?'warn':'bad';
-  return `<div class="course"><div class="top2"><b>${esc(c.n)}</b><span class="left ${cls}">${c.t!=='reg'?'No absences allowed':left>=0?`${left} left of ${L}`:`${-left} over the limit`}</span></div>
-  <div class="dots" aria-hidden="true">${Array.from({length:Math.max(L,c.a)},(_,j)=>`<i class="${j<c.a?(j<L?'u':'x'):''}"></i>`).join('')}</div>
-  <span class="note">${c.t==='pri'?'PRI':c.t==='abroad'?'Study abroad':`Meets ${['once','twice','three times'][c.m-1]} a week`}</span>
-  ${left===0&&c.t==='reg'?'<div class="warnbox" style="margin:0">You’ve used every absence. One more and you’ll get a notice of withdrawal.</div>':''}
-  ${left<0?'<div class="warnbox" style="margin:0">Over the limit, you’ll get written notice and have <b>5 business days</b> to show the count is wrong or petition. Otherwise you’re withdrawn with a “W” and can’t sit the final. <a href="#t-absences">Read the rule</a></div>':''}
+const limOf=c=>(c.L===''||c.L==null||isNaN(+c.L))?null:+c.L;
+const renderAbs=()=>{const b=$('absBody');
+ b.innerHTML=`<h1 class="tt">Absence counter</h1><p class="tsum">Each professor sets the absence limit in the syllabus. Add your courses with their limits, then tap when you miss a class.</p>
+ <div class="tool">${ME.courses.map((c,i)=>{const L=limOf(c),left=L==null?null:L-c.a,cls=L==null?'':left>1?'ok':left>=0?'warn':'bad';
+  return `<div class="course"><div class="top2"><b>${esc(c.n)}</b><span class="left ${cls}">${L==null?`${c.a} missed`:left>=0?`${left} left of ${L}`:`${-left} over the limit`}</span></div>
+  ${L==null?'':`<div class="dots" aria-hidden="true">${Array.from({length:Math.max(L,c.a)},(_,j)=>`<i class="${j<c.a?(j<L?'u':'x'):''}"></i>`).join('')}</div>`}
+  <label class="note" style="display:flex;align-items:center;gap:8px">Absences allowed by the syllabus <input type="number" min="0" max="40" inputmode="numeric" data-lim="${i}" value="${L==null?'':L}" placeholder="?" style="width:4.5em;font:16px 'Public Sans',sans-serif;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)"></label>
+  ${L!=null&&left===0?'<div class="warnbox" style="margin:0">You’ve used every absence your syllabus allows.</div>':''}
+  ${L!=null&&left<0?'<div class="warnbox" style="margin:0">Over the limit, your professor can ask the Senior Associate Dean to withdraw you. You’d meet with the Dean first; keep going to class until there’s a decision. <a href="#t-absences">Read the rule</a></div>':''}
   <div class="btns"><button class="btn sm" type="button" data-plus="${i}">I missed a class</button><button class="btn sm ghost" type="button" data-minus="${i}" ${c.a?'':'disabled'}>Undo</button><button class="btn sm ghost" type="button" data-del="${i}">Remove</button></div></div>`}).join('')||'<div class="empty">No courses yet. Add your first one below.</div>'}
  <form class="course" id="addC"><b>Add a course</b><input id="acN" placeholder="Course name, e.g. Contracts" maxlength="60" required>
- <div class="grow" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)"><select id="acM" aria-label="Meets per week"><option value="1">Meets once a week</option><option value="2" selected>Meets twice a week</option><option value="3">Meets three times a week</option></select><select id="acT" aria-label="Course type"><option value="reg">Regular course</option><option value="pri">PRI</option><option value="abroad">Study abroad</option></select></div>
+ <input id="acL" type="number" min="0" max="40" inputmode="numeric" placeholder="Absences allowed (from the syllabus)" aria-label="Absences allowed by the syllabus">
  <button class="btn" type="submit">Add course</button></form></div>
- <p class="note">Absences count for any reason. Sign the roster every class; forgot? Email your professor within 24 hours. <a href="#t-absences">Full attendance rules</a></p>`;
- b.querySelectorAll('[data-term]').forEach(x=>x.addEventListener('click',()=>{ME.absTerm=x.dataset.term;keep();renderAbs()}));
+ <p class="note">Your professor decides whether an absence is excused. You won’t be penalized for medically necessary pregnancy-related absences, approved disability accommodations or religious observance. <a href="#t-absences">Attendance rules</a></p>`;
+ b.querySelectorAll('[data-lim]').forEach(x=>x.addEventListener('change',()=>{const v=x.value.trim();ME.courses[x.dataset.lim].L=v===''?'':Math.max(0,Math.round(+v));keep();renderAbs()}));
  b.querySelectorAll('[data-plus]').forEach(x=>x.addEventListener('click',()=>{ME.courses[x.dataset.plus].a++;keep();renderAbs()}));
  b.querySelectorAll('[data-minus]').forEach(x=>x.addEventListener('click',()=>{const c=ME.courses[x.dataset.minus];c.a=Math.max(0,c.a-1);keep();renderAbs()}));
  b.querySelectorAll('[data-del]').forEach(x=>x.addEventListener('click',()=>{ME.courses.splice(+x.dataset.del,1);keep();renderAbs()}));
- $('addC').addEventListener('submit',e=>{e.preventDefault();const n=$('acN').value.trim();if(!n)return;ME.courses.push({n,m:+$('acM').value,t:$('acT').value,a:0});keep();renderAbs()});
+ $('addC').addEventListener('submit',e=>{e.preventDefault();const n=$('acN').value.trim();if(!n)return;const v=$('acL').value.trim();ME.courses.push({n,L:v===''?'':Math.max(0,Math.round(+v)),a:0});keep();renderAbs()});
 };
 
 /* GPA */
@@ -1466,18 +1606,18 @@ const renderExam=()=>{const e=examNow()||EXAMS.find(x=>D(x[4])>=today)||EXAMS[0]
 
 /* tools hub */
 const TOOLS=[['x-track','Graduation tracker','Pro bono, PEP, ULWR, CLASP and every other requirement, ticked off as you go.'],['x-dates','My deadlines','Countdowns to your deadlines and the academic calendar, with Add to calendar.'],['x-absence','Absence counter','Know how many classes you can still miss in each course.'],['x-gpa','GPA calculator','Your term and cumulative GPA, and what you need to hit a target.'],['x-refund','Drop and refund calculator','Your refund and transcript result for any drop date.'],['x-exam','Exam-day checklist','Examplify, ID, cords and upload, ticked off before each exam.'],['x-plan','My course plan','Your semester-by-semester required courses.'],['t-calendar','Full calendar','Every 2026–2027 date for fall, spring and summer.']];
-$('toolTiles').innerHTML=TOOLS.map(([h,t,s])=>`<a class="tile" href="#${h}"><b>${t}</b><span>${s}</span><em>Open ›</em></a>`).join('');
+$('toolTiles').innerHTML=TOOLS.map(([h,t])=>itile(h,h,t)).join('')+`<a class="itile" href="https://www.barry.edu/en/academics/law/registrar/forms/" target="_blank" rel="noopener" data-k="forms"><span class="ic">${IC('<path d="M14.5 3.5H6.5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-10z"/><path d="M14.5 3.5v5h5M8.5 13h7M8.5 16.5h5"/>')}</span><b>Forms &amp; petitions ↗</b></a>`;
+{const pt=document.querySelector('#t-petition .plain');if(pt)pt.insertAdjacentHTML('afterbegin',`<a class="formsbtn inline" href="https://www.barry.edu/en/academics/law/registrar/forms/" target="_blank" rel="noopener"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 3.5H6.5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-10z"/><path d="M14.5 3.5v5h5M8.5 13h7M8.5 16.5h5"/></svg></span><span><b>Forms &amp; petitions</b><small>Petition for variance and other registrar forms</small></span><svg class="ext" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></svg></a>`)}
 
 /* home and me */
 const topicLinks=ids=>ids.filter(id=>TBY[id]).map(id=>`<a href="#t-${id}">${TBY[id].t}${CHEV}</a>`).join('');
-const renderHome=()=>{const p=P(),ex=examNow(),L=upcoming(false).slice(0,3),rod=T[Math.floor(today.getTime()/DAY)%T.length];let h='<div class="mine">';
- if(ex){const n=daysTo(D(ex[3]));const st=ME.exam[ex[0]]||{};const done=EXCHK.filter(([id])=>st[id]).length;h+=`<div class="mcard hot"><span class="k">Exam mode</span><h3>${n>0?`${ex[1]} exams start ${inDays(n)}`:`${ex[1]} exams are on`}</h3><span>${done} of ${EXCHK.length} exam-day items checked. Exam files must be downloaded 48 hours before your first exam.</span><div class="btns"><a class="btn gold" href="#x-exam">Open checklist</a></div></div>`}
- h+=p?`<div class="mcard"><span class="k">${esc(label(ENTRY,p.entry))} · ${p.div==='ft'?'Full-time':'Part-time'}${p.grad?` · Graduating ${esc(label(GRAD,p.grad))}`:''}</span><div class="ringrow">${ring(progress())}<div><h3>Graduation progress</h3><a href="#x-track">Update your tracker</a></div></div></div>`
-  :`<div class="mcard setup"><span class="k">Make it yours</span><h3>See your own deadlines, course plan and graduation progress</h3><span>Three quick questions. Nothing leaves your device.</span><div class="btns"><a class="btn" href="#setup">Set up in 20 seconds</a></div></div>`;
- h+=`<div class="mcard"><span class="k">Coming up</span><ul class="dl">${L.map(x=>dlRow(x)).join('')}</ul><a href="#x-dates">All deadlines</a></div>`;
- h+=`<div class="mcard"><span class="k">Rule of the day</span><h3>${rod.t}</h3><span>${rod.sum}</span><a href="#t-${rod.id}">Read it</a></div>`;
- if(ME.saved.length)h+=`<div class="mcard"><span class="k">Saved</span><div class="minirows">${topicLinks(ME.saved.slice(0,4))}</div></div>`;
- else if(ME.recent.length)h+=`<div class="mcard"><span class="k">Pick up where you left off</span><div class="minirows">${topicLinks(ME.recent.slice(0,3))}</div></div>`;
+const renderHome=()=>{const p=P(),ex=examNow(),rod=T[Math.floor(today.getTime()/DAY)%T.length];let h='<div class="mine">';
+ if(ex){const n=daysTo(D(ex[3]));const st=ME.exam[ex[0]]||{};const done=EXCHK.filter(([id])=>st[id]).length;h+=`<a class="mcard hot" href="#x-exam"><span class="k">Exam mode</span><h3>${n>0?`${ex[1]} exams start ${inDays(n)}`:`${ex[1]} exams are on`}</h3><span class="meta">${done} of ${EXCHK.length} checklist items done</span><span class="go">Open checklist ›</span></a>`}
+ h+=p?`<a class="mcard" href="#x-track"><div class="ringrow">${ring(progress())}<div><span class="k">Graduation progress</span><h3>${p.grad?`Graduating ${esc(label(GRAD,p.grad))}`:'Your requirements'}</h3><span class="go">Update ›</span></div></div></a>`
+  :`<a class="mcard setup" href="#setup"><span class="k">Make it yours</span><h3>Your deadlines and graduation progress</h3><span class="go">Set up in 20 seconds ›</span></a>`;
+ h+=`<a class="mcard" href="#t-${rod.id}"><span class="k">Rule of the day</span><h3>${rod.t}</h3><span class="go">Read it ›</span></a>`;
+ const pick=ME.saved.length?['Saved',ME.saved.slice(0,4)]:ME.recent.length?['Pick up where you left off',ME.recent.slice(0,3)]:null;
+ if(pick)h+=`<div class="mcard flat"><span class="k">${pick[0]}</span><div class="minirows">${topicLinks(pick[1])}</div></div>`;
  $('homeMine').innerHTML=h+'</div>'};
 const renderMe=()=>{const p=P();let h=`<h1 class="tt">Me</h1>`;
  h+=p?`<div class="mine"><div class="mcard"><span class="k">My profile</span><h3>${esc(label(ENTRY,p.entry))} entry · ${p.div==='ft'?'Full-time':'Part-time'}</h3><span>${p.grad?`Graduating ${esc(label(GRAD,p.grad))}`:'Graduation term not set'} · ${expNeed()} experiential credits needed</span><div class="btns"><a class="btn sm ghost" href="#setup">Edit</a><a class="btn sm ghost" href="#x-plan">My course plan</a></div></div>
