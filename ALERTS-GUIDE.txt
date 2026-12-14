@@ -93,7 +93,7 @@ One-time setup (about 15 minutes):
   2. Create a new App. Name it "Barry Law Handbooks". Choose "Web".
   3. On the Web setup page:
        Integration:  choose "Custom Code".
-       Site Name:    Barry Law Handbook
+       Site Name:    Barry Law   (this is the sender name on Android and computers)
        Site URL:     https://profcurtis.github.io
                      (only the start of the address: no folder, no slash
                      at the end)
