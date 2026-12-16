@@ -1799,12 +1799,23 @@ const fmt=s=>{const d=parse(s);return d?d.toLocaleDateString(undefined,{month:'s
 const safeLink=u=>{u=String(u||'').trim();return /^(https?:|mailto:|tel:|#)/i.test(u)?u:''};
 const card=(a,x)=>{const lv=a.level==='urgent'?'urgent':'info',lk=safeLink(a.link),ext=lk&&!lk.startsWith('#');
  return `<div class="alert ${lv}" data-id="${esc(idOf(a))}">${ICON[lv]}<div><b>${esc(a.title||'Announcement')}</b>${a.message?`<p>${esc(a.message)}</p>`:''}${lk?`<a class="more" href="${esc(lk)}"${ext?' target="_blank" rel="noopener"':''}>${esc(a.linkText||'Learn more')}</a>`:''}${a.start?`<span class="when">Posted ${esc(fmt(a.start))}</span>`:''}</div>${x?`<button type="button" class="x" aria-label="Dismiss: ${esc(a.title||'announcement')}">×</button>`:'<span></span>'}</div>`};
-const askCard=()=>`<div class="alert" id="pushAsk">${ICON.info}<div><b>Get alerts on this device</b><p>Turn on notifications to hear about urgent announcements, even when the app is closed.</p><button type="button" class="btn sm" data-push="on" style="margin-top:8px">Turn on notifications</button></div><button type="button" class="x" data-push="no" aria-label="Not now">×</button></div>`;
-const renderBox=()=>{const live=current().filter(a=>!dismissed.includes(idOf(a))),ask=push.state==='ready'&&!ls.get(KEYA,0);
+// The notifications banner returns a week after "Not now", and stays until the device is signed up.
+const SNOOZE=7*864e5;
+const snoozed=()=>{const t=+ls.get(KEYA,0)||0;return Date.now()-t<SNOOZE};
+const blockedHelp=()=>{const ua=navigator.userAgent;
+ if(push.ios())return 'To allow them, open Settings on your iPhone or iPad, tap Notifications, find this app and turn on Allow Notifications.';
+ if(/android/i.test(ua))return push.standalone()?'To allow them, open your phone’s Settings, tap Apps, find this app and turn on Notifications.':'To allow them, tap the icon at the left of the address bar, tap Permissions, and turn on Notifications. Then reload this page.';
+ return 'To allow them, click the icon at the left of the address bar in Chrome or Edge, set Notifications to Allow, and reload this page. Also check that your computer’s notification settings allow your browser.'};
+const askCard=()=>{const b=push.state==='blocked';
+ const p=b?'You won’t get urgent announcements on this device until notifications are allowed. '+blockedHelp()
+  :push.tried?'Didn’t see a question pop up? In Chrome or Edge, look for a bell icon in the address bar and choose Allow, then try the button again.'
+  :'Turn on notifications to hear about urgent announcements, even when the app is closed.';
+ return `<div class="alert" id="pushAsk">${ICON.info}<div><b>${b?'Notifications are blocked on this device':'Get alerts on this device'}</b><p>${p}</p>${b?'':'<button type="button" class="btn sm" data-push="on" style="margin-top:8px">Turn on notifications</button>'}</div><button type="button" class="x" data-push="no" aria-label="Not now">×</button></div>`};
+const renderBox=()=>{const live=current().filter(a=>!dismissed.includes(idOf(a))),ask=(push.state==='ready'||push.state==='blocked')&&!snoozed();
  box.firstChild.innerHTML=live.map(a=>card(a,a.dismissible!==false)).join('')+(ask?askCard():'');
  box.hidden=!live.length&&!ask};
 const render=()=>{renderBox();paintMe(current())};
-box.addEventListener('click',e=>{const pb=e.target.closest('[data-push]');if(pb){ls.set(KEYA,1);if(pb.dataset.push==='on')push.toggle();else renderBox();return}
+box.addEventListener('click',e=>{const pb=e.target.closest('[data-push]');if(pb){if(pb.dataset.push==='on'){push.tried=true;push.toggle().then(()=>{if(push.state==='blocked')ls.set(KEYA,Date.now());renderBox()})}else{ls.set(KEYA,Date.now());renderBox()}return}
  const b=e.target.closest('.x');if(!b)return;const id=b.closest('.alert').dataset.id;if(!dismissed.includes(id))dismissed.push(id);
  dismissed=dismissed.slice(-200);ls.set(KEYD,dismissed);render()});
 const load=async()=>{if(!navigator.onLine)return;lastFetch=Date.now();try{const r=await fetch(FEED+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(j&&typeof j==='object'){data=j;ls.set(KEYC,j);render();push.setup()}}catch(e){}};
@@ -1819,7 +1830,7 @@ const paintMe=list=>{const grid=document.querySelector('#v-me .moregrid');if(!gr
  meCard.innerHTML=`<h2>Announcements</h2>${list.length?list.map(a=>card(a,false)).join(''):'<p class="note">No announcements right now. New ones appear at the top of the app.</p>'}<div class="pushrow" id="pushrow"></div>`;push.paint()};
 
 // ---- Push notifications (OneSignal). Off until "pushAppId" is filled in announcements.json. ----
-const push={state:'off',os:null,started:false,
+const push={state:'off',os:null,started:false,tried:false,
  base(){return location.pathname.replace(/[^/]*$/,'')},
  // Both apps can share one OneSignal app on one web address: set "pushWorkerFolder" in
  // announcements.json to the folder of ONE copy of OneSignalSDKWorker.js (for example
@@ -1861,7 +1872,7 @@ const push={state:'off',os:null,started:false,
   const T={loading:['Notifications','Checking…',''],
    ready:['Turn on notifications','Get urgent announcements on this device, even when the app is closed.','btn'],
    on:['Turn off notifications','Notifications are on for this device.','btn ghost'],
-   blocked:['','Notifications are blocked for this site. To allow them, change the notification setting for this app in your device or browser settings.',''],
+   blocked:['','Notifications are blocked on this device. '+blockedHelp(),''],
    unsupported:['',ios?'On iPhone and iPad, notifications work only after you add this app to your Home Screen (iOS 16.4 or later) and open it from there.':'This browser can’t show notifications. The announcements above still appear whenever you open the app.',''],
    'ios-install':['','On iPhone and iPad, notifications work only after you add this app to your Home Screen (iOS 16.4 or later) and open it from there.',''],
    error:['','Notifications couldn’t start right now. Check your connection and try again later.',''],off:['','','']}[this.state]||['','',''];
