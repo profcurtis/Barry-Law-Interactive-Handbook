@@ -1377,7 +1377,7 @@ const CAL=[
 ["Reading Period","2027-04-20","2027-04-25","Tue, Apr. 20 – Sun, Apr. 25"],
 ["Exam Period","2027-04-26","2027-05-07","Mon, Apr. 26 – Fri, May 7"],
 ["Graduation Ceremony","2027-05-14",0,"Fri, May 14"],
-["Spring grades due from faculty","2027-05-24",0,"Mon, May 24"]]],
+["Spring grades due from faculty","2027-05-21",0,"Fri, May 21"]]],
 ["Summer Term 2027",[
 ["Add/Drop Period","2027-05-25","2027-06-04","Tue, May 25 – Fri, Jun. 4"],
 ["PRI","2027-05-25","2027-05-27","Tue, May 25 – Thu, May 27"],
@@ -1391,14 +1391,14 @@ const CAL=[
 ["Last Day to Withdraw (“W”)","2027-07-13",0,"Tue, Jul. 13"],
 ["Reading Period","2027-07-14","2027-07-18","Wed, Jul. 14 – Sun, Jul. 18"],
 ["Final Exam Period","2027-07-19","2027-07-23","Mon, Jul. 19 – Fri, Jul. 23"],
-["Final grades due from faculty","2027-08-09",0,"Mon, Aug. 9"]]]
+["Final grades due from faculty","2027-08-06",0,"Fri, Aug. 6"]]]
 ];
 const D=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
 const now=new Date();const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
 document.getElementById('calTables').innerHTML=CAL.map(t=>`<h4 style="margin:14px 0 4px;font-size:16px">${t[0]}</h4><div class="scroll"><table><tbody>${t[1].map(r=>{const end=D(r[2]||r[1]);const past=end<today;return `<tr${past?' style="color:var(--soft)"':''}><td>${r[0]}</td><td class="n">${r[3]}</td></tr>`}).join('')}</tbody></table></div>`).join('');
 
 /* timeline */
-const S=D('2026-08-17'),E=D('2027-08-09'),span=(E-S);
+const S=D('2026-08-17'),E=D('2027-08-06'),span=(E-S);
 const pct=d=>Math.max(0,Math.min(100,(d-S)/span*100));
 const SEG=[["cls","Fall classes","2026-08-24","2026-11-24"],["rd","Read","2026-11-30","2026-12-06"],["ex","Exams","2026-12-07","2026-12-18"],["br","Break","2026-12-24","2027-01-03"],["cls","Spring classes","2027-01-11","2027-04-19"],["br","","2027-03-08","2027-03-12"],["rd","Read","2027-04-20","2027-04-25"],["ex","Exams","2027-04-26","2027-05-07"],["cls","Summer","2027-06-01","2027-07-13"],["rd","","2027-07-14","2027-07-18"],["ex","","2027-07-19","2027-07-23"]];
 let h=SEG.map(s=>{const a=pct(D(s[2])),b=pct(new Date(D(s[3]).getTime()+864e5));return `<div class="seg ${s[0]}" style="left:${a}%;width:${b-a}%" title="${s[1]}">${s[1]}</div>`}).join('');
